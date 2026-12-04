@@ -1370,19 +1370,25 @@
 
 </footer>
 
-  <script>
-  const heroVideo = document.getElementById('hero-video');
-  const antalGanger = 2;
-  let spelad = 0;
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.getElementById('hero-video');
+    if (!heroVideo) { console.warn('Hittar inte #hero-video'); return; }
 
-  heroVideo.addEventListener('ended', () => {
-    spelad++;
-    if (spelad < antalGanger) {
-      heroVideo.currentTime = 0;
-      heroVideo.play();
-    } else {
-      heroVideo.style.opacity = '0';   // tonar ut på 1 sekund
-    }
+    const antalGanger = 2;
+    let spelad = 0;
+
+    heroVideo.addEventListener('ended', () => {
+      spelad++;
+      if (spelad < antalGanger) {
+        heroVideo.currentTime = 0;
+        heroVideo.play();
+      } else {
+        heroVideo.style.transition = 'opacity 1s';
+        heroVideo.style.opacity = '0';
+        setTimeout(() => heroVideo.style.display = 'none', 1000);
+      }
+    });
   });
 </script>
 

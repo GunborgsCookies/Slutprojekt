@@ -1370,6 +1370,21 @@
 
 </footer>
 
+  <script>
+  const heroVideo = document.getElementById('hero-video');
+  const antalGanger = 2;
+  let spelad = 0;
+
+  heroVideo.addEventListener('ended', () => {
+    spelad++;
+    if (spelad < antalGanger) {
+      heroVideo.currentTime = 0;
+      heroVideo.play();
+    } else {
+      heroVideo.style.opacity = '0';   // tonar ut på 1 sekund
+    }
+  });
+</script>
 
   </body>
 </html>

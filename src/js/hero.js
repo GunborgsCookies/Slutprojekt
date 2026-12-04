@@ -121,31 +121,42 @@ document.addEventListener("DOMContentLoaded", () => {
           const utfall = vi > dom ? "Vinst" : vi < dom ? "Förlust" : "Oavgjort";
 
           container.innerHTML = `
+            <style>
+              .sm-rad { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 100%; }
+              .sm-lag { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+              .sm-vs { color: #A68F55; font-size: 28px; font-weight: 600; line-height: 1; }
+              .sm-res { color: #fff; font-size: 44px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; margin-top: 12px; }
+              .sm-utfall { color: #A68F55; font-size: 15px; text-transform: uppercase; letter-spacing: 0.35em; margin-top: 10px; padding-left: 0.35em; }
+              @media (min-width: 768px) {
+                .sm-rad { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
+                .sm-lag { flex-direction: row; gap: 16px; }
+                .sm-vanster { justify-content: flex-end; }
+                .sm-hoger { justify-content: flex-start; }
+                .sm-vs { font-size: 48px; }
+                .sm-res { font-size: 60px; }
+                .sm-utfall { font-size: 17px; }
+              }
+            </style>
+
             <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] md:mt-[16px] md:mb-[24px] text-center">
               <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
                 Senaste match
               </div>
 
-              <div class="w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-[24px]">
-                <div class="flex flex-col md:flex-row items-center md:justify-end gap-2 md:gap-4">
+              <div class="sm-rad">
+                <div class="sm-lag sm-vanster">
                   <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" class="h-16 md:h-20" />
                   <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">Fiumelago</div>
                 </div>
-                <div class="text-[28px] md:text-[48px] text-[#A68F55] font-semibold leading-none">vs.</div>
-                <div class="flex flex-col-reverse md:flex-row items-center md:justify-start gap-2 md:gap-4">
+                <div class="sm-vs">vs.</div>
+                <div class="sm-lag sm-hoger">
                   <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">${sista.motstandare}</div>
                   <img src="${sista.logga}" alt="${sista.motstandare}" class="h-16 md:h-20" />
                 </div>
               </div>
 
-              <div class="flex flex-col items-center mt-[8px]">
-                <div class="text-white text-[40px] md:text-[56px] font-semibold leading-none whitespace-nowrap" style="font-variant-numeric: lining-nums;">
-                  ${vi} – ${dom}
-                </div>
-                <div class="text-[#A68F55] text-[14px] md:text-[16px] uppercase tracking-[0.3em] mt-[8px]">
-                  ${utfall}
-                </div>
-              </div>
+              <div class="sm-res">${vi} – ${dom}</div>
+              <div class="sm-utfall">${utfall}</div>
             </div>
 
             <p class="text-[18px] md:text-[24px] leading-tight text-white mt-[8px] mb-[40px]">

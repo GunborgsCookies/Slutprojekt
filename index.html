@@ -119,10 +119,13 @@
 <!-- HERO -->
 <section id="hero" class="relative min-h-[100vh] md:min-h-screen text-white overflow-hidden z-0">
   <div class="absolute inset-0 z-0 bg-[#0A121A]">
-    <video
-      class="w-full h-full object-cover"
-      autoplay muted loop playsinline preload="auto"
-      poster="./assets/hero_background.png">
+    <!-- Bakgrundsbilden ligger under videon -->
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat"
+         style="background-image: url('./assets/hero_background.png');"></div>
+
+    <video id="hero-video"
+      class="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
+      autoplay muted playsinline preload="auto">
       <source src="./assets/opener.webm" type="video/webm">
       <source src="./assets/opener.mp4" type="video/mp4">
     </video>

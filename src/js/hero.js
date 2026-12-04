@@ -127,13 +127,17 @@ document.addEventListener("DOMContentLoaded", () => {
               .sm-vs { color: #A68F55; font-size: 28px; font-weight: 600; line-height: 1; }
               .sm-res { color: #fff; font-size: 44px; font-weight: 600; line-height: 1; white-space: nowrap; font-variant-numeric: lining-nums; margin-top: 12px; }
               .sm-utfall { color: #A68F55; font-size: 15px; text-transform: uppercase; letter-spacing: 0.35em; margin-top: 10px; padding-left: 0.35em; }
+              .sm-namn { font-size: 26px; font-weight: 600; text-transform: uppercase; line-height: 1.05; }
+              .sm-logo { height: 52px; width: auto; }
               @media (min-width: 768px) {
                 .sm-rad { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
                 .sm-lag { flex-direction: row; gap: 16px; }
                 .sm-vanster { justify-content: flex-end; }
                 .sm-hoger { justify-content: flex-start; }
-                .sm-vs { font-size: 48px; }
-                .sm-res { font-size: 60px; }
+                .sm-vs { font-size: 32px; }
+                .sm-res { font-size: 52px; }
+                .sm-namn { font-size: 34px; }
+                .sm-logo { height: 64px; }
                 .sm-utfall { font-size: 17px; }
               }
             </style>
@@ -145,13 +149,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
               <div class="sm-rad">
                 <div class="sm-lag sm-vanster">
-                  <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" class="h-16 md:h-20" />
-                  <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">Fiumelago</div>
+                  <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" class="sm-logo" />
+                  <div class="sm-namn">Fiumelago</div>
                 </div>
                 <div class="sm-vs">vs.</div>
                 <div class="sm-lag sm-hoger">
-                  <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">${sista.motstandare}</div>
-                  <img src="${sista.logga}" alt="${sista.motstandare}" class="h-16 md:h-20" />
+                  <div class="sm-namn">${sista.motstandare}</div>
+                  <img src="${sista.logga}" alt="${sista.motstandare}" class="sm-logo" />
                 </div>
               </div>
 

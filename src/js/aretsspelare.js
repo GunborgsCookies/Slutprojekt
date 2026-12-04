@@ -36,7 +36,7 @@ const players = [
     text: 'Dominant, spelskicklig och med en blick för avgörande ögonblick.'
   },
   {
-    img: './assets/matte2026.jpg',
+    img: './assets/arr2026matte.jpg',
     name: 'Mathias Eidehall',
     year: '2026',
     text: 'Årets spelare igen, grattis! Lika självklar som förra året.'

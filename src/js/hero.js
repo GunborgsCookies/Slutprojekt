@@ -101,13 +101,59 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
         `;
       } else if (container) {
-        container.innerHTML = `
-          <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] text-center">
-            <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
-              Ingen kommande match
+        // Ingen kommande match: visa senast spelade matchen istället
+        const sista = data.matcher
+          .filter(m => m.spelad === true)
+          .sort((a, b) => a.datum.localeCompare(b.datum))
+          .pop();
+
+        if (sista) {
+          const [år, månad, dag] = sista.datum.split("-").map(Number);
+          const matchDate = new Date(år, månad - 1, dag);
+
+          const datumFormaterat = matchDate.toLocaleDateString("sv-SE", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
+
+          container.innerHTML = `
+            <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] md:mt-[16px] md:mb-[24px] text-center">
+              <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
+                Senaste match
+              </div>
+              <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-[20px]">
+                <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+                  <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" class="h-16 md:h-20" />
+                  <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">Fiumelago</div>
+                </div>
+                <div class="text-[28px] md:text-[48px] text-[#A68F55] font-semibold leading-none">${sista.resultat}</div>
+                <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+                  <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">${sista.motstandare}</div>
+                  <img src="${sista.logga}" alt="${sista.motstandare}" class="h-16 md:h-20" />
+                </div>
+              </div>
             </div>
-          </div>
-        `;
+
+            <p class="text-[18px] md:text-[24px] leading-tight text-white mt-[8px] mb-[40px]">
+              ${datumFormaterat} – ${sista.tid} – ${sista.arena}
+            </p>
+
+            <div class="w-full flex justify-center mb-[64px]">
+              <a href="#tabellen" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">
+                Tabellen
+              </a>
+            </div>
+          `;
+        } else {
+          container.innerHTML = `
+            <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] text-center">
+              <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
+                Ingen kommande match
+              </div>
+            </div>
+          `;
+        }
 
         console.warn("⚠️ Ingen kommande match hittades.");
       }

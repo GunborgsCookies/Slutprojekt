@@ -1373,20 +1373,34 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     const heroVideo = document.getElementById('hero-video');
-    if (!heroVideo) { console.warn('Hittar inte #hero-video'); return; }
+    if (!heroVideo) return;
 
     const antalGanger = 2;
     let spelad = 0;
+
+    const gomVideo = () => {
+      heroVideo.style.transition = 'opacity 1s';
+      heroVideo.style.opacity = '0';
+      setTimeout(() => heroVideo.style.display = 'none', 1000);
+    };
+
+    // Mobiler kräver att videon är ljudlös innan play()
+    heroVideo.muted = true;
+    heroVideo.setAttribute('muted', '');
+    heroVideo.setAttribute('playsinline', '');
+
+    const forsokSpela = heroVideo.play();
+    if (forsokSpela !== undefined) {
+      forsokSpela.catch(() => gomVideo());   // blockerad → visa bakgrundsbilden
+    }
 
     heroVideo.addEventListener('ended', () => {
       spelad++;
       if (spelad < antalGanger) {
         heroVideo.currentTime = 0;
-        heroVideo.play();
+        heroVideo.play().catch(gomVideo);
       } else {
-        heroVideo.style.transition = 'opacity 1s';
-        heroVideo.style.opacity = '0';
-        setTimeout(() => heroVideo.style.display = 'none', 1000);
+        gomVideo();
       }
     });
   });

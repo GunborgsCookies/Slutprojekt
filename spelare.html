@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spelarprofil – Fiumelago</title>
+  <meta name="description" content="Spelarprofil och statistik för Fiumelago." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --navy: #0A121A; --navy2: #111A26; --blue1: #0B1C2C; --blue2: #1F2E47; --gold: #A68F55; --gold-l: #C9B27A; --grey: #E4E4E4; --ink: #0A121A; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--grey); color: var(--ink); font-family: 'Source Sans Pro', sans-serif; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* ---------- Sidhuvud ---------- */
+    .s-header { height: 100px; position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .s-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; }
+    .s-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-family: 'Cormorant Garamond', serif; }
+    .s-brand img { height: 60px; width: auto; }
+    .s-brand h1 { margin: 0; font-size: 32px; font-weight: 500; text-transform: uppercase; line-height: 1.1; text-align: center; }
+    .s-brand p { margin: 0; font-size: 10px; font-weight: 500; text-align: center; }
+    .s-nav { display: none; gap: 20px; font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .s-nav a, .s-mnav a { color: #fff; text-decoration: none; }
+    .s-nav a:hover, .s-mnav a:hover { color: var(--gold); }
+    .s-burger { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; }
+    .s-burger svg { width: 28px; height: 28px; }
+    .s-mnav { position: fixed; top: 100px; left: 0; width: 100%; height: calc(100vh - 100px); background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; text-transform: uppercase; z-index: 60; }
+
+    /* ---------- Hero ---------- */
+    .p-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, var(--blue1) 0%, var(--blue2) 50%, var(--navy) 100%); }
+    .p-hero__num { position: absolute; right: -2vw; bottom: -6vw; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 62vw; line-height: .8; color: rgba(255,255,255,.05); pointer-events: none; user-select: none; }
+    .p-hero__watermark { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; font-size: 15vw; line-height: .9; color: rgba(255,255,255,.035); white-space: nowrap; pointer-events: none; }
+    .p-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 48px 16px 0; display: grid; grid-template-columns: 1fr; align-items: end; gap: 8px; }
+    .p-back { display: inline-flex; gap: 8px; align-items: center; font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); text-decoration: none; margin-bottom: 28px; }
+    .p-back:hover { color: var(--gold-l); }
+    .p-pos { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; letter-spacing: .3em; font-size: 14px; margin: 0 0 10px; }
+    .p-name { font-family: 'Cormorant Garamond', serif; font-weight: 600; text-transform: uppercase; font-size: 46px; line-height: .95; margin: 0 0 18px; }
+    .p-name span { display: block; color: var(--gold); }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+    .p-tag { border: 1px solid rgba(166,143,85,.6); color: var(--gold-l); font-size: 13px; padding: 4px 12px; letter-spacing: .04em; }
+    .p-tag.fill { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 700; }
+    .p-photo { display: flex; justify-content: center; align-items: flex-end; }
+    .p-photo img { height: 320px; width: auto; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
+    .rygg-wrap { position: relative; width: 290px; margin: 0 auto 40px; padding: 10px; border: 1px solid rgba(166,143,85,.7); animation: kortIn 1.6s cubic-bezier(.2,.8,.2,1) .15s both; }
+    .rygg-wrap::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(166,143,85,.25); pointer-events: none; }
+    .rygg { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .rygg .tryck { opacity: 0; animation: tryckIn 1.2s ease 1.3s forwards; }
+    @keyframes kortIn { from { opacity: 0; filter: blur(10px) brightness(.3); transform: translateY(30px) scale(1.03); } to { opacity: 1; filter: none; transform: none; } }
+    @keyframes tryckIn { to { opacity: 1; } }
+    .jersey-wrap { perspective: 900px; margin: -24px 0 28px; }
+    .jersey { width: 270px; height: auto; display: block; transform-origin: 50% 4%; filter: drop-shadow(0 30px 34px rgba(0,0,0,.5)); animation: jerseyIn 1.1s cubic-bezier(.2,.8,.2,1) both, sway 7s ease-in-out 1.1s infinite; }
+    @keyframes sway {
+      0%, 100% { transform: rotateY(-6deg) rotateZ(-1deg); }
+      50%      { transform: rotateY(6deg)  rotateZ(1deg); }
+    }
+    @keyframes jerseyIn { from { opacity: 0; transform: translateY(40px) rotateY(-6deg) rotateZ(-1deg); } to { opacity: 1; transform: rotateY(-6deg) rotateZ(-1deg); } }
+
+    /* Nummerband */
+    .p-strip { background: var(--navy); color: #fff; border-top: 1px solid rgba(166,143,85,.25); }
+    .p-strip__in { max-width: 960px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: repeat(2, 1fr); }
+    .p-kpi { padding: 24px 8px; text-align: center; border-right: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .p-kpi:nth-child(2n) { border-right: 0; }
+    .p-kpi__v { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 48px; line-height: 1; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+    .p-kpi__l { margin-top: 8px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+
+    /* ---------- Innehåll ---------- */
+    .p-main { max-width: 960px; margin: 0 auto; padding: 72px 16px 90px; }
+    .p-h2 { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; font-weight: 600; font-size: 32px; margin: 0 0 28px; }
+    .p-grid { display: grid; grid-template-columns: 1fr; gap: 48px; }
+    .p-card { background: #fff; padding: 28px; box-shadow: 0 10px 30px rgba(10,18,26,.06); }
+
+    /* Staplar */
+    .bar { margin-bottom: 24px; }
+    .bar:last-child { margin-bottom: 0; }
+    .bar__top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+    .bar__label { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #4a5561; font-weight: 600; }
+    .bar__val { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 600; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
+    .bar__val small { font-family: 'Source Sans Pro', sans-serif; font-size: 12px; color: #8a939c; font-weight: 400; margin-left: 4px; }
+    .bar__track { position: relative; height: 10px; background: #ECEDEF; overflow: hidden; }
+    .bar__fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, var(--gold) 0%, var(--gold-l) 100%); transition: width 1.4s cubic-bezier(.2,.8,.2,1); }
+    .bar__fill::after { content: ""; position: absolute; top: 0; bottom: 0; width: 60px; right: 0; background: linear-gradient(90deg, transparent, rgba(255,255,255,.55)); opacity: 0; }
+    .bar.on .bar__fill::after { animation: shine 1.4s ease-out .3s 1; }
+    @keyframes shine { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
+    .bar__empty { font-size: 13px; color: #8a939c; font-style: italic; }
+
+    /* Ring */
+    .ring { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .ring svg { width: 180px; height: 180px; transform: rotate(-90deg); }
+    .ring__bg { fill: none; stroke: #ECEDEF; stroke-width: 12; }
+    .ring__fg { fill: none; stroke: var(--gold); stroke-width: 12; stroke-linecap: butt; transition: stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1); }
+    .ring__wrap { position: relative; width: 180px; height: 180px; }
+    .ring__txt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring__pct { font-family: 'Cormorant Garamond', serif; font-size: 44px; font-weight: 600; line-height: 1; }
+    .ring__sub { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #6b7580; margin-top: 4px; }
+    .ring__note { margin-top: 16px; font-size: 14px; color: #4a5561; line-height: 1.5; max-width: 240px; }
+
+    /* Utmärkelser */
+    .awards { display: flex; flex-wrap: wrap; gap: 14px; }
+    .award { background: var(--navy); color: #fff; padding: 16px 22px 16px 16px; display: flex; align-items: center; gap: 14px; min-width: 200px; opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .award.on { opacity: 1; transform: none; }
+    .award img { width: 56px; height: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
+    .award b { display: block; font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--gold); line-height: 1; }
+    .award span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #c9ccd1; }
+    .p-none { color: #6b7580; font-size: 15px; }
+
+    /* Säsonger */
+    .seasons { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .seasons th { text-align: left; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #fff; background: var(--navy); padding: 12px 10px; font-weight: 600; }
+    .seasons td { padding: 12px 10px; border-bottom: 1px solid #e6e7e9; font-variant-numeric: lining-nums tabular-nums; }
+    .seasons tr:nth-child(even) td { background: #f6f6f7; }
+    .mini { display: inline-block; height: 6px; background: var(--gold); vertical-align: middle; margin-left: 8px; width: 0; transition: width 1s ease; }
+
+    /* Citat */
+    .p-quote { border-left: 3px solid var(--gold); padding: 6px 0 6px 22px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 28px; line-height: 1.3; margin: 0; }
+
+    /* Fler spelare */
+    .p-more { background: var(--navy); color: #fff; }
+    .p-more__in { max-width: 960px; margin: 0 auto; padding: 40px 16px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .p-more a { text-decoration: none; display: flex; flex-direction: column; gap: 4px; max-width: 45%; }
+    .p-more a.next { text-align: right; align-items: flex-end; }
+    .p-more small { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .p-more strong { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; text-transform: uppercase; }
+    .p-more a:hover strong { color: var(--gold); }
+    .p-more .all { font-family: 'Cormorant Garamond', serif; border: 1px solid #fff; padding: 8px 18px; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; align-items: center; }
+    .p-more .all:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+    .a-footer { background: #070d13; color: #c9ccd1; padding: 40px 16px; text-align: center; font-size: 14px; }
+    .a-footer a { color: var(--gold); text-decoration: none; }
+
+    /* Inladdning */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    .p-error { max-width: 700px; margin: 0 auto; padding: 120px 16px; text-align: center; }
+
+    @media (min-width: 768px) {
+      .s-header__in { padding: 0 128px; }
+      .s-brand h1 { font-size: 48px; }
+      .s-brand p { font-size: 12px; }
+      .s-nav { display: flex; }
+      .s-burger { display: none; }
+
+      .p-hero__in { grid-template-columns: 1.2fr 1fr; padding-top: 70px; }
+      .p-hero__num { font-size: 520px; right: 2%; bottom: -90px; }
+      .p-hero__watermark { font-size: 150px; }
+      .p-name { font-size: 84px; }
+      .p-photo { justify-content: flex-end; }
+      .p-photo img { height: 440px; }
+      .jersey-wrap { margin: 0 0 40px; }
+      .rygg-wrap { width: 330px; margin: 0 0 48px auto; }
+      .jersey { width: 370px; }
+      .p-strip__in { grid-template-columns: repeat(4, 1fr); }
+      .p-kpi { border-bottom: 0; padding: 30px 8px; }
+      .p-kpi:nth-child(2n) { border-right: 1px solid rgba(255,255,255,.06); }
+      .p-kpi:last-child { border-right: 0; }
+      .p-kpi__v { font-size: 60px; }
+      .p-grid { grid-template-columns: 1fr 300px; }
+      .p-h2 { font-size: 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bar__fill, .ring__fg, .reveal, .award, .mini { transition: none !important; }
+      .jersey, .rygg-wrap, .rygg .tryck { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="s-header">
+    <div class="s-header__in">
+      <a href="./index.html" class="s-brand">
+        <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago klubbmärke" />
+        <div>
+          <h1>Fiumelago</h1>
+          <p>Glädje, passion &amp; hybris sedan 2008</p>
+        </div>
+      </a>
+      <nav aria-label="Huvudmeny" class="s-nav">
+        <a href="./index.html#nyheter">Nyheter</a>
+        <a href="./index.html#laget">Laget</a>
+        <a href="./index.html#historia">Historia</a>
+        <a href="./index.html#trophy-room">Trophy Room</a>
+        <a href="./index.html#kontakt">Kontakt</a>
+      </nav>
+      <button id="menu-toggle" class="s-burger" aria-label="Meny" aria-controls="mobile-menu" aria-expanded="false">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="close-icon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" aria-label="Mobilmeny" class="s-mnav hidden">
+    <a href="./index.html">Hem</a>
+    <a href="./index.html#nyheter">Nyheter</a>
+    <a href="./index.html#laget">Laget</a>
+    <a href="./index.html#historia">Historia</a>
+    <a href="./index.html#trophy-room">Trophy Room</a>
+    <a href="./index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <!-- Här fylls profilen i av scriptet längst ner -->
+  <div id="profil"></div>
+
+  <footer class="a-footer">
+    Glädje, passion &amp; hybris sedan 2008 · <a href="./index.html">fiumelago.se</a>
+  </footer>
+
+  <script>
+    /* ======================================================
+       SPELARPROFIL
+       All statistik hämtas från ./src/data/spelare.json
+       Länka till en spelare med: spelare.html?id=mathias-eidehall
+       ====================================================== */
+
+    const DATA_URL = './src/data/spelare.json';
+    const TROFE = './assets/aretsspelare.png';
+    const FORSTA_SASONG = 2008;
+    const AKTUELL_SASONG = new Date().getFullYear();
+
+    const el = (html) => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content; };
+    const visa = (v) => (v === null || v === undefined || v === '') ? '–' : v;
+    const harVarde = (v) => typeof v === 'number' && !isNaN(v);
+
+    function delaNamn(namn) {
+      const delar = namn.trim().split(' ');
+      if (delar.length < 2) return { f: '', e: namn };
+      return { f: delar.slice(0, -1).join(' '), e: delar[delar.length - 1] };
+    }
+
+    // Tröjans rygg med namn och nummer – ren vektortröja i matchställsstil
+    let trojaNr = 0;
+    function trojan(namn, nummer) {
+      const u = 't' + (trojaNr++);
+      const efternamn = (namn.trim().split(' ').pop() || '').toUpperCase();
+      const nr = nummer ? String(nummer) : '';
+      const namnSize = efternamn.length > 10 ? 26 : efternamn.length > 7 ? 31 : 36;
+      const kropp = "M150,30 Q200,44 250,30 L282,35 Q302,40 316,50 L382,110 L353,163 L305,141 L301,420 Q200,436 99,420 L95,141 L47,163 L18,110 L84,50 Q98,40 118,35 Z";
+      return `
+        <div class="jersey-wrap">
+        <svg class="jersey" viewBox="0 0 400 450" role="img" aria-label="Tröja ${efternamn} ${nr}">
+          <defs>
+            <linearGradient id="${u}bas" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2A5BE0"/>
+              <stop offset="1" stop-color="#1B47C6"/>
+            </linearGradient>
+            <linearGradient id="${u}form" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0"   stop-color="#061436" stop-opacity=".38"/>
+              <stop offset=".22" stop-color="#061436" stop-opacity="0"/>
+              <stop offset=".42" stop-color="#ffffff" stop-opacity=".07"/>
+              <stop offset=".6"  stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset=".8"  stop-color="#061436" stop-opacity="0"/>
+              <stop offset="1"   stop-color="#061436" stop-opacity=".42"/>
+            </linearGradient>
+            <linearGradient id="${u}topp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".10"/>
+              <stop offset=".35" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset=".85" stop-color="#061436" stop-opacity="0"/>
+              <stop offset="1" stop-color="#061436" stop-opacity=".22"/>
+            </linearGradient>
+            <clipPath id="${u}clip"><path d="${kropp}"/></clipPath>
+          </defs>
+
+          <g clip-path="url(#${u}clip)">
+            <rect width="400" height="450" fill="url(#${u}bas)"/>
+
+            <!-- mörkare sidopaneler -->
+            <path d="M305,141 L301,420 L276,424 L284,146 Z" fill="#163DAE"/>
+            <path d="M95,141 L99,420 L124,424 L116,146 Z" fill="#163DAE"/>
+
+            <!-- ärmar lite mörkare -->
+            <path d="M316,50 Q296,96 305,141 L353,163 L382,110 Z" fill="#000" opacity=".08"/>
+            <path d="M84,50 Q104,96 95,141 L47,163 L18,110 Z" fill="#000" opacity=".08"/>
+
+            <!-- vita ärmkanter -->
+            <path d="M382,110 L353,163 L341,157 L370,104 Z" fill="#fff"/>
+            <path d="M18,110 L47,163 L59,157 L30,104 Z" fill="#fff"/>
+            <path d="M366,101 L337,154" stroke="#A68F55" stroke-width="2.5"/>
+            <path d="M34,101 L63,154" stroke="#A68F55" stroke-width="2.5"/>
+
+            <!-- liten klubbtext under kragen -->
+            <text x="200" y="66" text-anchor="middle" fill="#A68F55" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" font-weight="500" font-size="11" letter-spacing="4">FIUMELAGO</text>
+
+            <!-- namn -->
+            <text x="200" y="138" text-anchor="middle" fill="#fff" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" font-weight="500" font-size="${namnSize}" letter-spacing="6">${efternamn}</text>
+
+            <!-- nummer -->
+            ${nr ? `<text x="200" y="335" text-anchor="middle" fill="#fff" stroke="#A68F55" stroke-width="3" paint-order="stroke" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" font-weight="600" font-size="200" letter-spacing="2">${nr}</text>` : ''}
+
+            <!-- form och ljus ovanpå allt -->
+            <rect width="400" height="450" fill="url(#${u}form)"/>
+            <rect width="400" height="450" fill="url(#${u}topp)"/>
+
+            <!-- sömmar -->
+            <g fill="none" stroke="#061436" stroke-opacity=".35" stroke-width="1.5">
+              <path d="M316,50 Q296,96 305,141"/>
+              <path d="M84,50 Q104,96 95,141"/>
+            </g>
+            <g fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 3">
+              <path d="M313,54 Q294,96 302,138"/>
+              <path d="M87,54 Q106,96 98,138"/>
+              <path d="M103,412 Q200,427 297,412"/>
+            </g>
+          </g>
+
+          <!-- krage -->
+          <path d="M150,30 Q200,44 250,30 L252,36 Q200,54 148,36 Z" fill="#fff"/>
+          <path d="M149,35 Q200,51 251,35" fill="none" stroke="#A68F55" stroke-width="1.5"/>
+        </svg>
+        </div>`;
+    }
+
+    // Riktig spelarbild (rygg) – namn och nummer trycks på automatiskt
+    const RYGGBILD = './assets/spelare-rygg.webp';
+    const RYGGSKUGGA = './assets/spelare-rygg-skugga.webp';
+    function ryggfoto(namn, nummer) {
+      const u = 'r' + (trojaNr++);
+      const efternamn = (namn.trim().split(' ').pop() || '').toUpperCase();
+      const nr = nummer ? String(nummer) : '';
+      const namnSize = efternamn.length > 10 ? 28 : efternamn.length > 7 ? 34 : 40;
+      return `
+        <div class="rygg-wrap">
+        <svg class="rygg" viewBox="0 10 664 860" role="img" aria-label="${namn}, nummer ${nr}">
+          <defs>
+            <mask id="${u}tryck" maskUnits="userSpaceOnUse" x="0" y="0" width="664" height="1010">
+              <rect width="664" height="1010" fill="#000"/>
+              <g fill="#fff" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" text-anchor="middle">
+                <text x="334" y="338" font-weight="500" font-size="${namnSize}" letter-spacing="7">${efternamn}</text>
+                ${nr ? `<text x="334" y="565" font-weight="600" font-size="230" letter-spacing="2">${nr}</text>` : ''}
+              </g>
+            </mask>
+          </defs>
+          <image href="${RYGGBILD}" width="664" height="1010"/>
+          <!-- tryck: vit färg + tröjans egna veck och skuggor ovanpå -->
+          <g class="tryck" mask="url(#${u}tryck)">
+            <rect width="664" height="1010" fill="#ffffff" opacity=".96"/>
+            <image href="${RYGGSKUGGA}" width="664" height="1010" style="mix-blend-mode:multiply"/>
+          </g>
+        </svg>
+        </div>`;
+    }
+
+    function stapel(label, varde, max, enhet = '') {
+      if (!harVarde(varde)) {
+        return `
+          <div class="bar">
+            <div class="bar__top"><span class="bar__label">${label}</span><span class="bar__val">–</span></div>
+            <div class="bar__empty">Ej ifyllt än</div>
+          </div>`;
+      }
+      const pct = max > 0 ? Math.min(100, (varde / max) * 100) : 0;
+      return `
+        <div class="bar" data-pct="${pct.toFixed(1)}">
+          <div class="bar__top">
+            <span class="bar__label">${label}</span>
+            <span class="bar__val"><span class="count" data-to="${varde}">0</span>${enhet ? `<small>${enhet}</small>` : ''}</span>
+          </div>
+          <div class="bar__track"><div class="bar__fill"></div></div>
+        </div>`;
+    }
+
+    function render(lista, s) {
+      const idx = lista.findIndex(x => x.id === s.id);
+      const prev = lista[(idx - 1 + lista.length) % lista.length];
+      const next = lista[(idx + 1) % lista.length];
+
+      // Jämförelsevärden från hela truppen
+      const maxMatcher = Math.max(...lista.map(x => x.matcher || 0));
+      const maxMal = Math.max(1, ...lista.map(x => x.mal || 0));
+      const maxAssist = Math.max(1, ...lista.map(x => x.assist || 0));
+      const maxMv = Math.max(1, ...lista.map(x => x.matcherSomMalvakt || 0));
+      const totalSasonger = AKTUELL_SASONG - FORSTA_SASONG + 1;
+      const sasonger = s.sedan ? (AKTUELL_SASONG - s.sedan + 1) : null;
+      const andel = maxMatcher ? Math.round((s.matcher / maxMatcher) * 100) : 0;
+      const { f, e } = delaNamn(s.namn);
+
+      document.title = `${s.namn} – Fiumelago`;
+
+      const taggar = [
+        s.nummer ? `<span class="p-tag fill">#${s.nummer}</span>` : '',
+        s.roll ? `<span class="p-tag">${s.roll}</span>` : '',
+        s.sedan ? `<span class="p-tag">I klubben sedan ${s.sedan}</span>` : '',
+        (s.aretsSpelare || []).length ? `<span class="p-tag">Årets spelare ×${s.aretsSpelare.length}</span>` : ''
+      ].join('');
+
+      const utm = (s.aretsSpelare || []).length
+        ? `<div class="awards">${s.aretsSpelare.slice().sort().map(ar => `
+            <div class="award"><img src="${TROFE}" alt="" /><div><b>${ar}</b><span>Årets spelare</span></div></div>`).join('')}
+           </div>`
+        : `<p class="p-none">Inga utmärkelser registrerade än.</p>`;
+
+      const sasongsTabell = (s.sasonger || []).length
+        ? (() => {
+            const maxS = Math.max(1, ...s.sasonger.map(r => r.matcher || 0));
+            return `
+            <div class="p-card reveal" style="padding:0; overflow-x:auto;">
+              <table class="seasons">
+                <thead><tr><th>Säsong</th><th>Matcher</th><th>Mål</th><th>Assist</th></tr></thead>
+                <tbody>
+                ${s.sasonger.slice().sort((a, b) => b.ar - a.ar).map(r => `
+                  <tr>
+                    <td><b>${r.ar}</b></td>
+                    <td>${visa(r.matcher)}${harVarde(r.matcher) ? `<span class="mini" data-w="${Math.round((r.matcher / maxS) * 80)}"></span>` : ''}</td>
+                    <td>${visa(r.mal)}</td>
+                    <td>${visa(r.assist)}</td>
+                  </tr>`).join('')}
+                </tbody>
+              </table>
+            </div>`;
+          })()
+        : `<p class="p-none">Ingen säsongsstatistik inlagd än.</p>`;
+
+      const arMalvakt = s.position === 'Målvakt' || (s.matcherSomMalvakt || 0) > 0;
+
+      const html = `
+        <section class="p-hero">
+          ${s.nummer ? `<div class="p-hero__num">${s.nummer}</div>` : ''}
+          <div class="p-hero__watermark">Forza Fiume</div>
+          <div class="p-hero__in">
+            <div class="reveal" style="padding-bottom:48px;">
+              <a href="./index.html#laget" class="p-back">&larr; Laget</a>
+              <p class="p-pos">${s.position}</p>
+              <h2 class="p-name">${f}<span>${e}</span></h2>
+              <div class="p-tags">${taggar}</div>
+            </div>
+            <div class="p-photo reveal">
+              ${s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer)}
+            </div>
+          </div>
+        </section>
+
+        <section class="p-strip">
+          <div class="p-strip__in">
+            <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.matcher) ? `<span class="count" data-to="${s.matcher}">0</span>` : '–'}</div><div class="p-kpi__l">Matcher</div></div>
+            <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.mal) ? `<span class="count" data-to="${s.mal}">0</span>` : '–'}</div><div class="p-kpi__l">Mål</div></div>
+            <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.assist) ? `<span class="count" data-to="${s.assist}">0</span>` : '–'}</div><div class="p-kpi__l">Assist</div></div>
+            <div class="p-kpi"><div class="p-kpi__v">${harVarde(sasonger) ? `<span class="count" data-to="${sasonger}">0</span>` : '–'}</div><div class="p-kpi__l">Säsonger</div></div>
+          </div>
+        </section>
+
+        <main class="p-main">
+          ${s.citat ? `<blockquote class="p-quote reveal" style="margin-bottom:64px;">"${s.citat}"</blockquote>` : ''}
+
+          <h3 class="p-h2 reveal">Statistik</h3>
+          <div class="p-grid" style="margin-bottom:72px;">
+            <div class="p-card reveal">
+              ${stapel('Matcher', s.matcher, maxMatcher)}
+              ${stapel('Mål', s.mal, maxMal)}
+              ${stapel('Assist', s.assist, maxAssist)}
+              ${arMalvakt ? stapel('Matcher som målvakt', s.matcherSomMalvakt, maxMv) : ''}
+              ${s.position === 'Målvakt' ? stapel('Hållna nollor', s.hallnaNollor, Math.max(1, s.matcherSomMalvakt || 1)) : ''}
+              ${stapel('Säsonger i klubben', sasonger, totalSasonger, `av ${totalSasonger}`)}
+            </div>
+            <div class="p-card ring reveal">
+              <div class="ring__wrap">
+                <svg viewBox="0 0 180 180" aria-hidden="true">
+                  <circle class="ring__bg" cx="90" cy="90" r="78"></circle>
+                  <circle class="ring__fg" cx="90" cy="90" r="78" data-pct="${andel}"></circle>
+                </svg>
+                <div class="ring__txt"><span class="ring__pct"><span class="count" data-to="${andel}">0</span>%</span><span class="ring__sub">av rekordet</span></div>
+              </div>
+              <p class="ring__note">${s.matcher} matcher, jämfört med truppens flest: ${maxMatcher}.</p>
+            </div>
+          </div>
+
+          <h3 class="p-h2 reveal">Utmärkelser</h3>
+          <div style="margin-bottom:72px;">${utm}</div>
+
+          <h3 class="p-h2 reveal">Säsong för säsong</h3>
+          ${sasongsTabell}
+        </main>
+
+        <section class="p-more">
+          <div class="p-more__in">
+            <a href="?id=${prev.id}"><small>&larr; Föregående</small><strong>${prev.namn}</strong></a>
+            <a href="./index.html#laget" class="all">Hela laget</a>
+            <a href="?id=${next.id}" class="next"><small>Nästa &rarr;</small><strong>${next.namn}</strong></a>
+          </div>
+        </section>`;
+
+      const root = document.getElementById('profil');
+      root.innerHTML = '';
+      root.appendChild(el(html));
+      animera();
+    }
+
+    // Räkna upp siffror
+    function raknaUpp(node) {
+      const mal = parseFloat(node.dataset.to);
+      const tid = 1400;
+      const start = performance.now();
+      function steg(nu) {
+        const k = Math.min(1, (nu - start) / tid);
+        const e = 1 - Math.pow(1 - k, 3);
+        node.textContent = Math.round(mal * e);
+        if (k < 1) requestAnimationFrame(steg);
+      }
+      requestAnimationFrame(steg);
+    }
+
+    // Starta animationer när saker syns på skärmen
+    function animera() {
+      const obs = new IntersectionObserver((poster) => {
+        poster.forEach(p => {
+          if (!p.isIntersecting) return;
+          const n = p.target;
+          obs.unobserve(n);
+
+          if (n.classList.contains('reveal')) n.classList.add('on');
+
+          n.querySelectorAll('.bar[data-pct]').forEach((b, i) => {
+            setTimeout(() => {
+              b.classList.add('on');
+              b.querySelector('.bar__fill').style.width = b.dataset.pct + '%';
+              const c = b.querySelector('.count'); if (c) raknaUpp(c);
+            }, 150 * i);
+          });
+
+          const ring = n.querySelector('.ring__fg');
+          if (ring) {
+            const r = 78, omkrets = 2 * Math.PI * r;
+            ring.style.strokeDasharray = omkrets;
+            ring.style.strokeDashoffset = omkrets;
+            requestAnimationFrame(() => {
+              ring.style.strokeDashoffset = omkrets * (1 - ring.dataset.pct / 100);
+            });
+            const c = n.querySelector('.ring__pct .count'); if (c) raknaUpp(c);
+          }
+
+          n.querySelectorAll('.mini[data-w]').forEach(m => m.style.width = m.dataset.w + 'px');
+
+          if (n.classList.contains('p-strip')) n.querySelectorAll('.count').forEach(raknaUpp);
+        });
+      }, { threshold: 0.2 });
+
+      document.querySelectorAll('.reveal, .p-strip').forEach(n => obs.observe(n));
+
+      // Utmärkelser glider in en i taget
+      const awards = document.querySelectorAll('.award');
+      const aObs = new IntersectionObserver((poster) => {
+        poster.forEach(p => {
+          if (!p.isIntersecting) return;
+          aObs.disconnect();
+          awards.forEach((a, i) => setTimeout(() => a.classList.add('on'), 150 * i));
+        });
+      }, { threshold: 0.2 });
+      if (awards.length) aObs.observe(awards[0]);
+
+      // Ringkortet ska förberedas direkt så att det inte blinkar fullt
+      const ring = document.querySelector('.ring__fg');
+      if (ring) { const o = 2 * Math.PI * 78; ring.style.strokeDasharray = o; ring.style.strokeDashoffset = o; }
+    }
+
+    function fel(text) {
+      document.getElementById('profil').innerHTML = `
+        <div class="p-error">
+          <h2 class="p-h2">Spelaren hittades inte</h2>
+          <p class="p-none">${text}</p>
+          <p style="margin-top:28px;"><a href="./index.html#laget" class="p-back" style="color:#0A121A;">&larr; Tillbaka till laget</a></p>
+        </div>`;
+    }
+
+    fetch(DATA_URL + '?ts=' + Date.now())
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(data => {
+        const lista = data.spelare || [];
+        const id = new URLSearchParams(location.search).get('id');
+        const s = lista.find(x => x.id === id) || (id ? null : lista[0]);
+        if (!s) return fel('Kontrollera länken eller välj en spelare från laget.');
+        render(lista, s);
+        window.scrollTo(0, 0);
+      })
+      .catch(() => fel('Kunde inte läsa in spelardata (src/data/spelare.json).'));
+
+    // Hamburgermeny
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden'); ham.classList.toggle('hidden'); cls.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+      });
+    })();
+  </script>
+</body>
+</html>

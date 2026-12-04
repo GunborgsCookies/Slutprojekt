@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Årets spelare 2026 – Fiumelago</title>
+  <meta name="description" content="Mathias Eidehall är årets spelare i Fiumelago 2026 – för andra året i rad." />
+
+  <!-- Tailwind CSS (samma som startsidan) -->
+  <link href="./output.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Facebook / delning -->
+  <meta property="og:title" content="Mathias Eidehall är årets spelare 2026 – igen!">
+  <meta property="og:description" content="För andra året i rad står Matte överst när Fiumelagos årets spelare koras.">
+  <meta property="og:image" content="https://fiumelago.se/assets/matte2026.jpg">
+  <meta property="og:url" content="https://fiumelago.se/arets-spelare-2026.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Fiumelago">
+
+  <!-- Artikelns egen stil -->
+  <style>
+    :root { --navy: #0A121A; --navy2: #111A26; --gold: #A68F55; --gold-d: #8C773F; --grey: #E4E4E4; }
+
+    /* Reservstil: sidhuvud och sida ser rätt ut även utan output.css */
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--grey); color: #0b1a2d; font-family: 'Cormorant Garamond', serif; }
+    .hidden { display: none !important; }
+    .s-header { height: 100px; position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .s-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; box-sizing: border-box; }
+    .s-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+    .s-brand img { height: 60px; width: auto; }
+    .s-brand h1 { margin: 0; font-size: 32px; font-weight: 500; text-transform: uppercase; line-height: 1.1; text-align: center; }
+    .s-brand p { margin: 0; font-size: 10px; font-weight: 500; text-align: center; }
+    .s-nav { display: none; gap: 20px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .s-nav a, .s-mnav a { color: #fff; text-decoration: none; }
+    .s-nav a:hover, .s-mnav a:hover { color: var(--gold); }
+    .s-burger { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; }
+    .s-burger svg { width: 28px; height: 28px; }
+    .s-mnav { position: fixed; top: 100px; left: 0; width: 100%; height: calc(100vh - 100px); background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-size: 18px; font-weight: 600; text-transform: uppercase; z-index: 60; }
+    @media (min-width: 768px) {
+      .s-header__in { padding: 0 128px; }
+      .s-brand h1 { font-size: 48px; }
+      .s-brand p { font-size: 12px; }
+      .s-nav { display: flex; }
+      .s-burger { display: none; }
+    }
+
+    /* Toppfält */
+    .a-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
+    .a-hero__bg { position: absolute; inset: 0; background: url('./assets/hero_background.png') center/cover no-repeat; opacity: .35; }
+    .a-hero__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,26,.55) 0%, rgba(10,18,26,.85) 70%, var(--navy) 100%); }
+    .a-hero__inner { position: relative; max-width: 960px; margin: 0 auto; padding: 80px 16px 200px; text-align: center; }
+    .a-kicker { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; letter-spacing: .3em; font-size: 14px; margin: 0 0 18px; }
+    .a-title { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; font-weight: 600; font-size: 38px; line-height: 1.05; margin: 0 auto 22px; max-width: 820px; }
+    .a-lead { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.35; color: #fff; max-width: 640px; margin: 0 auto; }
+    .a-trophy { width: 64px; height: auto; margin: 0 auto 22px; display: block; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+
+    /* Bild som går in i innehållet */
+    .a-figure { max-width: 960px; margin: -160px auto 0; padding: 0 16px; position: relative; z-index: 2; }
+    .a-figure img { width: 100%; max-height: 560px; object-fit: cover; object-position: center 30%; display: block; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .a-figure figcaption { font-family: 'Source Sans Pro', sans-serif; font-size: 13px; color: #5a6470; margin-top: 10px; }
+
+    /* Innehåll */
+    .a-main { background: var(--grey); position: relative; z-index: 1; }
+    .a-content { max-width: 960px; margin: 0 auto; padding: 56px 16px 100px; display: grid; grid-template-columns: 1fr; gap: 48px; }
+    .a-body { font-family: 'Source Sans Pro', sans-serif; color: var(--navy); }
+    .a-body p { font-size: 18px; line-height: 1.75; margin: 0 0 22px; }
+    .a-body .a-first::first-letter { font-family: 'Cormorant Garamond', serif; float: left; font-size: 72px; line-height: .8; padding: 6px 10px 0 0; color: var(--gold); font-weight: 600; }
+    .a-quote { border-left: 3px solid var(--gold); padding: 6px 0 6px 22px; margin: 34px 0; font-family: 'Cormorant Garamond', serif; font-size: 28px; line-height: 1.3; color: var(--navy); font-style: italic; }
+    .a-sign { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--gold); margin-top: 30px; }
+
+    .a-btn { display: inline-block; min-width: 168px; text-align: center; padding: 10px 22px; border: 1px solid var(--navy); color: var(--navy); font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; transition: background .2s, border-color .2s, color .2s; }
+    .a-btn:hover { background: var(--gold); border-color: var(--gold); }
+
+    /* Faktaruta */
+    .a-fakta { background: var(--navy); color: #fff; padding: 28px; align-self: start; font-family: 'Source Sans Pro', sans-serif; }
+    .a-fakta img { width: 56px; margin-bottom: 14px; }
+    .a-fakta h3 { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; font-size: 24px; font-weight: 600; margin: 0 0 18px; }
+    .a-fakta dl { margin: 0; }
+    .a-fakta dt { color: var(--gold); text-transform: uppercase; font-size: 12px; letter-spacing: .1em; margin-top: 14px; }
+    .a-fakta dd { font-size: 16px; margin: 2px 0 0; }
+    .a-years { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+    .a-years span { border: 1px solid var(--gold); color: var(--gold); font-size: 13px; padding: 2px 10px; }
+    .a-years span.on { background: var(--gold); color: var(--navy); font-weight: 600; }
+
+    /* Sidfot */
+    .a-footer { background: var(--navy); color: #fff; padding: 48px 16px; text-align: center; font-family: 'Source Sans Pro', sans-serif; }
+    .a-footer img { height: 54px; margin: 0 auto 12px; display: block; }
+    .a-footer p { margin: 0; font-size: 14px; color: #c9ccd1; }
+    .a-footer a { color: var(--gold); text-decoration: none; }
+
+    @media (min-width: 768px) {
+      .a-hero__inner { padding: 110px 16px 230px; }
+      .a-title { font-size: 60px; }
+      .a-lead { font-size: 26px; }
+      .a-figure { margin-top: -190px; }
+      .a-content { grid-template-columns: 1fr 280px; gap: 56px; padding-top: 64px; }
+      .a-body p { font-size: 19px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="s-header">
+    <div class="s-header__in">
+      <a href="./index.html" class="s-brand">
+        <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago klubbmärke" />
+        <div>
+          <h1>Fiumelago</h1>
+          <p>Glädje, passion &amp; hybris sedan 2008</p>
+        </div>
+      </a>
+
+      <!-- DESKTOPMENY -->
+      <nav aria-label="Huvudmeny" class="s-nav">
+        <a href="./index.html#nyheter">Nyheter</a>
+        <a href="./index.html#laget">Laget</a>
+        <a href="./index.html#historia">Historia</a>
+        <a href="./index.html#trophy-room">Trophy Room</a>
+        <a href="./index.html#kontakt">Kontakt</a>
+      </nav>
+
+      <!-- HAMBURGERKNAPP (mobil) -->
+      <button id="menu-toggle" class="s-burger" aria-label="Meny" aria-controls="mobile-menu" aria-expanded="false">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILMENY -->
+  <nav id="mobile-menu" aria-label="Mobilmeny" class="s-mnav hidden">
+    <a href="./index.html">Hem</a>
+    <a href="./index.html#nyheter">Nyheter</a>
+    <a href="./index.html#laget">Laget</a>
+    <a href="./index.html#historia">Historia</a>
+    <a href="./index.html#trophy-room">Trophy Room</a>
+    <a href="./index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <!-- TOPPFÄLT -->
+  <section class="a-hero">
+    <div class="a-hero__bg"></div>
+    <div class="a-hero__fade"></div>
+    <div class="a-hero__inner">
+      <img src="./assets/aretsspelare.png" alt="" class="a-trophy" />
+      <p class="a-kicker">Nyheter · December 2026</p>
+      <h2 class="a-title">Årets spelare 2026 – igen!</h2>
+      <p class="a-lead">För andra året i rad står Mathias "Matte" Eidehall överst när Fiumelagos årets spelare koras.</p>
+    </div>
+  </section>
+
+  <!-- BILD -->
+  <figure class="a-figure">
+    <img src="./assets/matte2026.jpg" alt="Mathias Eidehall med utmärkelsen årets spelare 2026" />
+    <figcaption>Mathias Eidehall med utmärkelsen som årets spelare.</figcaption>
+  </figure>
+
+  <!-- INNEHÅLL -->
+  <main class="a-main">
+    <div class="a-content">
+      <article class="a-body">
+        <p class="a-first">
+          Matte tog emot utmärkelsen redan 2021 och 2025, och nu gör han det igen. Säsongen 2026 i
+          Herr Vardag Söder Division 3 bjöd på tuffa kvällar på Kvickentorp, men Matte var en av dem som
+          höll ihop laget när det blåste som mest.
+        </p>
+
+        <p>
+          Med lugnet på bollen, sin arbetskapacitet och sin fruktade frisparksfot var han en självklar
+          kandidat. När det brann till var det ofta Matte som tog ansvar.
+        </p>
+
+        <blockquote class="a-quote">
+          Årets spelare igen – lika självklar som förra året.
+        </blockquote>
+
+        <p>
+          Stort grattis, Matte – och tack för ännu en säsong med glädje, passion och hybris!
+        </p>
+
+        <p class="a-sign">/ Fiumelago</p>
+
+        <p style="margin-top: 36px;">
+          <a href="./index.html#nyheter" class="a-btn">&larr; Tillbaka till nyheter</a>
+        </p>
+      </article>
+
+      <aside class="a-fakta">
+        <img src="./assets/aretsspelare.png" alt="" />
+        <h3>Årets spelare</h3>
+        <dl>
+          <dt>Namn</dt>
+          <dd>Mathias Eidehall</dd>
+          <dt>Säsong</dt>
+          <dd>2026</dd>
+          <dt>Serie</dt>
+          <dd>Herr Vardag Söder Div 3</dd>
+          <dt>Utmärkelser</dt>
+          <dd>
+            <div class="a-years">
+              <span>2021</span><span>2025</span><span class="on">2026</span>
+            </div>
+          </dd>
+        </dl>
+      </aside>
+    </div>
+  </main>
+
+  <!-- SIDFOT -->
+  <footer class="a-footer">
+    <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" />
+    <p>Glädje, passion &amp; hybris sedan 2008 · <a href="./index.html">fiumelago.se</a></p>
+  </footer>
+
+  <!-- Hamburgermeny -->
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+        ham.classList.toggle('hidden');
+        cls.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+      });
+    })();
+  </script>
+</body>
+</html>

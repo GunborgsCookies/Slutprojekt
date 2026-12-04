@@ -107,13 +107,15 @@
 
                                                                   <!-- HERO -->
 <section id="hero" class="relative min-h-[100vh] md:min-h-screen text-white overflow-hidden z-0">
-
-
-  <div class="absolute inset-0 z-0">
-      <div class="w-full min-h-full bg-[url('/assets/ero_background.pngg')] bg-[#0A121A] bg-cover bg-center bg-no-repeat">
-      
-      </div>
-    </div>
+  <div class="absolute inset-0 z-0 bg-[#0A121A]">
+    <video
+      class="w-full h-full object-cover"
+      autoplay muted loop playsinline preload="auto"
+      poster="./assets/hero_background.png">
+      <source src="./assets/fiumelago-opener.webm" type="video/webm">
+      <source src="./assets/fiumelago-opener.mp4" type="video/mp4">
+    </video>
+  </div>
 
     <!-- INNEHÅLL HERO -->
   <div class="relative z-10 flex flex-col items-center max-w-[970px] mx-auto px-4 pt-[32px] md:pt-[90px] text-center">

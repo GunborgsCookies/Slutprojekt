@@ -34,7 +34,14 @@
       name: 'Mathias Eidehall',
       year: '2025',
       text: 'Dominant, spelskicklig och med en blick för avgörande ögonblick.'
-    }
+    },
+     {
+      img: './assets/ar2026matte.jpg',
+      name: 'Mathias Eidehall',
+      year: '2026',
+      text: 'Årets spelare igen, grattis! Lika självklar som förra året.'
+    },
+    
   ];
 
   let currentIndex = 4;

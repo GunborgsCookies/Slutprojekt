@@ -22,7 +22,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/snipers.png"
     },
     {
       "id": "match_3",
@@ -34,7 +34,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/pmfc.png"
     },
     {
       "id": "match_4",
@@ -46,7 +46,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/audeoredire.png"
     },
     {
       "id": "match_5",
@@ -58,7 +58,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/strogano.png"
     },
     {
       "id": "match_6",
@@ -70,7 +70,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/gambrinus.png"
     },
     {
       "id": "match_7",
@@ -82,7 +82,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/bondegatan.png"
     },
     {
       "id": "match_8",
@@ -106,7 +106,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/snipers.png"
     },
     {
       "id": "match_10",
@@ -118,7 +118,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/pmfc.png"
     },
     {
       "id": "match_11",
@@ -130,7 +130,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/audeoredire.png"
     },
     {
       "id": "match_12",
@@ -142,7 +142,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/strogano.png"
     },
     {
       "id": "match_13",
@@ -154,7 +154,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/gambrinus.png"
     },
     {
       "id": "match_14",
@@ -166,7 +166,7 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": ""
+      "logga": "./assets/icons/bondegatan.png"
     }
   ]
 }

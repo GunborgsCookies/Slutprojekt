@@ -117,20 +117,33 @@ document.addEventListener("DOMContentLoaded", () => {
             month: "long",
           });
 
+          const [vi, dom] = sista.resultat.split(/[\u2013-]/).map(Number);
+          const utfall = vi > dom ? "Vinst" : vi < dom ? "Förlust" : "Oavgjort";
+
           container.innerHTML = `
             <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] md:mt-[16px] md:mb-[24px] text-center">
               <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
                 Senaste match
               </div>
-              <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-[20px]">
-                <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+
+              <div class="w-full grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-2 md:gap-[24px]">
+                <div class="flex flex-col md:flex-row items-center md:justify-end gap-2 md:gap-4">
                   <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago" class="h-16 md:h-20" />
                   <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">Fiumelago</div>
                 </div>
-               <div class="text-[28px] md:text-[48px] text-[#A68F55] font-semibold leading-none whitespace-nowrap px-2 md:px-4">${sista.resultat.replace('-', ' – ')}</div>
-                <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
+                <div class="text-[28px] md:text-[48px] text-[#A68F55] font-semibold leading-none">vs.</div>
+                <div class="flex flex-col-reverse md:flex-row items-center md:justify-start gap-2 md:gap-4">
                   <div class="text-[32px] md:text-[48px] font-semibold uppercase leading-none">${sista.motstandare}</div>
                   <img src="${sista.logga}" alt="${sista.motstandare}" class="h-16 md:h-20" />
+                </div>
+              </div>
+
+              <div class="flex flex-col items-center mt-[8px]">
+                <div class="text-white text-[40px] md:text-[56px] font-semibold leading-none whitespace-nowrap" style="font-variant-numeric: lining-nums;">
+                  ${vi} – ${dom}
+                </div>
+                <div class="text-[#A68F55] text-[14px] md:text-[16px] uppercase tracking-[0.3em] mt-[8px]">
+                  ${utfall}
                 </div>
               </div>
             </div>

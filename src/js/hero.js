@@ -130,13 +130,12 @@ document.addEventListener("DOMContentLoaded", () => {
               .sm-namn { font-size: 26px; font-weight: 600; text-transform: uppercase; line-height: 1.05; }
               .sm-logo { height: 52px; width: auto; }
               @media (min-width: 768px) {
-                .sm-rad { display: grid; grid-template-columns: 1fr auto 1fr; gap: 28px; }
-                .sm-lag { flex-direction: row; gap: 16px; }
-                .sm-vanster { justify-content: flex-end; }
-                .sm-hoger { justify-content: flex-start; }
-                .sm-vs { font-size: 32px; }
+                .sm-rad { display: grid; grid-template-columns: 1fr auto 1fr; max-width: 600px; margin: 28px auto 4px; align-items: start; gap: 24px; }
+                .sm-lag { flex-direction: column; align-items: center; gap: 14px; }
+                .sm-vs { font-size: 32px; margin-top: 18px; }
+                .sm-hoger .sm-logo { order: -1; }
                 .sm-res { font-size: 52px; }
-                .sm-namn { font-size: 34px; }
+                .sm-namn { font-size: 30px; text-align: center; text-wrap: balance; }
                 .sm-logo { height: 64px; }
                 .sm-utfall { font-size: 17px; }
               }

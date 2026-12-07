@@ -74,7 +74,12 @@
     .flikar button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #6b7480; cursor: pointer; }
     .flikar button.vald { color: var(--navy); border-bottom-color: var(--gold); }
     .sasongrad { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
-    .sasongrad .filter { margin: 0; }
+    .sasongrad .filter { margin: 0; flex-wrap: wrap; }
+    .filter button .prick { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-left: 6px; vertical-align: middle; }
+    .filter button.ny-sasong { border-style: dashed; color: var(--gold-d); }
+    .aktivrad { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: #fff; border-left: 3px solid var(--gold); padding: 12px 14px; margin: 0 0 16px; font-size: 14px; }
+    .aktivrad b { font: 700 18px/1 'Cormorant Garamond', serif; }
+    .aktivrad .knapp { padding: 10px 14px; font-size: 12px; }
     .mrad { display: grid; grid-template-columns: 52px 32px 1fr auto auto; align-items: center; gap: 10px; background: #fff; padding: 10px 12px; }
     .mrad .d { text-align: center; line-height: 1; }
     .mrad .d b { display: block; font: 700 20px/1 'Cormorant Garamond', serif; }
@@ -151,24 +156,13 @@
 <main class="sida" id="vy-login">
   <div class="login">
     <h1>Logga in</h1>
-    <p class="under">Skriv och publicera matchreferat direkt på fiumelago.se.</p>
     <div class="fel dold" id="login-fel"></div>
     <div class="falt">
-      <label for="nyckel">Inloggningsnyckel</label>
-      <input id="nyckel" type="password" autocomplete="current-password" placeholder="github_pat_…" />
-      <div class="hjalp">Du får nyckeln av Alexander. Den fungerar bara för Fiumelagos sajt.</div>
+      <label for="nyckel">Nyckel</label>
+      <input id="nyckel" type="password" autocomplete="current-password" placeholder="" />
     </div>
     <label class="kryss"><input type="checkbox" id="kom-ihag" checked /> Kom ihåg mig på den här enheten</label>
     <button class="knapp hel" id="logga-in">Logga in</button>
-    <details class="hur">
-      <summary>Hur skapar man en nyckel? (för Alexander)</summary>
-      <ol>
-        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
-        <li>Repository access: <b>Only select repositories</b> → GunborgsCookies/Slutprojekt.</li>
-        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Inget annat.</li>
-        <li>Välj en giltighetstid, till exempel ett år, och skicka nyckeln till kaptenen privat.</li>
-      </ol>
-    </details>
   </div>
 </main>
 
@@ -181,6 +175,7 @@
 <main class="sida dold" id="vy-lista">
   <h1>Referat</h1>
   <p class="under" id="hej">Välj en match att skriva om.</p>
+  <div class="filter" id="ref-ar" style="flex-wrap:wrap"></div>
   <div class="filter" id="filter">
     <button data-f="alla" class="vald">Alla</button>
     <button data-f="saknas">Saknar referat</button>
@@ -192,7 +187,8 @@
 <!-- 2b. MATCHER (spelschema + resultat) -->
 <main class="sida dold" id="vy-matcher">
   <h1>Matcher</h1>
-  <p class="under">Lägg in nästa års spelschema och fyll i resultaten efter varje match. Startsidan visar automatiskt den senaste säsongen.</p>
+  <p class="under">Lägg in nästa års spelschema och fyll i resultaten efter varje match. Startsidan visar den säsong som är markerad som aktiv.</p>
+  <div class="aktivrad" id="aktivrad"></div>
   <div class="sasongrad">
     <div class="filter" id="ar-filter"></div>
     <div class="falt" style="margin:0;min-width:150px"><label for="f-division">Division</label><input id="f-division" placeholder="Division 3" /></div>
@@ -315,7 +311,7 @@ async function sparaFil(fil, innehallB64, sha, meddelande) {
 }
 
 /* ================== DATA ================== */
-let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null;
+let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null, REF_AR = null;
 let KANDA_LAG = {};
 let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, FILTER = "alla";
 
@@ -344,9 +340,14 @@ function visaVy(v) {
 }
 
 function ritaLista() {
-  const saknas = MATCHER.filter(m => !REFERAT[m.id]).length;
-  $("hej").textContent = saknas ? `${saknas} av ${MATCHER.length} matcher saknar referat.` : "Alla matcher har referat. Snyggt!";
-  $("lista").innerHTML = MATCHER.filter(m => FILTER === "alla" || (FILTER === "klara") === !!REFERAT[m.id]).map(m => {
+  const aktiv = String(DATA.aktivSasong || "");
+  const arLista = [...new Set(MATCHER.map(m => m.datum.slice(0, 4)))].sort().reverse();
+  if (!REF_AR || !arLista.includes(REF_AR)) REF_AR = arLista.includes(aktiv) ? aktiv : arLista[0];
+  $("ref-ar").innerHTML = arLista.length > 1 ? arLista.map(a => `<button data-ar="${a}" class="${a === REF_AR ? "vald" : ""}">${a}${a === aktiv ? '<span class="prick"></span>' : ""}</button>`).join("") : "";
+  const MATCHER_AR = MATCHER.filter(m => m.datum.startsWith(REF_AR || ""));
+  const saknas = MATCHER_AR.filter(m => !REFERAT[m.id]).length;
+  $("hej").textContent = !MATCHER_AR.length ? "Inga spelade matcher än." : saknas ? `${saknas} av ${MATCHER_AR.length} matcher saknar referat.` : "Alla matcher har referat. Snyggt!";
+  $("lista").innerHTML = MATCHER_AR.filter(m => FILTER === "alla" || (FILTER === "klara") === !!REFERAT[m.id]).map(m => {
     const d = new Date(m.datum), har = !!REFERAT[m.id];
     return `<li><button class="rad${har ? " klar" : ""}" data-id="${m.id}">
       <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
@@ -407,10 +408,18 @@ async function forminskaBild(fil) {
 const arAv = m => m.datum.slice(0, 4);
 function markeraAndrat() { ANDRAT = true; $("m-osparat").textContent = "Osparade ändringar"; $("m-osparat").style.color = "var(--gold-d)"; }
 function ritaMatcher() {
-  const ar = [...new Set(DATA.matcher.map(arAv))].sort().reverse();
-  if (!VALT_AR || !ar.includes(VALT_AR)) VALT_AR = ar[0] || String(new Date().getFullYear());
-  if (!ar.includes(VALT_AR)) ar.unshift(VALT_AR);
-  $("ar-filter").innerHTML = ar.map(a => `<button data-ar="${a}" class="${a === VALT_AR ? "vald" : ""}">${a}</button>`).join("");
+  const aktiv = String(DATA.aktivSasong || "");
+  const ar = [...new Set([...DATA.matcher.map(arAv), ...(DATA.sasonger || []).map(String), aktiv].filter(Boolean))].sort().reverse();
+  if (!VALT_AR || !ar.includes(VALT_AR)) VALT_AR = ar.includes(aktiv) ? aktiv : (ar[0] || String(new Date().getFullYear()));
+  $("ar-filter").innerHTML = ar.map(a => `<button data-ar="${a}" class="${a === VALT_AR ? "vald" : ""}">${a}${a === aktiv ? '<span class="prick" title="Aktiv på sajten"></span>' : ""}</button>`).join("") + `<button class="ny-sasong" data-ny="1">+ Ny säsong</button>`;
+  $("aktivrad").innerHTML = VALT_AR === aktiv
+    ? `<span><b>${aktiv}</b> är aktiv säsong – visas i heron på startsidan.</span>`
+    : `<span>Aktiv på sajten: <b>${aktiv || "–"}</b>. ${VALT_AR > aktiv ? "Fyll i schemat – inget syns förrän du aktiverar." : "Arkiverad säsong."}</span><button class="knapp sek" id="gor-aktiv">Gör ${VALT_AR} till aktiv säsong</button>`;
+  const ga = $("gor-aktiv");
+  if (ga) ga.onclick = () => {
+    if (!confirm(`Gör ${VALT_AR} till aktiv säsong? Heron på startsidan byter till ${VALT_AR} när du sparar. ${aktiv} hamnar i arkivet på matchsidan.`)) return;
+    DATA.aktivSasong = VALT_AR; markeraAndrat(); ritaMatcher();
+  };
   $("f-division").value = (DATA.divisioner || {})[VALT_AR] || "";
   const lista = DATA.matcher.map((m, i) => ({ m, i })).filter(({ m }) => arAv(m) === VALT_AR).sort((a, b) => (a.m.datum + a.m.tid).localeCompare(b.m.datum + b.m.tid));
   $("m-lista").innerHTML = lista.map(({ m, i }) => {
@@ -424,7 +433,19 @@ function ritaMatcher() {
     </li>`;
   }).join("") || `<li class="under">Inga matcher för ${VALT_AR} än. Lägg till nedan.</li>`;
 }
-$("ar-filter").onclick = e => { const b = e.target.closest("button"); if (!b) return; VALT_AR = b.dataset.ar; ritaMatcher(); };
+$("ar-filter").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.ny) {
+    const alla = [...DATA.matcher.map(arAv), ...(DATA.sasonger || []).map(String), String(DATA.aktivSasong || "")].filter(Boolean);
+    const forslag = String(Math.max(new Date().getFullYear(), ...alla.map(Number)) + 1);
+    const nytt = (prompt("Vilket år?", forslag) || "").trim();
+    if (!/^20\d\d$/.test(nytt)) return;
+    DATA.sasonger = [...new Set([...(DATA.sasonger || []).map(String), nytt])].sort();
+    VALT_AR = nytt; markeraAndrat(); ritaMatcher(); toast(`Säsong ${nytt} skapad – lägg till matcher nedan`);
+    return;
+  }
+  VALT_AR = b.dataset.ar; ritaMatcher();
+};
 $("f-division").oninput = () => { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: $("f-division").value.trim() }; markeraAndrat(); };
 $("m-lista").addEventListener("change", e => {
   if (!e.target.matches("input.res")) return;
@@ -439,13 +460,16 @@ $("m-lista").addEventListener("click", e => {
   if (!confirm(`Ta bort matchen mot ${m.motstandare} ${m.datum}?`)) return;
   DATA.matcher.splice(+b.dataset.i, 1); markeraAndrat(); ritaMatcher();
 });
+$("n-datum").onfocus = () => { if (!$("n-datum").value && VALT_AR) $("n-datum").value = `${VALT_AR}-05-01`; };
 $("n-mot").oninput = () => { const l = KANDA_LAG[$("n-mot").value.trim()]; $("n-logga-info").textContent = l ? "Loggan hittades ✓" : "Nytt lag – får en standardlogga tills en egen läggs till."; };
 $("n-lagg-till").onclick = () => {
   const datum = $("n-datum").value, mot = $("n-mot").value.trim();
   if (!datum || !mot) return toast("Fyll i datum och motståndare", "err");
   let id = "m" + datum.replace(/-/g, ""), n = 2; while (DATA.matcher.some(x => x.id === id)) id = "m" + datum.replace(/-/g, "") + "_" + n++;
   DATA.matcher.push({ id, datum, tid: $("n-tid").value || "20:30", motstandare: mot, hemma: $("n-hemma").value === "1", resultat: "", referat: "", spelad: false, arena: $("n-arena").value.trim() || "Kvickentorps BP", logga: KANDA_LAG[mot] || "./assets/icons/fiumelago.png", _ny: true });
-  VALT_AR = datum.slice(0, 4); markeraAndrat(); ritaMatcher();
+  VALT_AR = datum.slice(0, 4);
+  DATA.sasonger = [...new Set([...(DATA.sasonger || []).map(String), VALT_AR])].sort();
+  markeraAndrat(); ritaMatcher();
   $("n-mot").value = ""; $("n-datum").value = ""; toast(`Tillagd: ${mot} ${datum}`);
 };
 $("m-spara").onclick = async () => {
@@ -486,6 +510,7 @@ $("logga-in").onclick = async () => {
 $("nyckel").addEventListener("keydown", e => { if (e.key === "Enter") $("logga-in").click(); });
 $("logga-ut").onclick = () => { lagra.del(NYCKEL_KEY); NYCKEL = null; $("nyckel").value = ""; visaVy("vy-login"); };
 $("filter").onclick = e => { const b = e.target.closest("button"); if (!b) return; FILTER = b.dataset.f; [...$("filter").children].forEach(x => x.classList.toggle("vald", x === b)); ritaLista(); };
+$("ref-ar").onclick = e => { const b = e.target.closest("button"); if (!b) return; REF_AR = b.dataset.ar; ritaLista(); };
 $("lista").onclick = e => { const b = e.target.closest(".rad"); if (b) oppna(b.dataset.id); };
 $("till-lista").onclick = () => { ritaLista(); visaVy("vy-lista"); };
 

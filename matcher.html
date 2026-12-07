@@ -176,9 +176,11 @@ const MAN = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","
 Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()), fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({})), fetch("./src/data/historik.json").then(r => r.json()).catch(() => ({ sasonger: [] }))]).then(([d, ref, hist]) => {
   REFERAT = ref;
   const alla = d.matcher;
-  const arLista = [...new Set(alla.map(x => x.datum.slice(0, 4)))].sort().reverse();
+  const aktiv = String(d.aktivSasong || "");
+  // nyare säsonger än den aktiva visas inte förrän de aktiveras i admin
+  const arLista = [...new Set([...alla.map(x => x.datum.slice(0, 4)), aktiv].filter(Boolean))].filter(a => !aktiv || a <= aktiv).sort().reverse();
   const divAr = ar => (d.divisioner || {})[ar] || ((hist.sasonger || []).find(s => String(s.ar) === ar) || {}).division || "";
-  let valtAr = arLista[0];
+  let valtAr = aktiv || arLista[0];
 
   function ritaLista() {
     const m = alla.filter(x => x.spelad && x.datum.startsWith(valtAr)).sort((a, b) => b.datum.localeCompare(a.datum));
@@ -198,7 +200,7 @@ Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
     document.getElementById("m-lista").innerHTML = (kommande.length ? `<li class="r-tom" style="padding:14px 0 8px;text-align:left">Kommande</li>` + kommande.map(x => rad(x, false)).join("") + (m.length ? `<li class="r-tom" style="padding:22px 0 8px;text-align:left">Spelade</li>` : "") : "") + m.map(x => rad(x, true)).join("");
     document.getElementById("m-sum").textContent = m.length ? `${m.length} matcher · ${v} vinster · ${o} oavgjorda · ${f} förluster` : `${kommande.length} matcher i schemat`;
     document.getElementById("m-kicker").textContent = `Säsongen ${valtAr}${divAr(valtAr) ? " · " + divAr(valtAr) : ""}`;
-    document.getElementById("m-ar").innerHTML = arLista.length > 1 ? arLista.map(a => `<button data-ar="${a}" class="${a === valtAr ? "vald" : ""}">${a}</button>`).join("") : "";
+    document.getElementById("m-ar").innerHTML = arLista.length > 1 ? arLista.map(a => `<button data-ar="${a}" class="${a === valtAr ? "vald" : ""}">${a}${a === aktiv ? "" : ""}</button>`).join("") : "";
   }
   document.getElementById("m-ar").onclick = e => { const b = e.target.closest("button"); if (b) { valtAr = b.dataset.ar; ritaLista(); } };
   ritaLista();

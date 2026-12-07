@@ -15,6 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
 
 
   <!-- iPhone icon -->
@@ -52,6 +53,7 @@
   <script src="./src/js/weather.js" defer></script>
   <script src="./src/js/tabellscroll.js" defer></script>
   <script src="./src/js/nyheter.js" defer></script>
+  <script src="./src/js/karusell.js" defer></script>
   <script src="./src/js/spelare.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
@@ -536,42 +538,15 @@
 
 
 <div class="swiper laget-swiper w-full max-w-[960px] px-4 flex-1 flex items-end z-10">
-  <div class="swiper-wrapper h-full items-end">
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Patrik Kenney, försvarare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Patrik Kenney" data-position="Försvarare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Jesper Kenney, försvarare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Jesper Kenney" data-position="Försvarare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Filip Jäätmaa, försvarare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Filip Jäätmaa" data-position="Försvarare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Viktor Sundin, målvakt" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Viktor Sundin" data-position="Målvakt" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Johan Bartoli, mittfältare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Johan Bartoli" data-position="Mittfältare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Joakim Folstad, mittfältare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Joakim Folstad" data-position="Mittfältare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Mathias Eidehall, mittfältare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Mathias Eidehall" data-position="Mittfältare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Viktor Sundin, mittfältare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Viktor Sundin" data-position="Mittfältare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Richard Hansson, anfallare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Richard Hansson" data-position="Anfallare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Viktor Köpcke, anfallare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Viktor Köpcke" data-position="Anfallare" />
-    </div>
-    <div class="swiper-slide flex justify-center items-end h-full">
-      <img src="./assets/play11.png" alt="Porträtt av Alexander Haanpää, anfallare" class="player-img h-[350px] object-bottom object-contain scale-100 opacity-90 transition-transform transition-opacity duration-300 origin-bottom" data-player="Alexander Haanpää" data-position="Anfallare" />
-    </div>
-  </div>
+  <div class="swiper-wrapper h-full items-end"></div>
 </div>
+<style>
+  .laget-swiper .karusell-troja { height: 330px; width: 100%; transform-origin: bottom center; transition: transform .3s, opacity .3s; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  .laget-swiper .player-img { cursor: pointer; }
+  .laget-swiper .karusell-slide { display: flex; justify-content: center; align-items: flex-end; height: 330px; }
+  .laget-swiper .karusell-foto { width: auto; max-width: 100%; max-height: 330px; height: auto; transform-origin: bottom center; transition: transform .3s, opacity .3s; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
+  @media (min-width: 768px) { .laget-swiper .swiper-slide-active .karusell-troja, .laget-swiper .swiper-slide-active .karusell-foto { transform: scale(1.25); } }
+</style>
 
 
 

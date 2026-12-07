@@ -15,7 +15,8 @@
       "hallnaNollor": null,
       "aretsSpelare": [],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "karusellBild": "./assets/play11-karusell.png"
     },
     {
       "id": "patrik-kenney",

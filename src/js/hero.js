@@ -33,14 +33,33 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // Hämta data
+  const referatP = fetch('./src/data/referat.json?ts=' + Date.now()).then(r => r.ok ? r.json() : {}).catch(() => ({}));
   fetch('./src/data/data.json?ts=' + Date.now())
     .then(res => {
       if (!res.ok) {
         throw new Error(`Kunde inte hämta data.json: ${res.status}`);
       }
-      return res.json();
+      return Promise.all([res.json(), referatP]);
     })
-    .then(data => {
+    .then(([data, REFERAT]) => {
+      // stil för "Läs referat" på matchkorten
+      if (!document.getElementById('mk-ref-stil')) {
+        document.head.insertAdjacentHTML('beforeend', `<style id="mk-ref-stil">
+          a.match-card { text-decoration: none; position: relative; }
+          /* långa lagnamn: max två rader, lika höjd på alla kort så att resultatet stannar i kortet */
+          .match-card .my-2 { margin-top: 4px; margin-bottom: 4px; }
+          .match-card .match-teams { line-height: 1.15; margin: 4px 0; min-height: 2.3em; display: flex; align-items: center; justify-content: center; text-wrap: balance; }
+          .mk-ref { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: rgba(10,18,26,.86); color: #A68F55; font-family: 'Source Sans Pro', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; opacity: 0; transition: opacity .25s ease; z-index: 2; }
+          .mk-ref::before { content: ""; width: 28px; height: 2px; background: #A68F55; }
+          a.match-card:hover .mk-ref, a.match-card:focus-visible .mk-ref { opacity: 1; }
+          .mk-ref-prick { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #A68F55; box-shadow: 0 0 0 3px rgba(166,143,85,.3); }
+          @media (hover: none) {
+            .mk-ref { inset: 0 0 auto 0; height: auto; flex-direction: row; padding: 6px; font-size: 10px; opacity: 1; background: rgba(10,18,26,.8); }
+            .mk-ref::before { width: 10px; }
+            .mk-ref-prick { display: none; }
+          }
+        </style>`);
+      }
 
       const idag = new Date();
       idag.setHours(0, 0, 0, 0);
@@ -187,7 +206,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       // Skapa matchkort (HTML-sträng)
       function createMatchCard(match) {
-        const { datum, tid, motstandare, resultat, spelad, logga, referat } = match;
+        const { datum, tid, motstandare, resultat, spelad, logga } = match;
+        const harReferat = !!REFERAT[match.id];
         const status = spelad ? "Avslutad match" : "Kommande match";
         const fiumelagoLogo = "./assets/icons/fiumelago.png";
 
@@ -200,15 +220,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
         const baseClass = `match-card${spelad ? ` avslutad ${resultClass}` : ""}`;
-        const allClasses = referat ? `${baseClass} referat-card` : baseClass;
-        const referatAttr = referat ? `data-referat="${referat}"` : "";
+        const allClasses = baseClass;
 
         const mainInfo = spelad
           ? `<div class="match-result-label">Resultat</div><div class="match-result">${resultat}</div>`
           : `<div class="match-result-label">Speldatum</div><div class="match-result">${datum} ${tid}</div>`;
 
         return `
-          <div class="${allClasses} flex flex-col justify-between items-center text-center p-4 h-full" ${referatAttr}>
+          <${harReferat ? `a href="./matcher.html#${match.id}"` : "div"} class="${allClasses} flex flex-col justify-between items-center text-center p-4 h-full">
+            ${harReferat ? `<span class="mk-ref-prick" aria-hidden="true"></span><span class="mk-ref">Läs referat</span>` : ""}
             <div class="match-status">${status}</div>
             <div class="my-2 flex flex-col items-center">
               <img src="${fiumelagoLogo}" alt="Fiumelago" class="match-logo" />
@@ -218,7 +238,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <img src="${logga}" alt="${motstandare}" class="match-logo" />
             </div>
             <div class="mt-2">${mainInfo}</div>
-          </div>
+          </${harReferat ? "a" : "div"}>
         `;
       }
 

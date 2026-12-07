@@ -15,8 +15,7 @@
       "hallnaNollor": null,
       "aretsSpelare": [],
       "citat": "",
-      "sasonger": [],
-      "karusellBild": "./assets/play11-karusell.png"
+      "sasonger": []
     },
     {
       "id": "patrik-kenney",
@@ -156,7 +155,7 @@
       "id": "viktor-sundin",
       "namn": "Viktor Sundin",
       "nummer": 23,
-      "position": "Mittfältare",
+      "position": "Målvakt",
       "roll": "",
       "sedan": 2008,
       "bild": "",
@@ -167,7 +166,8 @@
       "hallnaNollor": null,
       "aretsSpelare": [],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "karusellBild": "./assets/play11-karusell.png"
     },
     {
       "id": "richard-hansson",

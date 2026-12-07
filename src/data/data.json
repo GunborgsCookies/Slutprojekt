@@ -175,5 +175,8 @@
       "arena": "Kvickentorps BP",
       "logga": "./assets/icons/bondegatan.png"
     }
-  ]
+  ],
+  "korpen": {
+    "2026": "https://korpenstockholm.zoezi.se/serie/8368"
+  }
 }

@@ -42,8 +42,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return Promise.all([res.json(), referatP]);
     })
     .then(([data, REFERAT]) => {
-      // visa bara den senaste säsongen (året med senast datum i data.json)
-      const aktuelltAr = data.matcher.reduce((mx, m) => m.datum > mx ? m.datum : mx, "").slice(0, 4);
+      // visa bara den aktiva säsongen (väljs i admin)
+      const aktuelltAr = String(data.aktivSasong || data.matcher.reduce((mx, m) => m.datum > mx ? m.datum : mx, "").slice(0, 4));
       data.matcher = data.matcher.filter(m => m.datum.startsWith(aktuelltAr));
       // stil för "Läs referat" på matchkorten
       if (!document.getElementById('mk-ref-stil')) {

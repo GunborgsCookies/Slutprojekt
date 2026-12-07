@@ -13,13 +13,20 @@
     const sasonger = data.sasonger.filter(s => Array.isArray(s.tabell)).sort((a, b) => b.ar - a.ar);
     const ar = [NU, ...sasonger.map(s => s.ar)];
     rad.innerHTML = ar.map(a => `<button type="button" data-ar="${a}" class="${a === NU ? "vald" : ""}">${a}</button>`).join("");
+    const nu = data.sasonger.find(x => x.ar === NU);
+    const visaNu = () => {
+      tbody.innerHTML = original;
+      [...tbody.rows].forEach(tr => { if (/fiumelago/i.test(tr.textContent)) tr.classList.add("sasong-vi"); });
+      info.textContent = nu ? `${nu.division} · ${nu.serie} · Fiumelago ${nu.placering}:a av ${nu.antal_lag}` : "";
+    };
+    visaNu();
 
     rad.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       rad.querySelectorAll("button").forEach(x => x.classList.toggle("vald", x === b));
       const valt = +b.dataset.ar;
       rubrikAr.textContent = valt;
-      if (valt === NU) { tbody.innerHTML = original; info.textContent = ""; return; }
+      if (valt === NU) { visaNu(); return; }
       const s = sasonger.find(x => x.ar === valt);
       tbody.innerHTML = s.tabell.map((t, i) => {
         const vi = /fiumelago/i.test(t.lag);

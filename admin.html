@@ -149,7 +149,10 @@
     .steg button { width: 34px; height: 34px; border: 0; background: #f3f4f6; font-size: 20px; cursor: pointer; color: var(--navy); }
     .steg b { width: 28px; text-align: center; font: 700 20px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
     .steg b.noll { color: #c3c7cc; }
-    .p-mv { justify-self: end; }
+    .p-mv { justify-self: end; display: flex; gap: 6px; }
+    .p-mv button { white-space: nowrap; min-width: 44px; }
+    .p-mv button.stjarna { font-size: 16px; padding: 0 9px; }
+    .p-mv button.stjarna.pa { background: var(--gold); border-color: var(--gold); color: var(--navy); }
     .p-mv button { height: 36px; background: none; border: 1px solid #c9ccd1; padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; color: #5b6570; }
     .p-mv button.pa { background: var(--navy); border-color: var(--navy); color: #fff; }
     .bas-info { background: #f8f3e6; border-left: 3px solid var(--gold); padding: 10px 12px; font-size: 13px; color: #5b4a20; margin: -4px 0 18px; line-height: 1.45; }
@@ -368,11 +371,12 @@
     <div class="hjalp">Tom rad mellan stycken. Markera text och tryck <b>Fetstil</b>, eller skriv **så här**.</div>
   </div>
 
-  <h2 class="sektion">Fakta</h2>
-  <div class="grid2">
-    <div class="falt"><label for="f-mal">Målskyttar</label><input id="f-mal" placeholder="Eidehall 2, Köpcke" /></div>
-    <div class="falt"><label for="f-assist">Assist</label><input id="f-assist" placeholder="Jäätmaa" /></div>
-    <div class="falt"><label for="f-lirare">Matchens lirare</label><input id="f-lirare" list="spelarlista" placeholder="Välj eller skriv" /></div>
+  <h2 class="sektion">Laget, mål och assist</h2>
+  <p class="hjalp" style="margin:-4px 0 10px">Bocka i vilka som spelade och tryck + för mål och assist. ★ = matchens lirare. Fakta-rutan i referatet skrivs av sig själv, och samma uppgifter hamnar i matchprotokollet och på spelarnas profiler.</p>
+  <div class="p-sum" id="f-psum" style="top:64px"></div>
+  <ul class="lista" id="f-plista"></ul>
+  <input type="hidden" id="f-lirare" />
+  <div class="grid2" style="margin-top:16px">
     <div class="falt"><label for="f-halvtid">Halvtid</label><input id="f-halvtid" placeholder="1–2" /></div>
   </div>
   <datalist id="spelarlista"></datalist>
@@ -509,6 +513,9 @@ function ritaLista() {
   }).join("") || `<li class="under">Inga matcher här.</li>`;
 }
 
+let P_ED = null;
+function ritaEdProt() { protRita($("f-plista"), $("f-psum"), P_ED, AKTIV, true); $("f-lirare").value = faktaFranProt(P_ED).lirare; }
+$("f-plista").onclick = e => { if (protKlick(e, P_ED)) { ritaEdProt(); sparaUtkast(); } };
 function oppna(id) {
   AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null; NY_LBILD = null;
   const r = REFERAT[id] || {}, d = new Date(AKTIV.datum), [vi, dom] = AKTIV.resultat.split(/[-–]/);
@@ -524,7 +531,10 @@ function oppna(id) {
     mal: fakta["målskyttar"] || fakta["målskytt"] || "", assist: fakta["assist"] || "", lirare: fakta["matchens lirare"] || "", halvtid: fakta["halvtid"] || "",
     av: r.av || STANDARD_AV, bild: r.bild || "", lbild: (r.lirare || {}).bild || "", ltext: (r.lirare || {}).text || "" };
   $("f-rubrik").value = v.rubrik; $("f-ingress").value = v.ingress; $("f-text").value = v.text;
-  $("f-mal").value = v.mal; $("f-assist").value = v.assist; $("f-lirare").value = v.lirare; $("f-halvtid").value = v.halvtid; $("f-av").value = v.av;
+  P_ED = JSON.parse(JSON.stringify(v.prot || AKTIV.protokoll || tomtProt())); if (!("lirare" in P_ED)) P_ED.lirare = null;
+  if (!P_ED.lirare && v.lirare) { const hit = SP_DATA.spelare.find(x => x.namn === v.lirare || efternamn(x.namn) === v.lirare.trim().split(" ").pop()); if (hit) { P_ED.lirare = hit.id; if (!P_ED.spelade.includes(hit.id)) P_ED.spelade.push(hit.id); } }
+  ritaEdProt();
+  $("f-halvtid").value = v.halvtid; $("f-av").value = v.av;
   $("f-bild").dataset.befintlig = v.bild || "";
   $("tumme").style.backgroundImage = v.bild ? `url(${v.bild})` : "";
   $("l-bild").dataset.befintlig = v.lbild || ""; $("l-text").value = v.ltext || "";
@@ -536,7 +546,8 @@ function oppna(id) {
 }
 
 function lasFormular() {
-  const fakta = [["Målskyttar", $("f-mal").value], ["Assist", $("f-assist").value], ["Matchens lirare", $("f-lirare").value], ["Halvtid", $("f-halvtid").value]]
+  const ff = faktaFranProt(P_ED);
+  const fakta = [["Målskyttar", ff.mal], ["Assist", ff.assist], ["Matchens lirare", ff.lirare], ["Halvtid", $("f-halvtid").value]]
     .filter(([, v]) => v.trim()).map(([k, v]) => [k, v.trim()]);
   return {
     rubrik: $("f-rubrik").value.trim(),
@@ -702,29 +713,40 @@ function oppnaProtokoll(id) {
   $("p-huvud").innerHTML = `<div class="meta">${d.getDate()} ${MAN[d.getMonth()]} ${d.getFullYear()} · Matchprotokoll</div><div class="res">${vi} – ${dom}</div><div>Fiumelago – ${esc(P_MATCH.motstandare)}</div>`;
   $("p-osparat").textContent = ""; ritaProtokoll(); visaVy("vy-protokoll");
 }
-function ritaProtokoll() {
+function ritaProtokoll() { protRita($("p-lista"), $("p-sum"), P, P_MATCH, false); }
+function protRita(listaEl, sumEl, P, match, medStjarna) {
   const ordn = { "Målvakt": 0, "Försvarare": 1, "Mittfältare": 2, "Anfallare": 3 };
   const trupp = SP_DATA.spelare.filter(x => !x.slutat || P.spelade.includes(x.id)).sort((a, b) => (ordn[a.position] ?? 9) - (ordn[b.position] ?? 9) || (a.nummer ?? 99) - (b.nummer ?? 99));
-  $("p-lista").innerHTML = trupp.map(x => { const med = P.spelade.includes(x.id), g = P.mal[x.id] || 0, a = P.assist[x.id] || 0; return `
+  listaEl.innerHTML = trupp.map(x => { const med = P.spelade.includes(x.id), g = P.mal[x.id] || 0, a = P.assist[x.id] || 0; return `
     <li class="p-rad${med ? "" : " av"}" data-id="${x.id}">
       <button class="p-namn" data-t="med"><span class="p-bock">${med ? "✓" : ""}</span><span style="min-width:0"><span class="t">${x.nummer ?? ""} ${esc(x.namn)}</span><small>${x.position}</small></span></button>
       <div class="steg"><span>Mål</span><div><button data-t="mal" data-d="-1">−</button><b class="${g ? "" : "noll"}">${g}</b><button data-t="mal" data-d="1">+</button></div></div>
       <div class="steg"><span>Assist</span><div><button data-t="assist" data-d="-1">−</button><b class="${a ? "" : "noll"}">${a}</b><button data-t="assist" data-d="1">+</button></div></div>
-      <div class="p-mv"><button data-t="mv" class="${P.mv === x.id ? "pa" : ""}" title="Stod i mål">${P.mv === x.id ? "✓ Målvakt" : "Målvakt"}</button></div>
+      <div class="p-mv">${medStjarna ? `<button data-t="lirare" class="stjarna${P.lirare === x.id ? " pa" : ""}" title="Matchens lirare">★</button>` : ""}<button data-t="mv" class="${P.mv === x.id ? "pa" : ""}" title="Stod i mål">${P.mv === x.id ? "✓ MV" : "MV"}</button></div>
     </li>`; }).join("");
-  const vi = +P_MATCH.resultat.split("-")[0], dom = +P_MATCH.resultat.split("-")[1];
+  const vi = +match.resultat.split(/[-–]/)[0], dom = +match.resultat.split(/[-–]/)[1];
   const mal = Object.values(P.mal).reduce((s, v) => s + v, 0), ass = Object.values(P.assist).reduce((s, v) => s + v, 0);
   const fel = mal > vi ? `${mal - vi} mål för mycket` : mal < vi ? `${vi - mal} mål saknar målskytt` : "";
-  $("p-sum").className = "p-sum" + (fel && mal > vi ? " varn" : "");
-  $("p-sum").innerHTML = `<span><b>${P.spelade.length}</b> spelade · <b>${mal}</b>/${vi} mål · <b>${ass}</b> assist</span><span>${fel ? (mal > vi ? "⚠ " : "") + fel : "✓ Går ihop"}${P.mv ? (dom === 0 ? " · nolla 🧤" : "") : " · ingen målvakt vald"}</span>`;
+  sumEl.className = "p-sum" + (fel && mal > vi ? " varn" : "");
+  sumEl.innerHTML = `<span><b>${P.spelade.length}</b> spelade · <b>${mal}</b>/${vi} mål · <b>${ass}</b> assist</span><span>${fel ? (mal > vi ? "⚠ " : "") + fel : "✓ Går ihop"}${P.mv ? (dom === 0 ? " · nolla 🧤" : "") : " · ingen målvakt vald"}</span>`;
 }
-$("p-lista").onclick = e => {
-  const b = e.target.closest("button"); if (!b) return; const id = b.closest(".p-rad").dataset.id, t = b.dataset.t;
+function protKlick(e, P) {
+  const b = e.target.closest("button"); if (!b) return false; const id = b.closest(".p-rad").dataset.id, t = b.dataset.t;
   if (t === "med") { if (P.spelade.includes(id)) { P.spelade = P.spelade.filter(x => x !== id); delete P.mal[id]; delete P.assist[id]; if (P.mv === id) P.mv = null; } else P.spelade.push(id); }
   if (t === "mal" || t === "assist") { const v = Math.max(0, (P[t][id] || 0) + +b.dataset.d); if (v) P[t][id] = v; else delete P[t][id]; if (v && !P.spelade.includes(id)) P.spelade.push(id); }
   if (t === "mv") P.mv = P.mv === id ? null : id;
-  $("p-osparat").textContent = "Osparade ändringar"; $("p-osparat").style.color = "var(--gold-d)"; ritaProtokoll();
-};
+  if (t === "lirare") { P.lirare = P.lirare === id ? null : id; if (P.lirare && !P.spelade.includes(id)) P.spelade.push(id); }
+  if (t === "med" && !P.spelade.includes(id) && P.lirare === id) P.lirare = null;
+  return true;
+}
+$("p-lista").onclick = e => { if (protKlick(e, P)) { $("p-osparat").textContent = "Osparade ändringar"; $("p-osparat").style.color = "var(--gold-d)"; ritaProtokoll(); } };
+const tomtProt = () => ({ spelade: [], mal: {}, assist: {}, mv: null, lirare: null });
+const efternamn = n => n.trim().split(" ").pop();
+function faktaFranProt(P) {   // "Eidehall 2, Köpcke" osv.
+  const namn = id => (SP_DATA.spelare.find(x => x.id === id) || { namn: id }).namn;
+  const lista = obj => Object.entries(obj).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).map(([id, v]) => efternamn(namn(id)) + (v > 1 ? " " + v : "")).join(", ");
+  return { mal: lista(P.mal), assist: lista(P.assist), lirare: P.lirare ? namn(P.lirare) : "" };
+}
 $("p-tillbaka").onclick = () => { ritaMatcher(); visaVy("vy-matcher"); };
 $("p-spara").onclick = async () => {
   const k = $("p-spara"); k.disabled = true; k.textContent = "Sparar …";
@@ -867,9 +889,10 @@ $("lista").onclick = e => { const b = e.target.closest(".rad"); if (b) oppna(b.d
 $("till-lista").onclick = () => { ritaLista(); visaVy("vy-lista"); };
 
 // utkast sparas automatiskt i telefonen medan man skriver
-["f-rubrik", "f-ingress", "f-text", "f-mal", "f-assist", "f-lirare", "f-halvtid", "f-av", "l-text"].forEach(id => $(id).addEventListener("input", () => {
+function sparaUtkast() { if (AKTIV) lagra.set(UTKAST_KEY + AKTIV.id, JSON.stringify({ rubrik: $("f-rubrik").value, ingress: $("f-ingress").value, text: $("f-text").value, halvtid: $("f-halvtid").value, av: $("f-av").value, bild: $("f-bild").dataset.befintlig, lbild: $("l-bild").dataset.befintlig, ltext: $("l-text").value, prot: P_ED }), true); }
+["f-rubrik", "f-ingress", "f-text", "f-halvtid", "f-av", "l-text"].forEach(id => $(id).addEventListener("input", () => {
   if (!AKTIV) return;
-  lagra.set(UTKAST_KEY + AKTIV.id, JSON.stringify({ rubrik: $("f-rubrik").value, ingress: $("f-ingress").value, text: $("f-text").value, mal: $("f-mal").value, assist: $("f-assist").value, lirare: $("f-lirare").value, halvtid: $("f-halvtid").value, av: $("f-av").value, bild: $("f-bild").dataset.befintlig, lbild: $("l-bild").dataset.befintlig, ltext: $("l-text").value }), true);
+  sparaUtkast();
 }));
 
 $("fet").onclick = () => { const t = $("f-text"), a = t.selectionStart, b = t.selectionEnd; if (a === b) return toast("Markera text först"); t.setRangeText("**" + t.value.slice(a, b) + "**", a, b, "end"); t.focus(); t.dispatchEvent(new Event("input")); };
@@ -915,6 +938,11 @@ async function publicera(tabort = false) {
       const fil = `assets/referat/${AKTIV.id}-lirare-${Date.now()}.jpg`;
       await sparaFil(fil, NY_LBILD.split(",")[1], null, `Matchens lirare: ${$("f-lirare").value.trim()}`);
       r.lirare = { ...(r.lirare || { text: "" }), bild: "./" + fil };
+    }
+    if (!tabort && P_ED && P_ED.spelade.length && JSON.stringify(P_ED) !== JSON.stringify(AKTIV.protokoll || null)) {
+      const sm = await hamtaFil(MATCH_FIL);                         // protokollet sparas i matchfilen
+      const m = sm.data.matcher.find(x => x.id === AKTIV.id);
+      if (m) { m.protokoll = P_ED; const sv = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(sm.data, null, 2)), sm.sha, `Protokoll: ${m.motstandare} ${m.resultat}`); DATA_SHA = sv.content.sha; AKTIV.protokoll = JSON.parse(JSON.stringify(P_ED)); }
     }
     // hämta senaste versionen precis innan, så att två personer inte skriver över varandra
     const senaste = await hamtaFil(REF_FIL);

@@ -1,4 +1,4 @@
- document.addEventListener("DOMContentLoaded", () => {
+ document.addEventListener("karusell-klar", () => {
     const lagetSwiper = new Swiper('.laget-swiper', {
       loop: true,
       loopedSlides: 5, // säker loop-rendering
@@ -30,7 +30,7 @@
     document.querySelector('.custom-next').addEventListener('click', () => lagetSwiper.slideNext());
 
     // Klicka på spelare för att byta direkt
-    document.querySelectorAll('.swiper-slide').forEach((slide, index) => {
+    document.querySelectorAll('.laget-swiper .swiper-slide').forEach((slide, index) => {
       slide.addEventListener('click', () => {
         lagetSwiper.slideToLoop(index);
       });
@@ -55,7 +55,7 @@
       });
 
       const activeSlide = swiperInstance.slides[activeIndex];
-      const img = activeSlide.querySelector("img");
+      const img = activeSlide.querySelector(".player-img");
       const name = img?.dataset.player || "";
       const position = img?.dataset.position || "";
 

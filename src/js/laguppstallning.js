@@ -22,7 +22,7 @@ const LU_PLATS = {
   const lista = rot.querySelector(".lu-lista");
 
   fetch("./src/data/spelare.json").then(r => r.json()).then(d => {
-    const spelare = Array.isArray(d) ? d : (d.spelare || Object.values(d)[0]);
+    const spelare = (Array.isArray(d) ? d : (d.spelare || Object.values(d)[0])).filter(s => !s.slutat);   // slutat = inte med i truppen
     const per = {};
     spelare.forEach(s => (per[s.position] ??= []).push(s));
     // målvakten saknar nummer i spelare.json – visa 1 som i den gamla uppställningen

@@ -170,18 +170,6 @@
       "spelad": true,
       "arena": "Kvickentorps BP",
       "logga": "./assets/icons/bondegatan.png"
-    },
-    {
-      "id": "m20261224",
-      "datum": "2026-12-24",
-      "tid": "20:30",
-      "motstandare": "FC Snipers",
-      "hemma": true,
-      "resultat": "",
-      "referat": "",
-      "spelad": false,
-      "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/snipers.png"
     }
   ]
 }

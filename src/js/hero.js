@@ -57,8 +57,11 @@ document.addEventListener("DOMContentLoaded", () => {
           a.match-card:hover .mk-ref, a.match-card:focus-visible .mk-ref { opacity: 1; }
           .mk-ref-prick { position: absolute; top: 8px; right: 8px; width: 8px; height: 8px; border-radius: 50%; background: #A68F55; box-shadow: 0 0 0 3px rgba(166,143,85,.3); }
           @media (hover: none) {
-            .mk-ref { inset: 0 0 auto 0; height: auto; flex-direction: row; padding: 6px; font-size: 10px; opacity: 1; background: rgba(10,18,26,.8); }
-            .mk-ref::before { width: 10px; }
+            /* mobil: länken ligger under resultatet i stället för över kortet */
+            .mk-ref { position: static; order: 10; inset: auto; height: auto; flex-direction: row; gap: 6px; padding: 0; margin-top: 8px; font-size: 10px; opacity: 1; background: none; }
+            .mk-ref::before { display: none; }
+            a.match-card .mt-2 { margin-top: 2px; }
+            a.match-card { padding-top: 10px !important; padding-bottom: 14px !important; }
             .mk-ref-prick { display: none; }
           }
         </style>`);
@@ -140,28 +143,42 @@ document.addEventListener("DOMContentLoaded", () => {
             .ss-stat b { display: block; font-size: 36px; line-height: 1; font-weight: 600; font-variant-numeric: lining-nums; }
             .ss-stat span { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 6px; padding-left: .2em; }
             .ss-linje { width: 64px; height: 2px; background: #A68F55; margin: 26px 0 22px; }
-            .ss-sista { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 17px; }
-            .ss-sista img { height: 26px; }
-            .ss-sista em { font-style: normal; color: #A68F55; font-weight: 600; font-variant-numeric: lining-nums; }
-            .ss-sista:hover u { text-decoration-color: #A68F55; }
-            .ss-sista u { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
+            .ss-sista-etik { color: #A68F55; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; padding-left: .3em; margin-bottom: 12px; }
+            .ss-sista { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 16px; width: 100%; max-width: 520px; color: #fff; text-decoration: none; }
+            .ss-lag { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 16px; font-weight: 600; text-transform: uppercase; line-height: 1.1; }
+            .ss-lag.v { justify-content: flex-end; text-align: right; }
+            .ss-lag.h { justify-content: flex-start; text-align: left; }
+            .ss-lag img { height: 34px; flex: none; }
+            .ss-res { font-size: 34px; font-weight: 600; font-variant-numeric: lining-nums; white-space: nowrap; }
+            .ss-sista:hover .ss-res { color: #A68F55; }
             .ss-vi { color: rgba(255,255,255,.75); font-size: 18px; margin: 22px 0 30px; }
             .ss-knappar { display: flex; gap: 12px; justify-content: center; margin-bottom: 64px; }
             @media (max-width: 767px) {
               .ss-rub { font-size: 38px; }
               .ss-stat b { font-size: 30px; white-space: nowrap; }
               .ss-stat span { font-size: 9px; letter-spacing: .12em; padding-left: .12em; }
-              .ss-sista { flex-wrap: wrap; justify-content: center; font-size: 16px; row-gap: 4px; }
+              .ss-sista { gap: 10px; align-items: start; }
+              .ss-lag img { height: 44px; }
+              .ss-res { margin-top: 8px; }
+              .ss-lag { flex-direction: column; gap: 6px; font-size: 13px; }
+              .ss-lag.v, .ss-lag.h { text-align: center; justify-content: flex-start; }
+              .ss-lag.v img { order: -1; }
+              .ss-res { font-size: 30px; }
               .ss-knappar a { width: 140px; }
             }
-            @media (min-width: 768px) { .ss-rub { font-size: 64px; } .ss-stat b { font-size: 46px; } .ss-sista { font-size: 19px; } }
+            @media (min-width: 768px) { .ss-rub { font-size: 64px; } .ss-stat b { font-size: 46px; } .ss-lag { font-size: 18px; } .ss-res { font-size: 40px; } }
           </style>
           <div class="ss">
             <div class="ss-etik">Säsongen är slut</div>
             <div class="ss-rub">Tack för ${aktuelltAr}</div>
             <div class="ss-div" id="ss-div">${div}</div>
             <div class="ss-linje"></div>
-            <a class="ss-sista" href="./matcher.html#${sista.id}">Sista matchen: <u>${sista.motstandare}</u> <img src="${sista.logga}" alt=""> <em>${sv}–${sd}</em></a>
+            <div class="ss-sista-etik">Sista matchen</div>
+            <a class="ss-sista" href="./matcher.html#${sista.id}" aria-label="Sista matchen: Fiumelago ${sv}–${sd} ${sista.motstandare}">
+              <span class="ss-lag v">Fiumelago <img src="./assets/fiumelago_logotyp.png" alt=""></span>
+              <span class="ss-res">${sv} – ${sd}</span>
+              <span class="ss-lag h"><img src="${sista.logga}" alt=""> ${sista.motstandare}</span>
+            </a>
             <p class="ss-vi">Vi ses på planen igen i vår.</p>
             <div class="ss-knappar">
               <a href="#tabellen" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">Tabellen</a>

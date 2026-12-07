@@ -82,7 +82,23 @@
    [
     "Målskyttar",
     "Hansson"
+   ],
+   [
+    "Assist",
+    "Bartoli"
+   ],
+   [
+    "Matchens lirare",
+    "Hansson"
+   ],
+   [
+    "Halvtid",
+    "3-1"
    ]
-  ]
+  ],
+  "lirare": {
+   "text": "",
+   "bild": "./assets/referat/match_14-lirare-1796657901134.jpg"
+  }
  }
 }

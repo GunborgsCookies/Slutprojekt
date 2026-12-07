@@ -11,7 +11,7 @@ const LU_START = {
 const LU_PLATS = {
   "Målvakt":    [[50, 89]],
   "Försvarare": [[30, 70], [70, 70]],
-  "Mittfältare":[[17, 46], [50, 49], [83, 46]],
+  "Mittfältare":[[17, 54], [50, 54], [83, 54]],
   "Anfallare":  [[50, 20]],
 };
 

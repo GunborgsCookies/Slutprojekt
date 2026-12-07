@@ -171,6 +171,15 @@
       .bar__fill, .ring__fg, .reveal, .award, .mini { transition: none !important; }
       .jersey, .rygg-wrap, .rygg .tryck { animation: none !important; opacity: 1 !important; }
     }
+    /* kort – diskret rad i statistiken */
+    .kortrad { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; margin-top: 4px; border-top: 1px solid #ecebe7; }
+    .kortrad__in { display: flex; gap: 18px; align-items: center; }
+    .kortrad__grupp { display: inline-flex; align-items: center; }
+    .kortrad__grupp b { margin-left: 8px; font: 700 20px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; color: #0A121A; }
+    .mkort { width: 12px; height: 17px; border-radius: 2px; display: inline-block; transform: rotate(var(--r)); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+    .mkort + .mkort { margin-left: -5px; }
+    .mkort.gul { background: #F4C430; } .mkort.rod { background: #D3262E; }
+    .mkort.noll { opacity: .25; box-shadow: none; }
   </style>
 </head>
 
@@ -367,6 +376,19 @@
         </div>`;
     }
 
+    // Gula och röda kort – diskret rad med små kort i statistikrutan
+    function kortHog(n, klass, namn) {
+      const visa = Math.min(n, 10);
+      const kort = Array.from({ length: visa }, (_, i) => `<span class="mkort ${klass}" style="--r:${((i * 37) % 9) - 4}deg"></span>`).join('');
+      return `<span class="kortrad__grupp" title="${n} ${namn}">${kort || `<span class="mkort ${klass} noll"></span>`}<b>${n}</b></span>`;
+    }
+    function kortSamling(s) {
+      if (s.gulaKort == null && s.rodaKort == null) return '';
+      const g = s.gulaKort || 0, r = s.rodaKort || 0;
+      return `<div class="kortrad"><span class="bar__label">Kort</span>
+        <span class="kortrad__in">${kortHog(g, 'gul', 'gula kort')}${kortHog(r, 'rod', 'röda kort')}</span></div>`;
+    }
+
     function render(lista, s) {
       const idx = lista.findIndex(x => x.id === s.id);
       const prev = lista[(idx - 1 + lista.length) % lista.length];
@@ -458,6 +480,7 @@
               ${arMalvakt ? stapel('Matcher som målvakt', s.matcherSomMalvakt, maxMv) : ''}
               ${s.position === 'Målvakt' ? stapel('Hållna nollor', s.hallnaNollor, Math.max(1, s.matcherSomMalvakt || 1)) : ''}
               ${stapel('Säsonger i klubben', sasonger, totalSasonger, `av ${totalSasonger}`)}
+              ${kortSamling(s)}
             </div>
             <div class="p-card ring reveal">
               <div class="ring__wrap">
@@ -470,6 +493,7 @@
               <p class="ring__note">${s.matcher} matcher, jämfört med truppens flest: ${maxMatcher}.</p>
             </div>
           </div>
+
 
           <h3 class="p-h2 reveal">Utmärkelser</h3>
           <div style="margin-bottom:72px;">${utm}</div>
@@ -572,16 +596,17 @@
     function slaIhop(spelare, matcher) {
       const plus = (a, b) => (a == null && !b) ? a : (a || 0) + b;
       spelare.forEach(s => {
-        const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0 }, perAr = {};
+        const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0, gula: 0, roda: 0 }, perAr = {};
         matcher.forEach(m => {
           const p = m.protokoll; if (!p || !m.spelad || !(p.spelade || []).includes(s.id)) return;
           const ar = +m.datum.slice(0, 4), g = (p.mal || {})[s.id] || 0, a = (p.assist || {})[s.id] || 0;
-          r.matcher++; r.mal += g; r.assist += a;
+          r.matcher++; r.mal += g; r.assist += a; r.gula += (p.gula || {})[s.id] || 0; r.roda += (p.roda || {})[s.id] || 0;
           if (p.mv === s.id) { r.mv++; if (+String(m.resultat).split('-')[1] === 0) r.nollor++; }
           const y = perAr[ar] || (perAr[ar] = { ar, matcher: 0, mal: 0, assist: 0 }); y.matcher++; y.mal += g; y.assist += a;
         });
         if (!r.matcher) return;
         s.matcher = plus(s.matcher, r.matcher); s.mal = plus(s.mal, r.mal); s.assist = plus(s.assist, r.assist);
+        s.gulaKort = plus(s.gulaKort, r.gula); s.rodaKort = plus(s.rodaKort, r.roda);
         s.matcherSomMalvakt = plus(s.matcherSomMalvakt, r.mv); if (r.mv) s.hallnaNollor = plus(s.hallnaNollor, r.nollor);
         s.sasonger = (s.sasonger || []).map(x => ({ ...x }));
         Object.values(perAr).forEach(y => {

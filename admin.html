@@ -151,6 +151,13 @@
     .steg b.noll { color: #c3c7cc; }
     .p-mv { justify-self: end; display: flex; gap: 6px; }
     .p-mv button { white-space: nowrap; min-width: 44px; }
+    .p-kort { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #8a929b; }
+    .p-kort button { display: inline-flex; align-items: center; gap: 6px; background: none; border: 1px solid #d6d9dd; padding: 4px 10px 4px 6px; cursor: pointer; font: 700 15px/1 'Source Sans Pro', sans-serif; color: var(--navy); }
+    .p-kort i { width: 14px; height: 19px; border-radius: 2px; display: inline-block; opacity: .35; }
+    .p-kort .gul i { background: #f2c200; } .p-kort .rod i { background: #d22b2b; }
+    .p-kort button.pa i { opacity: 1; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+    .p-kort button.pa { border-color: #b9bec4; }
+    .p-rad.av .p-kort { display: none; }
     .p-mv button.stjarna { font-size: 16px; padding: 0 9px; }
     .p-mv button.stjarna.pa { background: var(--gold); border-color: var(--gold); color: var(--navy); }
     .p-mv button { height: 36px; background: none; border: 1px solid #c9ccd1; padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; color: #5b6570; }
@@ -296,6 +303,8 @@
     <div class="falt"><label for="sp-assist">Assist</label><input id="sp-assist" inputmode="numeric" /></div>
     <div class="falt"><label for="sp-mv">Som målvakt</label><input id="sp-mv" inputmode="numeric" /></div>
     <div class="falt"><label for="sp-nollor">Nollor</label><input id="sp-nollor" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-gula">Gula kort</label><input id="sp-gula" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-roda">Röda kort</label><input id="sp-roda" inputmode="numeric" /></div>
   </div>
 
   <h2 class="sektion">Per säsong</h2>
@@ -723,24 +732,28 @@ function protRita(listaEl, sumEl, P, match, medStjarna) {
       <div class="steg"><span>Mål</span><div><button data-t="mal" data-d="-1">−</button><b class="${g ? "" : "noll"}">${g}</b><button data-t="mal" data-d="1">+</button></div></div>
       <div class="steg"><span>Assist</span><div><button data-t="assist" data-d="-1">−</button><b class="${a ? "" : "noll"}">${a}</b><button data-t="assist" data-d="1">+</button></div></div>
       <div class="p-mv">${medStjarna ? `<button data-t="lirare" class="stjarna${P.lirare === x.id ? " pa" : ""}" title="Matchens lirare">★</button>` : ""}<button data-t="mv" class="${P.mv === x.id ? "pa" : ""}" title="Stod i mål">${P.mv === x.id ? "✓ MV" : "MV"}</button></div>
+      <div class="p-kort">Kort <button data-t="gul" class="gul${(P.gula || {})[x.id] ? " pa" : ""}" title="Gult kort – tryck igen för två"><i></i>${(P.gula || {})[x.id] || 0}</button><button data-t="rod" class="rod${(P.roda || {})[x.id] ? " pa" : ""}" title="Rött kort"><i></i>${(P.roda || {})[x.id] || 0}</button></div>
     </li>`; }).join("");
   const vi = +match.resultat.split(/[-–]/)[0], dom = +match.resultat.split(/[-–]/)[1];
   const mal = Object.values(P.mal).reduce((s, v) => s + v, 0), ass = Object.values(P.assist).reduce((s, v) => s + v, 0);
   const fel = mal > vi ? `${mal - vi} mål för mycket` : mal < vi ? `${vi - mal} mål saknar målskytt` : "";
   sumEl.className = "p-sum" + (fel && mal > vi ? " varn" : "");
-  sumEl.innerHTML = `<span><b>${P.spelade.length}</b> spelade · <b>${mal}</b>/${vi} mål · <b>${ass}</b> assist</span><span>${fel ? (mal > vi ? "⚠ " : "") + fel : "✓ Går ihop"}${P.mv ? (dom === 0 ? " · nolla 🧤" : "") : " · ingen målvakt vald"}</span>`;
+  const nG = Object.values(P.gula || {}).reduce((s, v) => s + v, 0), nR = Object.values(P.roda || {}).reduce((s, v) => s + v, 0);
+  sumEl.innerHTML = `<span><b>${P.spelade.length}</b> spelade · <b>${mal}</b>/${vi} mål · <b>${ass}</b> assist${nG || nR ? ` · ${nG ? `🟨${nG}` : ""}${nR ? ` 🟥${nR}` : ""}` : ""}</span><span>${fel ? (mal > vi ? "⚠ " : "") + fel : "✓ Går ihop"}${P.mv ? (dom === 0 ? " · nolla 🧤" : "") : " · ingen målvakt vald"}</span>`;
 }
 function protKlick(e, P) {
   const b = e.target.closest("button"); if (!b) return false; const id = b.closest(".p-rad").dataset.id, t = b.dataset.t;
-  if (t === "med") { if (P.spelade.includes(id)) { P.spelade = P.spelade.filter(x => x !== id); delete P.mal[id]; delete P.assist[id]; if (P.mv === id) P.mv = null; } else P.spelade.push(id); }
+  if (t === "med") { if (P.spelade.includes(id)) { P.spelade = P.spelade.filter(x => x !== id); delete P.mal[id]; delete P.assist[id]; if (P.gula) delete P.gula[id]; if (P.roda) delete P.roda[id]; if (P.mv === id) P.mv = null; } else P.spelade.push(id); }
   if (t === "mal" || t === "assist") { const v = Math.max(0, (P[t][id] || 0) + +b.dataset.d); if (v) P[t][id] = v; else delete P[t][id]; if (v && !P.spelade.includes(id)) P.spelade.push(id); }
   if (t === "mv") P.mv = P.mv === id ? null : id;
+  if (t === "gul") { P.gula = P.gula || {}; const v = ((P.gula[id] || 0) + 1) % 3; if (v) P.gula[id] = v; else delete P.gula[id]; }   // 0 → 1 → 2 → 0
+  if (t === "rod") { P.roda = P.roda || {}; if (P.roda[id]) delete P.roda[id]; else P.roda[id] = 1; }
   if (t === "lirare") { P.lirare = P.lirare === id ? null : id; if (P.lirare && !P.spelade.includes(id)) P.spelade.push(id); }
   if (t === "med" && !P.spelade.includes(id) && P.lirare === id) P.lirare = null;
   return true;
 }
 $("p-lista").onclick = e => { if (protKlick(e, P)) { $("p-osparat").textContent = "Osparade ändringar"; $("p-osparat").style.color = "var(--gold-d)"; ritaProtokoll(); } };
-const tomtProt = () => ({ spelade: [], mal: {}, assist: {}, mv: null, lirare: null });
+const tomtProt = () => ({ spelade: [], mal: {}, assist: {}, gula: {}, roda: {}, mv: null, lirare: null });
 const efternamn = n => n.trim().split(" ").pop();
 function faktaFranProt(P) {   // "Eidehall 2, Köpcke" osv.
   const namn = id => (SP_DATA.spelare.find(x => x.id === id) || { namn: id }).namn;
@@ -803,9 +816,9 @@ $("sp-sas").onclick = e => { const b = e.target.closest(".x"); if (b) { SP_AKTIV
 $("sp-ny-sas").onclick = () => { const finns = SP_AKTIV.sasonger.map(r => r.ar); const ar = Math.max(Number(DATA.aktivSasong) || new Date().getFullYear(), ...finns.filter(Boolean).map(a => a + 1)); SP_AKTIV.sasonger.unshift({ ar: finns.includes(Number(DATA.aktivSasong)) ? ar : Number(DATA.aktivSasong) || ar, matcher: null, mal: null, assist: null }); ritaSasonger(SP_AKTIV.sasonger); };
 
 function protokollSumma(id) {   // det protokollen lägger till ovanpå historiken
-  const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0 };
+  const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0, gula: 0, roda: 0 };
   DATA.matcher.forEach(m => { const p = m.protokoll; if (!p || !p.spelade.includes(id)) return;
-    r.matcher++; r.mal += p.mal[id] || 0; r.assist += p.assist[id] || 0;
+    r.matcher++; r.mal += p.mal[id] || 0; r.assist += p.assist[id] || 0; r.gula += (p.gula || {})[id] || 0; r.roda += (p.roda || {})[id] || 0;
     if (p.mv === id) { r.mv++; if (+m.resultat.split("-")[1] === 0) r.nollor++; } });
   return r;
 }
@@ -818,6 +831,7 @@ function oppnaSpelare(id) {
   $("sp-pos").value = x.position; $("sp-roll").value = x.roll || "";
   $("sp-matcher").value = x.matcher ?? ""; $("sp-mal").value = x.mal ?? ""; $("sp-assist").value = x.assist ?? "";
   $("sp-mv").value = x.matcherSomMalvakt ?? ""; $("sp-nollor").value = x.hallnaNollor ?? "";
+  $("sp-gula").value = x.gulaKort ?? ""; $("sp-roda").value = x.rodaKort ?? "";
   $("sp-citat").value = x.citat || ""; $("sp-status").value = x.slutat ? "slutat" : "";
   ritaTroja();
   const ps = x.id ? protokollSumma(x.id) : null;
@@ -845,7 +859,7 @@ $("sp-spara").onclick = async () => {
     const x = SP_AKTIV;
     Object.assign(x, { namn, nummer: num($("sp-nummer").value), sedan: num($("sp-sedan").value), position: $("sp-pos").value, roll: $("sp-roll").value,
       matcher: num($("sp-matcher").value), mal: num($("sp-mal").value), assist: num($("sp-assist").value), matcherSomMalvakt: num($("sp-mv").value),
-      hallnaNollor: num($("sp-nollor").value), citat: $("sp-citat").value.trim(),
+      hallnaNollor: num($("sp-nollor").value), gulaKort: num($("sp-gula").value), rodaKort: num($("sp-roda").value), citat: $("sp-citat").value.trim(),
       sasonger: x.sasonger.filter(r => r.ar).sort((a, b) => b.ar - a.ar) });
     if ($("sp-status").value === "slutat") x.slutat = true; else delete x.slutat;
     if (!x.id) { let id = slugNamn(namn) || "spelare", n = 2; while (SP_DATA.spelare.some(s => s.id === id)) id = slugNamn(namn) + "-" + n++; x.id = id; }

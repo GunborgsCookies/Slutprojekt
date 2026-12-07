@@ -568,12 +568,41 @@
         </div>`;
     }
 
-    fetch(DATA_URL + '?ts=' + Date.now())
-      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(data => {
-        const lista = data.spelare || [];
+    // Historiken i spelare.json + matchprotokollen i data.json = det som visas
+    function slaIhop(spelare, matcher) {
+      const plus = (a, b) => (a == null && !b) ? a : (a || 0) + b;
+      spelare.forEach(s => {
+        const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0 }, perAr = {};
+        matcher.forEach(m => {
+          const p = m.protokoll; if (!p || !m.spelad || !(p.spelade || []).includes(s.id)) return;
+          const ar = +m.datum.slice(0, 4), g = (p.mal || {})[s.id] || 0, a = (p.assist || {})[s.id] || 0;
+          r.matcher++; r.mal += g; r.assist += a;
+          if (p.mv === s.id) { r.mv++; if (+String(m.resultat).split('-')[1] === 0) r.nollor++; }
+          const y = perAr[ar] || (perAr[ar] = { ar, matcher: 0, mal: 0, assist: 0 }); y.matcher++; y.mal += g; y.assist += a;
+        });
+        if (!r.matcher) return;
+        s.matcher = plus(s.matcher, r.matcher); s.mal = plus(s.mal, r.mal); s.assist = plus(s.assist, r.assist);
+        s.matcherSomMalvakt = plus(s.matcherSomMalvakt, r.mv); if (r.mv) s.hallnaNollor = plus(s.hallnaNollor, r.nollor);
+        s.sasonger = (s.sasonger || []).map(x => ({ ...x }));
+        Object.values(perAr).forEach(y => {
+          const f = s.sasonger.find(x => +x.ar === y.ar);
+          if (f) { f.matcher = plus(f.matcher, y.matcher); f.mal = plus(f.mal, y.mal); f.assist = plus(f.assist, y.assist); }
+          else s.sasonger.push(y);
+        });
+      });
+      return spelare;
+    }
+
+    Promise.all([
+      fetch(DATA_URL + '?ts=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+      fetch('./src/data/data.json?ts=' + Date.now()).then(r => r.ok ? r.json() : { matcher: [] }).catch(() => ({ matcher: [] }))
+    ])
+      .then(([data, matchdata]) => {
+        const alla = slaIhop(data.spelare || [], matchdata.matcher || []);
         const id = new URLSearchParams(location.search).get('id');
-        const s = lista.find(x => x.id === id) || (id ? null : lista[0]);
+        const valt = alla.find(x => x.id === id);
+        const lista = alla.filter(x => !x.slutat || x === valt);   // slutade spelare nås via länk men bläddras inte till
+        const s = valt || (id ? null : lista[0]);
         if (!s) return fel('Kontrollera länken eller välj en spelare från laget.');
         render(lista, s);
         window.scrollTo(0, 0);

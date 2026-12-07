@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+Pro:wght@400;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root { --navy: #0A121A; --navy2: #111A26; --gold: #A68F55; --gold-d: #8C773F; --grey: #E4E4E4; --ok: #2E6B3F; --bad: #9B2C2C; }
     * { box-sizing: border-box; }
@@ -107,6 +107,64 @@
     .matchhuvud .lag { font: 600 15px/1.1 'Cormorant Garamond', serif; text-transform: uppercase; overflow-wrap: anywhere; }
     .matchhuvud .res { font: 700 40px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
     .matchhuvud .meta { grid-column: 1 / -1; font-size: 13px; color: rgba(255,255,255,.65); }
+    /* spelare */
+    .sp-rad { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 12px; background: #fff; padding: 10px 14px; cursor: pointer; border: 0; width: 100%; text-align: left; font: inherit; }
+    .sp-rad:hover { background: #faf8f3; }
+    .sp-nr { width: 40px; height: 40px; border-radius: 50%; background: var(--navy) center/cover; color: #fff; display: grid; place-items: center; font: 700 18px/1 'Cormorant Garamond', serif; }
+    .sp-nr.bild { color: transparent; }
+    .sp-rad .n { font-weight: 600; }
+    .sp-rad .r { font-size: 13px; color: #6b7480; }
+    .sp-rad .roll { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .1em; background: var(--gold); color: var(--navy); padding: 2px 5px; margin-left: 6px; vertical-align: 2px; }
+    .sp-stat { display: flex; gap: 14px; text-align: center; }
+    .sp-stat b { display: block; font: 700 19px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+    .sp-stat span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8a929b; }
+    .sp-rad.slutat { opacity: .55; }
+    .sp-topp { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
+    .sp-foto { width: 84px; height: 84px; border-radius: 50%; background: #dfe2e6 center 20%/cover; flex: none; display: grid; place-items: center; font: 700 30px/1 'Cormorant Garamond', serif; color: #8a929b; }
+    .sp-topp h1 { margin: 0; }
+    .tillbaka { background: none; border: 0; padding: 0; color: #6b7480; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; margin-bottom: 14px; }
+    .troja { width: 150px; flex: none; }
+    .troja svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
+    .sp-topp { align-items: flex-end; }
+    .prot-knapp { margin-top: 6px; background: none; border: 1px solid #c9ccd1; padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5b6570; cursor: pointer; }
+    .prot-knapp.klar { border-color: var(--gold); color: var(--gold-d); background: #f8f3e6; }
+    .p-huvud { background: var(--navy); color: #fff; padding: 18px; text-align: center; margin-bottom: 14px; }
+    .p-huvud .res { font: 700 40px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; margin: 6px 0; }
+    .p-huvud .meta { font-size: 13px; color: rgba(255,255,255,.65); }
+    .p-sum { position: sticky; top: 64px; z-index: 12; background: #fff; border-left: 4px solid var(--gold); padding: 10px 14px; margin-bottom: 10px; font-size: 14px; display: flex; justify-content: space-between; gap: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+    .p-sum.varn { border-left-color: var(--bad); }
+    .p-sum b { font-variant-numeric: lining-nums; }
+    .p-rad { display: grid; grid-template-columns: auto auto 1fr; gap: 10px 14px; align-items: end; background: #fff; padding: 12px; }
+    .p-rad .p-namn { grid-column: 1 / -1; }
+    .p-rad.av .steg, .p-rad.av .p-mv { display: none; }
+    .p-rad.av { opacity: .5; }
+    .p-namn { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; text-align: left; font: inherit; cursor: pointer; min-width: 0; }
+    .p-bock { width: 24px; height: 24px; border: 2px solid #b8bdc3; flex: none; display: grid; place-items: center; font-size: 15px; color: #fff; }
+    .p-rad:not(.av) .p-bock { background: var(--navy); border-color: var(--navy); }
+    .p-namn .t { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-namn small { display: block; color: #8a929b; font-size: 12px; font-weight: 400; }
+    .steg { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .steg span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8a929b; }
+    .steg div { display: flex; align-items: center; border: 1px solid #d6d9dd; }
+    .steg button { width: 34px; height: 34px; border: 0; background: #f3f4f6; font-size: 20px; cursor: pointer; color: var(--navy); }
+    .steg b { width: 28px; text-align: center; font: 700 20px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+    .steg b.noll { color: #c3c7cc; }
+    .p-mv { justify-self: end; }
+    .p-mv button { height: 36px; background: none; border: 1px solid #c9ccd1; padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .08em; cursor: pointer; color: #5b6570; }
+    .p-mv button.pa { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .bas-info { background: #f8f3e6; border-left: 3px solid var(--gold); padding: 10px 12px; font-size: 13px; color: #5b4a20; margin: -4px 0 18px; line-height: 1.45; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 12px; }
+    .sas-tab { width: 100%; border-collapse: collapse; background: #fff; }
+    .sas-tab th { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #6b7480; text-align: left; padding: 10px 8px; border-bottom: 1px solid #e3e5e8; }
+    .sas-tab td { padding: 6px 8px; border-bottom: 1px solid #f0f1f3; }
+    .sas-tab td:first-child { width: 78px; }
+    .sas-tab td:last-child { width: 30px; }
+    .sas-tab input { width: 100%; box-sizing: border-box; min-width: 0; border: 1px solid #d6d9dd; padding: 8px; font-size: 15px; }
+    .sas-tab .x { background: none; border: 0; color: #9aa1a9; font-size: 20px; cursor: pointer; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip { background: var(--gold); color: var(--navy); font-weight: 700; padding: 6px 10px; font-size: 14px; border: 0; cursor: pointer; }
+    .chip::after { content: " ×"; opacity: .6; }
+    .chips input { width: 90px; border: 1px solid #cfd3d8; padding: 7px; font-size: 14px; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
     .verktyg { display: flex; gap: 6px; margin-bottom: 6px; }
     .verktyg button { border: 1px solid #cfd3d8; background: #fff; padding: 6px 10px; font-size: 13px; cursor: pointer; }
@@ -184,6 +242,7 @@
 <nav class="flikar dold" id="flikar">
   <button data-v="vy-lista" class="vald">Referat</button>
   <button data-v="vy-matcher">Matcher</button>
+  <button data-v="vy-spelare">Spelare</button>
 </nav>
 
 <!-- 2. MATCHLISTA -->
@@ -197,6 +256,65 @@
     <button data-f="klara">Publicerade</button>
   </div>
   <ul class="lista" id="lista"></ul>
+</main>
+
+<!-- 2c. SPELARE -->
+<main class="sida dold" id="vy-spelare">
+  <h1>Spelare</h1>
+  <p class="under">Tryck på ett namn för att ändra nummer, bild och statistik. Ändringarna syns på profilsidorna och i laguppställningen.</p>
+  <div class="filter" id="sp-filter">
+    <button data-f="aktiva" class="vald">I truppen</button>
+    <button data-f="slutat">Slutat</button>
+  </div>
+  <ul class="lista" id="sp-lista"></ul>
+  <button class="knapp sek hel" id="sp-ny" style="margin-top:16px">+ Ny spelare</button>
+</main>
+
+<!-- 2d. SPELARKORT -->
+<main class="sida dold" id="vy-spelarkort">
+  <button class="tillbaka" id="sp-tillbaka">&larr; Alla spelare</button>
+  <div class="sp-topp"><div class="troja" id="sp-troja"></div><div><h1 id="sp-rubrik">Spelare</h1><div class="hjalp" id="sp-sedan-txt"></div></div></div>
+
+  <h2 class="sektion">Uppgifter</h2>
+  <div class="falt"><label for="sp-namn">Namn</label><input id="sp-namn" /></div>
+  <div class="grid2">
+    <div class="falt"><label for="sp-nummer">Nummer</label><input id="sp-nummer" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-sedan">I laget sedan</label><input id="sp-sedan" inputmode="numeric" placeholder="2008" /></div>
+    <div class="falt"><label for="sp-pos">Position</label><select id="sp-pos"><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option></select></div>
+    <div class="falt"><label for="sp-roll">Roll</label><select id="sp-roll"><option value="">–</option><option>Kapten</option><option>Assisterande kapten</option></select></div>
+  </div>
+  <div class="hjalp" style="margin:-6px 0 8px">Tröjan på profilsidan får efternamn och nummer härifrån.</div>
+
+  <h2 class="sektion">Karriär totalt</h2>
+  <div class="bas-info" id="sp-bas-info"></div>
+  <div class="grid3">
+    <div class="falt"><label for="sp-matcher">Matcher</label><input id="sp-matcher" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-mal">Mål</label><input id="sp-mal" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-assist">Assist</label><input id="sp-assist" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-mv">Som målvakt</label><input id="sp-mv" inputmode="numeric" /></div>
+    <div class="falt"><label for="sp-nollor">Nollor</label><input id="sp-nollor" inputmode="numeric" /></div>
+  </div>
+
+  <h2 class="sektion">Per säsong</h2>
+  <table class="sas-tab"><thead><tr><th>År</th><th>Matcher</th><th>Mål</th><th>Assist</th><th></th></tr></thead><tbody id="sp-sas"></tbody></table>
+  <button class="knapp sek" id="sp-ny-sas" style="margin-top:10px;padding:10px 14px;font-size:12px">+ Säsong</button>
+
+  <h2 class="sektion">Årets spelare</h2>
+  <div class="chips" id="sp-arets"></div>
+
+  <h2 class="sektion">Citat</h2>
+  <div class="falt"><textarea id="sp-citat" style="min-height:90px" placeholder="Valfritt – visas på profilsidan"></textarea></div>
+
+  <div class="falt"><label for="sp-status">Status</label><select id="sp-status"><option value="">I truppen</option><option value="slutat">Slutat – ligger kvar i historiken</option></select></div>
+</main>
+
+<!-- 2e. MATCHPROTOKOLL -->
+<main class="sida dold" id="vy-protokoll">
+  <button class="tillbaka" id="p-tillbaka">&larr; Matcher</button>
+  <div class="p-huvud" id="p-huvud"></div>
+  <div class="p-sum" id="p-sum"></div>
+  <p class="hjalp" style="margin:0 0 10px">Tryck på namnet för att bocka i vilka som spelade. Mål och assist räknas sedan in på profilerna av sig själv.</p>
+  <ul class="lista" id="p-lista"></ul>
 </main>
 
 <!-- 2b. MATCHER (spelschema + resultat) -->
@@ -287,6 +405,10 @@
 
 <div class="fot dold" id="fot-matcher"><div class="in"><span class="spar" id="m-osparat">Inga ändringar</span><button class="knapp" id="m-spara" style="flex:0 0 auto">Spara matcher</button></div></div>
 
+<div class="fot dold" id="fot-spelare"><div class="in"><span class="spar" id="sp-osparat"></span><button class="knapp" id="sp-spara" style="flex:0 0 auto">Spara spelare</button></div></div>
+
+<div class="fot dold" id="fot-protokoll"><div class="in"><span class="spar" id="p-osparat"></span><button class="knapp" id="p-spara" style="flex:0 0 auto">Spara protokoll</button></div></div>
+
 <div class="fot dold" id="fot">
   <div class="in">
     <button class="knapp sek" id="forhandsvisa">Förhandsvisa</button>
@@ -351,16 +473,18 @@ async function laddaAllt() {
   $("lagslista").innerHTML = Object.keys(lag).sort().map(n => `<option value="${esc(n)}">`).join("");
   REFERAT = r.data || {}; REF_SHA = r.sha;
   const sp = Array.isArray(s.data) ? s.data : (s.data.spelare || Object.values(s.data)[0] || []);
-  SPELARE = sp.map(x => x.namn);
+  SPELARE = sp.map(x => x.namn); SP_DATA = s.data && !Array.isArray(s.data) ? s.data : { spelare: sp }; SP_SHA = s.sha;
   $("spelarlista").innerHTML = SPELARE.map(n => `<option value="${esc(n)}">`).join("");
 }
 
 /* ================== VYER ================== */
 function visaVy(v) {
-  ["vy-login", "vy-lista", "vy-matcher", "vy-editor"].forEach(id => $(id).classList.toggle("dold", id !== v));
+  ["vy-login", "vy-lista", "vy-matcher", "vy-editor", "vy-spelare", "vy-spelarkort", "vy-protokoll"].forEach(id => $(id).classList.toggle("dold", id !== v));
+  $("fot-spelare").classList.toggle("dold", v !== "vy-spelarkort");
+  $("fot-protokoll").classList.toggle("dold", v !== "vy-protokoll");
   $("fot").classList.toggle("dold", v !== "vy-editor");
   $("fot-matcher").classList.toggle("dold", v !== "vy-matcher");
-  $("flikar").classList.toggle("dold", !(v === "vy-lista" || v === "vy-matcher"));
+  $("flikar").classList.toggle("dold", !["vy-lista", "vy-matcher", "vy-spelare"].includes(v));
   [...$("flikar").children].forEach(b => b.classList.toggle("vald", b.dataset.v === v));
   $("logga-ut").classList.toggle("dold", v === "vy-login");
   scrollTo(0, 0);
@@ -480,7 +604,8 @@ function ritaMatcher() {
     return `<li class="mrad${m._ny ? " ny" : ""}">
       <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
       <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt=""></button>
-      <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div></div>
+      <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div>
+        ${m.spelad ? `<button class="prot-knapp${m.protokoll ? " klar" : ""}" data-p="${m.id}">${m.protokoll ? "✓ Protokoll" : "+ Protokoll"}</button>` : ""}</div>
       <input class="res" data-i="${i}" inputmode="numeric" placeholder="–" value="${m.spelad ? esc(m.resultat.replace("-", "–")) : ""}" aria-label="Resultat, Fiumelagos mål först">
       <button class="x" data-i="${i}" aria-label="Ta bort matchen">&times;</button>
     </li>`;
@@ -507,6 +632,7 @@ $("m-lista").addEventListener("change", e => {
   m.resultat = v || ""; m.spelad = !!v; e.target.value = v.replace("-", "–"); markeraAndrat();
 });
 let BYT_LAG = null;
+$("m-lista").addEventListener("click", e => { const pk = e.target.closest(".prot-knapp"); if (pk) { oppnaProtokoll(pk.dataset.p); return; } });
 $("m-lista").addEventListener("click", e => {
   const lb = e.target.closest(".lbyt");
   if (lb) { BYT_LAG = lb.dataset.lag; $("byt-logga").value = ""; $("byt-logga").click(); return; }
@@ -565,7 +691,153 @@ $("m-spara").onclick = async () => {
   } catch (e) { toast(e.status === 409 ? "Filen ändrades av någon annan – ladda om sidan" : "Det gick inte att spara", "err"); }
   finally { k.disabled = false; k.textContent = "Spara matcher"; }
 };
-$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else ritaLista(); visaVy(b.dataset.v); };
+$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else ritaLista(); visaVy(b.dataset.v); };
+
+/* ================== MATCHPROTOKOLL ================== */
+let P_MATCH = null, P = null;
+function oppnaProtokoll(id) {
+  P_MATCH = DATA.matcher.find(m => m.id === id);
+  P = JSON.parse(JSON.stringify(P_MATCH.protokoll || { spelade: [], mal: {}, assist: {}, mv: null }));
+  const d = new Date(P_MATCH.datum), [vi, dom] = P_MATCH.resultat.split("-");
+  $("p-huvud").innerHTML = `<div class="meta">${d.getDate()} ${MAN[d.getMonth()]} ${d.getFullYear()} · Matchprotokoll</div><div class="res">${vi} – ${dom}</div><div>Fiumelago – ${esc(P_MATCH.motstandare)}</div>`;
+  $("p-osparat").textContent = ""; ritaProtokoll(); visaVy("vy-protokoll");
+}
+function ritaProtokoll() {
+  const ordn = { "Målvakt": 0, "Försvarare": 1, "Mittfältare": 2, "Anfallare": 3 };
+  const trupp = SP_DATA.spelare.filter(x => !x.slutat || P.spelade.includes(x.id)).sort((a, b) => (ordn[a.position] ?? 9) - (ordn[b.position] ?? 9) || (a.nummer ?? 99) - (b.nummer ?? 99));
+  $("p-lista").innerHTML = trupp.map(x => { const med = P.spelade.includes(x.id), g = P.mal[x.id] || 0, a = P.assist[x.id] || 0; return `
+    <li class="p-rad${med ? "" : " av"}" data-id="${x.id}">
+      <button class="p-namn" data-t="med"><span class="p-bock">${med ? "✓" : ""}</span><span style="min-width:0"><span class="t">${x.nummer ?? ""} ${esc(x.namn)}</span><small>${x.position}</small></span></button>
+      <div class="steg"><span>Mål</span><div><button data-t="mal" data-d="-1">−</button><b class="${g ? "" : "noll"}">${g}</b><button data-t="mal" data-d="1">+</button></div></div>
+      <div class="steg"><span>Assist</span><div><button data-t="assist" data-d="-1">−</button><b class="${a ? "" : "noll"}">${a}</b><button data-t="assist" data-d="1">+</button></div></div>
+      <div class="p-mv"><button data-t="mv" class="${P.mv === x.id ? "pa" : ""}" title="Stod i mål">${P.mv === x.id ? "✓ Målvakt" : "Målvakt"}</button></div>
+    </li>`; }).join("");
+  const vi = +P_MATCH.resultat.split("-")[0], dom = +P_MATCH.resultat.split("-")[1];
+  const mal = Object.values(P.mal).reduce((s, v) => s + v, 0), ass = Object.values(P.assist).reduce((s, v) => s + v, 0);
+  const fel = mal > vi ? `${mal - vi} mål för mycket` : mal < vi ? `${vi - mal} mål saknar målskytt` : "";
+  $("p-sum").className = "p-sum" + (fel && mal > vi ? " varn" : "");
+  $("p-sum").innerHTML = `<span><b>${P.spelade.length}</b> spelade · <b>${mal}</b>/${vi} mål · <b>${ass}</b> assist</span><span>${fel ? (mal > vi ? "⚠ " : "") + fel : "✓ Går ihop"}${P.mv ? (dom === 0 ? " · nolla 🧤" : "") : " · ingen målvakt vald"}</span>`;
+}
+$("p-lista").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const id = b.closest(".p-rad").dataset.id, t = b.dataset.t;
+  if (t === "med") { if (P.spelade.includes(id)) { P.spelade = P.spelade.filter(x => x !== id); delete P.mal[id]; delete P.assist[id]; if (P.mv === id) P.mv = null; } else P.spelade.push(id); }
+  if (t === "mal" || t === "assist") { const v = Math.max(0, (P[t][id] || 0) + +b.dataset.d); if (v) P[t][id] = v; else delete P[t][id]; if (v && !P.spelade.includes(id)) P.spelade.push(id); }
+  if (t === "mv") P.mv = P.mv === id ? null : id;
+  $("p-osparat").textContent = "Osparade ändringar"; $("p-osparat").style.color = "var(--gold-d)"; ritaProtokoll();
+};
+$("p-tillbaka").onclick = () => { ritaMatcher(); visaVy("vy-matcher"); };
+$("p-spara").onclick = async () => {
+  const k = $("p-spara"); k.disabled = true; k.textContent = "Sparar …";
+  try {
+    const senaste = await hamtaFil(MATCH_FIL);                      // senaste versionen, så att inget skrivs över
+    const m = senaste.data.matcher.find(x => x.id === P_MATCH.id);
+    m.protokoll = P; P_MATCH.protokoll = JSON.parse(JSON.stringify(P));
+    const svar = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(senaste.data, null, 2)), senaste.sha, `Protokoll: ${m.motstandare} ${m.resultat}`);
+    DATA_SHA = svar.content.sha;
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Profilerna uppdateras om någon minut.");
+    ritaMatcher(); visaVy("vy-matcher");
+  } catch (e) { toast("Det gick inte att spara", "err"); }
+  finally { k.disabled = false; k.textContent = "Spara protokoll"; }
+};
+
+/* ================== SPELARE ================== */
+let SP_DATA = { spelare: [] }, SP_SHA = null, SP_FILTER = "aktiva", SP_AKTIV = null, SP_NY_BILD = null;
+const num = v => { const t = String(v ?? "").trim(); return t === "" ? null : Math.max(0, parseInt(t, 10) || 0); };
+const rollKort = r => r ? (/assist/i.test(r) ? "A" : "C") : "";
+function ritaSpelare() {
+  const ordn = { "Målvakt": 0, "Försvarare": 1, "Mittfältare": 2, "Anfallare": 3 };
+  const lista = SP_DATA.spelare.filter(x => SP_FILTER === "slutat" ? x.slutat : !x.slutat)
+    .sort((a, b) => (ordn[a.position] ?? 9) - (ordn[b.position] ?? 9) || (a.nummer ?? 99) - (b.nummer ?? 99));
+  [...$("sp-filter").children].forEach(b => b.classList.toggle("vald", b.dataset.f === SP_FILTER));
+  $("sp-lista").innerHTML = lista.map(x => `
+    <li><button class="sp-rad${x.slutat ? " slutat" : ""}" data-id="${x.id}">
+      <span class="sp-nr${x.bild ? " bild" : ""}" ${x.bild ? `style="background-image:url('${x.bild}')"` : ""}>${x.nummer ?? (x.position === "Målvakt" ? 1 : "–")}</span>
+      <span style="min-width:0"><span class="n">${esc(x.namn)}</span>${rollKort(x.roll) ? `<span class="roll">${rollKort(x.roll)}</span>` : ""}<br><span class="r">${x.position}${x.sedan ? " · sedan " + x.sedan : ""}</span></span>
+      <span class="sp-stat"><span><b>${x.matcher ?? "–"}</b><span>Matcher</span></span><span><b>${x.mal ?? "–"}</b><span>Mål</span></span><span><b>${x.assist ?? "–"}</b><span>Ass</span></span></span>
+    </button></li>`).join("") || `<li class="under">Inga spelare här.</li>`;
+}
+$("sp-filter").onclick = e => { const b = e.target.closest("button"); if (b) { SP_FILTER = b.dataset.f; ritaSpelare(); } };
+$("sp-lista").onclick = e => { const b = e.target.closest(".sp-rad"); if (b) oppnaSpelare(b.dataset.id); };
+$("sp-ny").onclick = () => oppnaSpelare(null);
+$("sp-tillbaka").onclick = () => { ritaSpelare(); visaVy("vy-spelare"); };
+
+function ritaSasonger(rader) {
+  $("sp-sas").innerHTML = rader.map((r, i) => `<tr>
+    <td><input data-k="ar" data-i="${i}" value="${r.ar ?? ""}" inputmode="numeric"></td>
+    <td><input data-k="matcher" data-i="${i}" value="${r.matcher ?? ""}" inputmode="numeric"></td>
+    <td><input data-k="mal" data-i="${i}" value="${r.mal ?? ""}" inputmode="numeric"></td>
+    <td><input data-k="assist" data-i="${i}" value="${r.assist ?? ""}" inputmode="numeric"></td>
+    <td><button class="x" data-i="${i}" aria-label="Ta bort säsongen">&times;</button></td></tr>`).join("")
+    || `<tr><td colspan="5" class="hjalp" style="padding:12px 8px">Inga säsonger ifyllda än.</td></tr>`;
+}
+function ritaArets(ar) {
+  $("sp-arets").innerHTML = ar.slice().sort().map(a => `<button class="chip" data-a="${a}" title="Ta bort">${a}</button>`).join("") + `<input id="sp-arets-ny" inputmode="numeric" placeholder="+ År">`;
+  $("sp-arets-ny").onkeydown = e => { if (e.key === "Enter") { const v = num(e.target.value); if (v > 2000 && !SP_AKTIV.aretsSpelare.includes(v)) { SP_AKTIV.aretsSpelare.push(v); ritaArets(SP_AKTIV.aretsSpelare); } } };
+  $("sp-arets-ny").onblur = e => { const v = num(e.target.value); if (v > 2000 && !SP_AKTIV.aretsSpelare.includes(v)) { SP_AKTIV.aretsSpelare.push(v); ritaArets(SP_AKTIV.aretsSpelare); } };
+}
+$("sp-arets").onclick = e => { const c = e.target.closest(".chip"); if (c) { SP_AKTIV.aretsSpelare = SP_AKTIV.aretsSpelare.filter(a => String(a) !== c.dataset.a); ritaArets(SP_AKTIV.aretsSpelare); } };
+$("sp-sas").oninput = e => { const t = e.target; if (t.dataset.k) SP_AKTIV.sasonger[+t.dataset.i][t.dataset.k] = num(t.value); };
+$("sp-sas").onclick = e => { const b = e.target.closest(".x"); if (b) { SP_AKTIV.sasonger.splice(+b.dataset.i, 1); ritaSasonger(SP_AKTIV.sasonger); } };
+$("sp-ny-sas").onclick = () => { const finns = SP_AKTIV.sasonger.map(r => r.ar); const ar = Math.max(Number(DATA.aktivSasong) || new Date().getFullYear(), ...finns.filter(Boolean).map(a => a + 1)); SP_AKTIV.sasonger.unshift({ ar: finns.includes(Number(DATA.aktivSasong)) ? ar : Number(DATA.aktivSasong) || ar, matcher: null, mal: null, assist: null }); ritaSasonger(SP_AKTIV.sasonger); };
+
+function protokollSumma(id) {   // det protokollen lägger till ovanpå historiken
+  const r = { matcher: 0, mal: 0, assist: 0, mv: 0, nollor: 0 };
+  DATA.matcher.forEach(m => { const p = m.protokoll; if (!p || !p.spelade.includes(id)) return;
+    r.matcher++; r.mal += p.mal[id] || 0; r.assist += p.assist[id] || 0;
+    if (p.mv === id) { r.mv++; if (+m.resultat.split("-")[1] === 0) r.nollor++; } });
+  return r;
+}
+function oppnaSpelare(id) {
+  const x = id ? SP_DATA.spelare.find(s => s.id === id) : { id: null, namn: "", nummer: null, position: "Mittfältare", roll: "", sedan: Number(DATA.aktivSasong) || new Date().getFullYear(), bild: "", matcher: 0, matcherSomMalvakt: 0, mal: null, assist: null, hallnaNollor: null, aretsSpelare: [], citat: "", sasonger: [] };
+  SP_AKTIV = JSON.parse(JSON.stringify(x)); SP_AKTIV.sasonger = SP_AKTIV.sasonger || []; SP_AKTIV.aretsSpelare = SP_AKTIV.aretsSpelare || []; SP_NY_BILD = null;
+  $("sp-rubrik").textContent = x.namn || "Ny spelare";
+  $("sp-sedan-txt").textContent = x.id ? `${x.position}${x.sedan ? " · i laget sedan " + x.sedan : ""}` : "Fyll i och tryck Spara";
+  $("sp-namn").value = x.namn; $("sp-nummer").value = x.nummer ?? ""; $("sp-sedan").value = x.sedan ?? "";
+  $("sp-pos").value = x.position; $("sp-roll").value = x.roll || "";
+  $("sp-matcher").value = x.matcher ?? ""; $("sp-mal").value = x.mal ?? ""; $("sp-assist").value = x.assist ?? "";
+  $("sp-mv").value = x.matcherSomMalvakt ?? ""; $("sp-nollor").value = x.hallnaNollor ?? "";
+  $("sp-citat").value = x.citat || ""; $("sp-status").value = x.slutat ? "slutat" : "";
+  ritaTroja();
+  const ps = x.id ? protokollSumma(x.id) : null;
+  $("sp-bas-info").innerHTML = ps && ps.matcher ? `Siffrorna nedan är historiken före protokollen. Protokollen lägger till <b>${ps.matcher} matcher, ${ps.mal} mål, ${ps.assist} assist</b> – på sajten visas summan: <b>${(num($("sp-matcher").value) || 0) + ps.matcher} matcher, ${(num($("sp-mal").value) || 0) + ps.mal} mål</b>.` : "Siffrorna nedan är historiken före protokollen. Matcher med protokoll räknas in automatiskt ovanpå.";
+  ritaSasonger(SP_AKTIV.sasonger); ritaArets(SP_AKTIV.aretsSpelare);
+  $("sp-osparat").textContent = "";
+  visaVy("vy-spelarkort");
+}
+$("vy-spelarkort").addEventListener("input", () => { $("sp-osparat").textContent = "Osparade ändringar"; $("sp-osparat").style.color = "var(--gold-d)"; });
+let TR_N = 0;
+function troja(namn, nummer) {   // samma rygg som profilsidan: efternamn och nummer trycks på bilden
+  const u = "a" + (TR_N++), efternamn = esc((namn.trim().split(" ").pop() || "").toUpperCase()), nr = nummer ? String(nummer) : "";
+  const fs = efternamn.length > 10 ? 28 : efternamn.length > 7 ? 34 : 40;
+  return `<svg viewBox="0 10 664 860" role="img" aria-label="${efternamn} ${nr}"><defs><mask id="${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="664" height="1010"><rect width="664" height="1010" fill="#000"/>
+    <g fill="#fff" font-family="'Oswald', Arial, sans-serif" text-anchor="middle"><text x="334" y="338" font-weight="500" font-size="${fs}" letter-spacing="7">${efternamn}</text>${nr ? `<text x="334" y="565" font-weight="600" font-size="230" letter-spacing="2">${nr}</text>` : ""}</g></mask></defs>
+    <image href="./assets/spelare-rygg.webp" width="664" height="1010"/><g mask="url(#${u})"><rect width="664" height="1010" fill="#fff" opacity=".96"/><image href="./assets/spelare-rygg-skugga.webp" width="664" height="1010" style="mix-blend-mode:multiply"/></g></svg>`;
+}
+const ritaTroja = () => { $("sp-troja").innerHTML = troja($("sp-namn").value || "", num($("sp-nummer").value)); };
+$("sp-namn").addEventListener("input", ritaTroja); $("sp-nummer").addEventListener("input", ritaTroja);
+const slugNamn = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+$("sp-spara").onclick = async () => {
+  const namn = $("sp-namn").value.trim(); if (!namn) return toast("Skriv ett namn", "err");
+  const k = $("sp-spara"); k.disabled = true; k.textContent = "Sparar …";
+  try {
+    const x = SP_AKTIV;
+    Object.assign(x, { namn, nummer: num($("sp-nummer").value), sedan: num($("sp-sedan").value), position: $("sp-pos").value, roll: $("sp-roll").value,
+      matcher: num($("sp-matcher").value), mal: num($("sp-mal").value), assist: num($("sp-assist").value), matcherSomMalvakt: num($("sp-mv").value),
+      hallnaNollor: num($("sp-nollor").value), citat: $("sp-citat").value.trim(),
+      sasonger: x.sasonger.filter(r => r.ar).sort((a, b) => b.ar - a.ar) });
+    if ($("sp-status").value === "slutat") x.slutat = true; else delete x.slutat;
+    if (!x.id) { let id = slugNamn(namn) || "spelare", n = 2; while (SP_DATA.spelare.some(s => s.id === id)) id = slugNamn(namn) + "-" + n++; x.id = id; }
+    const senaste = await hamtaFil(SPEL_FIL);                       // senaste versionen, så att inget skrivs över
+    const data = senaste.data && !Array.isArray(senaste.data) ? senaste.data : { spelare: senaste.data || [] };
+    const i = data.spelare.findIndex(s => s.id === x.id);
+    if (i >= 0) data.spelare[i] = x; else data.spelare.push(x);
+    const svar = await sparaFil(SPEL_FIL, b64enc(JSON.stringify(data, null, 2)), senaste.sha, `${i >= 0 ? "Uppdatera" : "Ny"} spelare: ${namn}`);
+    SP_DATA = data; SP_SHA = svar.content.sha;
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut.");
+    ritaSpelare(); visaVy("vy-spelare");
+  } catch (e) { toast(e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att spara", "err"); }
+  finally { k.disabled = false; k.textContent = "Spara spelare"; }
+};
 addEventListener("beforeunload", e => { if (ANDRAT) { e.preventDefault(); e.returnValue = ""; } });
 
 /* ================== HÄNDELSER ================== */

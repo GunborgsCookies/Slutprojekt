@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integritet & kakor – Fiumelago</title>
+  <meta name="description" content="Hur fiumelago.se hanterar kakor, personuppgifter och externa tjänster." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0A121A; --navy2: #111A26; --gold: #A68F55; --gold-d: #8C773F; --grey: #E4E4E4; }
+
+    /* Reservstil: sidhuvud och sida ser rätt ut även utan output.css */
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--grey); color: #0b1a2d; font-family: 'Cormorant Garamond', serif; }
+    .hidden { display: none !important; }
+    .s-header { height: 100px; position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .s-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; box-sizing: border-box; }
+    .s-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+    .s-brand img { height: 60px; width: auto; }
+    .s-brand h1 { margin: 0; font-size: 32px; font-weight: 500; text-transform: uppercase; line-height: 1.1; text-align: center; }
+    .s-brand p { margin: 0; font-size: 10px; font-weight: 500; text-align: center; }
+    .s-nav { display: none; gap: 20px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .s-nav a, .s-mnav a { color: #fff; text-decoration: none; }
+    .s-nav a:hover, .s-mnav a:hover { color: var(--gold); }
+    .s-burger { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; }
+    .s-burger svg { width: 28px; height: 28px; }
+    .s-mnav { position: fixed; top: 100px; left: 0; width: 100%; height: calc(100vh - 100px); background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-size: 18px; font-weight: 600; text-transform: uppercase; z-index: 60; }
+    @media (min-width: 768px) {
+      .s-header__in { padding: 0 128px; }
+      .s-brand h1 { font-size: 48px; }
+      .s-brand p { font-size: 12px; }
+      .s-nav { display: flex; }
+      .s-burger { display: none; }
+    }
+
+    .int { max-width: 720px; margin: 0 auto; padding: 56px 16px 96px; font-family: 'Source Sans Pro', sans-serif; color: #1d2733; line-height: 1.65; font-size: 17px; }
+    .int h2 { font: 700 44px/1 'Cormorant Garamond', serif; text-transform: uppercase; color: #0A121A; margin: 0 0 8px; }
+    .int .under { color: #6b7480; margin: 0 0 36px; }
+    .int h3 { font: 600 24px/1.2 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold-d); margin: 34px 0 8px; }
+    .int p, .int li { margin: 0 0 10px; }
+    .int ul { padding-left: 20px; margin: 0 0 10px; }
+    .int a { color: var(--gold-d); }
+    .int .kort { background: #fff; border-left: 4px solid var(--gold); padding: 16px 18px; margin: 0 0 8px; }
+  </style>
+</head>
+<body>
+<header class="s-header">
+    <div class="s-header__in">
+      <a href="./index.html" class="s-brand">
+        <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago klubbmärke" />
+        <div>
+          <h1>Fiumelago</h1>
+          <p>Glädje, passion &amp; hybris sedan 2008</p>
+        </div>
+      </a>
+
+      <!-- DESKTOPMENY -->
+      <nav aria-label="Huvudmeny" class="s-nav">
+        <a href="./index.html#nyheter">Nyheter</a>
+        <a href="./index.html#laget">Laget</a>
+        <a href="./index.html#historia">Historia</a>
+        <a href="./index.html#trophy-room">Trophy Room</a>
+        <a href="./index.html#kontakt">Kontakt</a>
+      </nav>
+
+      <!-- HAMBURGERKNAPP (mobil) -->
+      <button id="menu-toggle" class="s-burger" aria-label="Meny" aria-controls="mobile-menu" aria-expanded="false">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="close-icon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </header>
+<nav id="mobile-menu" aria-label="Mobilmeny" class="s-mnav hidden">
+    <a href="./index.html">Hem</a>
+    <a href="./index.html#nyheter">Nyheter</a>
+    <a href="./index.html#laget">Laget</a>
+    <a href="./index.html#historia">Historia</a>
+    <a href="./index.html#trophy-room">Trophy Room</a>
+    <a href="./index.html#kontakt">Kontakt</a>
+  </nav>
+
+<main class="int">
+  <h2>Integritet &amp; kakor</h2>
+  <p class="under">Senast uppdaterad december 2026</p>
+
+  <div class="kort"><b>Kort sagt:</b> fiumelago.se använder inga kakor, ingen spårning och ingen besöksstatistik. Därför behöver du inte godkänna något när du besöker sajten.</div>
+
+  <h3>Kakor</h3>
+  <p>Sajten sätter inga kakor (cookies) och använder inga analys- eller annonsverktyg.</p>
+  <p>Lagets administratörer loggar in på adminsidan. Då sparas inloggningsnyckeln och osparade utkast lokalt i webbläsaren, så att adminsidan fungerar. Det används bara av dem som loggar in och är nödvändigt för tjänsten.</p>
+
+  <h3>Externa tjänster</h3>
+  <p>När du besöker sajten hämtar din webbläsare innehåll från några andra tjänster. De kan då se din IP-adress, som vid vanlig surfning:</p>
+  <ul>
+    <li><b>GitHub Pages</b> – där sajten ligger.</li>
+    <li><b>Korpen Stockholm</b> (korpenstockholm.zoezi.se) – serietabellen och resultaten hämtas därifrån. Korpen har gett oss tillåtelse att använda informationen.</li>
+    <li><b>Google Fonts</b> – typsnitten på sajten.</li>
+    <li><b>jsDelivr / unpkg</b> – bildspelen och karusellerna på startsidan.</li>
+  </ul>
+
+  <h3>Spelare, bilder och referat</h3>
+  <p>På sajten finns namn, statistik, lagbilder och matchreferat om lagets spelare. Vill du att något om dig ändras eller tas bort hör du av dig till oss via <a href="./index.html#kontakt">kontakt</a> eller till någon i laget, så fixar vi det.</p>
+
+  <h3>Källor</h3>
+  <p>Resultat, tabeller och spelschema kommer från Korpen Stockholm. Lagens loggor tillhör respektive lag.</p>
+</main>
+<script>
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+        ham.classList.toggle('hidden');
+        cls.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+      });
+    })();
+  </script>
+</body>
+</html>

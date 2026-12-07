@@ -175,6 +175,9 @@
     .chip { background: var(--gold); color: var(--navy); font-weight: 700; padding: 6px 10px; font-size: 14px; border: 0; cursor: pointer; }
     .chip::after { content: " ×"; opacity: .6; }
     .chips input { width: 90px; border: 1px solid #cfd3d8; padding: 7px; font-size: 14px; }
+    .korpen-ruta { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin: 12px 0 10px; }
+    .korpen-ruta .knapp { padding: 13px 16px; font-size: 12px; }
+    .korpen-ny { background: #f8f3e6; }
     .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
     .verktyg { display: flex; gap: 6px; margin-bottom: 6px; }
     .verktyg button { border: 1px solid #cfd3d8; background: #fff; padding: 6px 10px; font-size: 13px; cursor: pointer; }
@@ -338,6 +341,11 @@
     <div class="filter" id="ar-filter"></div>
     <div class="falt" style="margin:0;min-width:150px"><label for="f-division">Division</label><input id="f-division" placeholder="Division 3" /></div>
   </div>
+  <div class="korpen-ruta">
+    <div class="falt" style="margin:0;flex:1;min-width:200px"><label for="f-korpen">Serien hos Korpen</label><input id="f-korpen" placeholder="Klistra in länken, t.ex. korpenstockholm.zoezi.se/serie/8368" /></div>
+    <button class="knapp sek" id="korpen-hamta" type="button">Hämta från Korpen</button>
+  </div>
+  <div class="hjalp" id="korpen-info" style="margin:-6px 0 16px">Hämtar spelschema, resultat, loggor och tabell. Tabellen på startsidan uppdateras sedan av sig själv.</div>
   <ul class="lista" id="m-lista"></ul>
 
   <h2 class="sektion">Lägg till match</h2>
@@ -431,6 +439,7 @@
 
 <div class="forhand dold" id="forhand"><div class="ark"><header><span>Förhandsvisning</span><button id="stang-forhand" aria-label="Stäng">&times;</button></header><div class="inre" id="forhand-inre"></div></div></div>
 <div class="toast" id="toast"></div>
+<script src="./src/js/korpen.js"></script>
 
 <script>
 /* ================== INSTÄLLNINGAR ================== */
@@ -618,6 +627,7 @@ function ritaMatcher() {
     DATA.aktivSasong = VALT_AR; markeraAndrat(); ritaMatcher();
   };
   $("f-division").value = (DATA.divisioner || {})[VALT_AR] || "";
+  $("f-korpen").value = (DATA.korpen || {})[VALT_AR] || "";
   const lista = DATA.matcher.map((m, i) => ({ m, i })).filter(({ m }) => arAv(m) === VALT_AR).sort((a, b) => (a.m.datum + a.m.tid).localeCompare(b.m.datum + b.m.tid));
   $("m-lista").innerHTML = lista.map(({ m, i }) => {
     const d = new Date(m.datum);
@@ -643,6 +653,45 @@ $("ar-filter").onclick = e => {
     return;
   }
   VALT_AR = b.dataset.ar; ritaMatcher();
+};
+$("f-korpen").oninput = () => { DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() }; if (!$("f-korpen").value.trim()) delete DATA.korpen[VALT_AR]; markeraAndrat(); };
+$("korpen-hamta").onclick = async () => {
+  const id = Korpen.serieId($("f-korpen").value); if (!id) return toast("Klistra in länken till serien först", "err");
+  const k = $("korpen-hamta"); k.disabled = true; k.textContent = "Hämtar …";
+  try {
+    const kd = await Korpen.hamta(id);
+    const vi = kd.lag.find(l => /fiumelago/i.test(l.namn)); if (!vi) throw new Error("Fiumelago finns inte i den serien");
+    let nya = 0, uppd = 0, loggor = 0;
+    const norm = Korpen.norm;
+    for (const m of kd.matcher.filter(x => x.hemma === vi.namn || x.borta === vi.namn)) {
+      const hemma = m.hemma === vi.namn, mot = (hemma ? m.borta : m.hemma).trim();
+      const resultat = m.mal ? (hemma ? `${m.mal[0]}-${m.mal[1]}` : `${m.mal[1]}-${m.mal[0]}`) : "";
+      const plats = m.plats.replace(/,\s*plan.*$/i, "").trim() || "Kvickentorps BP";
+      let x = DATA.matcher.find(y => y.datum === m.datum && norm(y.motstandare) === norm(mot)) || DATA.matcher.find(y => y.korpenId === m.id);
+      if (!x) { x = { id: "m" + m.datum.replace(/-/g, "") + (DATA.matcher.some(y => y.id === "m" + m.datum.replace(/-/g, "")) ? "_2" : ""), datum: m.datum, tid: m.tid, motstandare: mot, hemma, resultat: "", referat: "", spelad: false, arena: plats, logga: "", _ny: true }; DATA.matcher.push(x); nya++; }
+      const fore = JSON.stringify([x.tid, x.hemma, x.arena, x.resultat]);
+      Object.assign(x, { korpenId: m.id, tid: m.tid, hemma, arena: plats });
+      if (resultat) { x.resultat = resultat; x.spelad = true; }
+      if (!x._ny && fore !== JSON.stringify([x.tid, x.hemma, x.arena, x.resultat])) uppd++;
+      // logga: använd den vi har, annars hämta lagets logga från Korpen (förminskas och sparas på sajten)
+      const kand = Object.keys(KANDA_LAG).find(n => norm(n) === norm(mot));
+      if (kand) x.logga = KANDA_LAG[kand];
+      else if (!x.logga || /icons\/fiumelago\.png$/.test(x.logga)) {
+        const lag = kd.lag.find(l => l.namn === mot);
+        if (lag && lag.bild) { try { const blob = await fetch(lag.bild).then(r => r.blob()); sattLogga(mot, await gorLogga(blob)); loggor++; } catch { x.logga = "./assets/icons/fiumelago.png"; } }
+        else x.logga = "./assets/icons/fiumelago.png";
+      }
+    }
+    DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() };
+    if (kd.division) { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: kd.division }; }
+    const rader = Korpen.tabell(kd);
+    if (rader.some(r => r.matcher > 0)) DATA.tabeller = { ...(DATA.tabeller || {}), [VALT_AR]: { datum: new Date().toISOString().slice(0, 10), rader } };
+    DATA.sasonger = [...new Set([...(DATA.sasonger || []).map(String), VALT_AR])].sort();
+    markeraAndrat(); ritaMatcher();
+    $("korpen-info").innerHTML = `<b>${kd.division}</b>: ${nya} nya matcher, ${uppd} uppdaterade${loggor ? `, ${loggor} nya loggor` : ""}${Korpen.oklara(kd) ? ` · ⚠ ${Korpen.oklara(kd)} match med oklart resultat (walk over?)` : ""}. Tryck <b>Spara matcher</b>.`;
+    toast(`Hämtat: ${nya} nya, ${uppd} uppdaterade`);
+  } catch (e) { toast(/Fiumelago/.test(e.message) ? e.message : "Kunde inte hämta från Korpen – kolla länken", "err"); }
+  finally { k.disabled = false; k.textContent = "Hämta från Korpen"; }
 };
 $("f-division").oninput = () => { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: $("f-division").value.trim() }; markeraAndrat(); };
 $("m-lista").addEventListener("change", e => {

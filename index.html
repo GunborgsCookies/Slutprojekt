@@ -694,16 +694,13 @@
       <hr class="border-t border-[#C2B59B]" />
     </div>
     
-<div x-data="{ open: false }" class="mb-6">
+<div class="mb-6">
 
   <!-- RUBRIK -->
-  <button @click="open = !open" class="w-full flex justify-between items-center text-left font-cormorant text-[24px] uppercase text-[#A68F55] mb-6">
-    <span>Laguppställning</span>
-    <span x-text="open ? '–' : '+'" class="text-[28px] leading-none font-normal"></span>
-  </button>
+  <h3 class="w-full text-left font-cormorant text-[24px] uppercase text-[#A68F55] mb-6">Laguppställning</h3>
 
       <!-- FÄLLBART INNEHÅLL -->
-      <div x-show="open" x-collapse>
+      <div>
 
         <!-- LAGUPPSTÄLLNING: ritad plan med prickar (stående på mobil, liggande på dator) -->
         <div id="lu">
@@ -757,14 +754,14 @@
           <p class="lu-tips">Tryck på en spelare för namn och profil.</p>
           <div class="lu-plan">
             <!-- stående plan (mobil) -->
-            <svg class="lu-linjer stå" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" aria-hidden="true">
+            <svg class="lu-linjer stå" viewBox="0 0 68 100" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" aria-hidden="true">
               <rect x="3" y="3" width="62" height="94"/><line x1="3" y1="50" x2="65" y2="50"/><circle cx="34" cy="50" r="8"/><circle cx="34" cy="50" r=".6" fill="rgba(255,255,255,.35)"/>
               <rect x="18" y="3" width="32" height="14"/><rect x="26" y="3" width="16" height="5"/><rect x="18" y="83" width="32" height="14"/><rect x="26" y="92" width="16" height="5"/>
               <path d="M28 17a7 5 0 0 0 12 0M28 83a7 5 0 0 1 12 0"/>
             </svg>
             <!-- liggande plan (dator) -->
-            <svg class="lu-linjer ligg" viewBox="0 0 100 62" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".3" aria-hidden="true">
-              <rect x="2" y="2" width="96" height="58"/><line x1="50" y1="2" x2="50" y2="60"/><ellipse cx="50" cy="31" rx="7" ry="11"/><circle cx="50" cy="31" r=".5" fill="rgba(255,255,255,.35)"/>
+            <svg class="lu-linjer ligg" viewBox="0 0 100 62" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".3" aria-hidden="true">
+              <rect x="2" y="2" width="96" height="58"/><line x1="50" y1="2" x2="50" y2="60"/><circle cx="50" cy="31" r="9"/><circle cx="50" cy="31" r=".5" fill="rgba(255,255,255,.35)"/>
               <rect x="2" y="16" width="14" height="30"/><rect x="2" y="24" width="5" height="14"/><rect x="84" y="16" width="14" height="30"/><rect x="93" y="24" width="5" height="14"/>
             </svg>
           </div>

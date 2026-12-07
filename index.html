@@ -53,12 +53,12 @@
   <script src="./src/js/weather.js" defer></script>
   <script src="./src/js/tabellscroll.js" defer></script>
   <script src="./src/js/nyheter.js" defer></script>
-  <script src="./src/js/karusell.js?v=2" defer></script>
-  <script src="./src/js/spelare.js?v=2" defer></script>
+  <script src="./src/js/karusell.js?v=3" defer></script>
+  <script src="./src/js/spelare.js?v=3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
   <script src="./src/js/aretsspelare.js" defer></script>
-  <script src="./src/js/spelarlank.js?v=2" defer></script>
+  <script src="./src/js/spelarlank.js?v=3" defer></script>
 </head>
 
 <body class="bg-[#E4E4E4] text-[#0b1a2d] font-cormorant">
@@ -541,11 +541,11 @@
   <div class="swiper-wrapper h-full items-end"></div>
 </div>
 <style>
-  .laget-swiper .karusell-troja { height: 330px; width: 100%; transform-origin: bottom center; transition: transform .3s, opacity .3s; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
-  .laget-swiper .player-img { cursor: pointer; }
-  .laget-swiper .karusell-slide { display: flex; justify-content: center; align-items: flex-end; height: 330px; }
-  .laget-swiper .karusell-foto { width: auto; max-width: 100%; max-height: 330px; height: auto; transform-origin: bottom center; transition: transform .3s, opacity .3s; filter: drop-shadow(0 18px 24px rgba(0,0,0,.45)); }
-  @media (min-width: 768px) { .laget-swiper .swiper-slide-active .karusell-troja, .laget-swiper .swiper-slide-active .karusell-foto { transform: scale(1.25); } }
+  .laget-swiper .karusell-slide { display: flex; justify-content: center; align-items: flex-end; height: 300px; }
+  .laget-swiper .player-img { display: block; width: 92%; height: auto; max-height: 300px; cursor: pointer; transition: filter .3s; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+  .laget-swiper .karusell-foto { width: auto; max-width: none; height: 200px; max-height: none; }
+  .laget-swiper .swiper-slide:not(.swiper-slide-active) .player-img { filter: brightness(.72) saturate(.85) drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+  @media (max-width: 639px) { .laget-swiper .player-img { width: auto; height: 300px; max-width: 86%; } .laget-swiper .karusell-foto { height: 270px; max-width: none; } }
 </style>
 
 

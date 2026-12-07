@@ -899,12 +899,12 @@ function oppnaSpelare(id) {
 }
 $("vy-spelarkort").addEventListener("input", () => { $("sp-osparat").textContent = "Osparade ändringar"; $("sp-osparat").style.color = "var(--gold-d)"; });
 let TR_N = 0;
-function troja(namn, nummer) {   // samma rygg som profilsidan: efternamn och nummer trycks på bilden
+function troja(namn, nummer) {   // samma tröja som profilsidan och karusellen: efternamn och nummer trycks på
   const u = "a" + (TR_N++), efternamn = esc((namn.trim().split(" ").pop() || "").toUpperCase()), nr = nummer ? String(nummer) : "";
-  const fs = efternamn.length > 10 ? 28 : efternamn.length > 7 ? 34 : 40;
-  return `<svg viewBox="0 10 664 860" role="img" aria-label="${efternamn} ${nr}"><defs><mask id="${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="664" height="1010"><rect width="664" height="1010" fill="#000"/>
-    <g fill="#fff" font-family="'Oswald', Arial, sans-serif" text-anchor="middle"><text x="334" y="338" font-weight="500" font-size="${fs}" letter-spacing="7">${efternamn}</text>${nr ? `<text x="334" y="565" font-weight="600" font-size="230" letter-spacing="2">${nr}</text>` : ""}</g></mask></defs>
-    <image href="./assets/spelare-rygg.webp" width="664" height="1010"/><g mask="url(#${u})"><rect width="664" height="1010" fill="#fff" opacity=".96"/><image href="./assets/spelare-rygg-skugga.webp" width="664" height="1010" style="mix-blend-mode:multiply"/></g></svg>`;
+  const fs = efternamn.length > 9 ? 52 : 62;
+  return `<svg viewBox="-60 -40 1319 1392" role="img" aria-label="${efternamn} ${nr}" style="background:#13233a"><defs><mask id="${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="1199" height="1312"><rect width="1199" height="1312" fill="#000"/>
+    <g fill="#fff" font-family="'Oswald', Arial, sans-serif" text-anchor="middle"><text x="606" y="340" font-weight="500" font-size="${fs}" letter-spacing="10">${efternamn}</text>${nr ? `<text x="606" y="830" font-weight="600" font-size="420">${nr}</text>` : ""}</g></mask></defs>
+    <image href="./assets/troja.webp" width="1199" height="1312"/><g mask="url(#${u})"><rect width="1199" height="1312" fill="#fff" opacity=".96"/><image href="./assets/troja-skugga.webp" width="1199" height="1312" style="mix-blend-mode:multiply"/></g></svg>`;
 }
 const ritaTroja = () => { $("sp-troja").innerHTML = troja($("sp-namn").value || "", num($("sp-nummer").value)); };
 $("sp-namn").addEventListener("input", ritaTroja); $("sp-nummer").addEventListener("input", ritaTroja);

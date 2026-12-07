@@ -53,7 +53,7 @@
   <script src="./src/js/weather.js" defer></script>
   <script src="./src/js/tabellscroll.js" defer></script>
   <script src="./src/js/nyheter.js" defer></script>
-  <script src="./src/js/karusell.js?v=3" defer></script>
+  <script src="./src/js/karusell.js?v=4" defer></script>
   <script src="./src/js/spelare.js?v=3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
@@ -545,6 +545,7 @@
   .laget-swiper .player-img { display: block; width: 92%; height: auto; max-height: 300px; cursor: pointer; transition: filter .3s; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
   .laget-swiper .karusell-foto { width: auto; max-width: none; height: 200px; max-height: none; }
   .laget-swiper .swiper-slide:not(.swiper-slide-active) .player-img { filter: brightness(.72) saturate(.85) drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+  @media (min-width: 640px) and (max-width: 1023px) { .laget-swiper .player-img { max-height: 240px; width: auto; max-width: 92%; } .laget-swiper .karusell-troja { height: 240px; } .laget-swiper .karusell-foto { height: 250px; max-height: none; max-width: none; } }
   @media (max-width: 639px) { .laget-swiper .player-img { width: auto; height: 300px; max-width: 86%; } .laget-swiper .karusell-foto { height: 270px; max-width: none; } }
 </style>
 

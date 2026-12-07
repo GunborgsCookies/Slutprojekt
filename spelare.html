@@ -53,7 +53,7 @@
     .p-photo img { height: 320px; width: auto; object-fit: contain; object-position: bottom; display: block; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
     .rygg-wrap { position: relative; width: 290px; margin: 0 auto 40px; padding: 10px; border: 1px solid rgba(166,143,85,.7); animation: kortIn 1.6s cubic-bezier(.2,.8,.2,1) .15s both; }
     .rygg-wrap::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(166,143,85,.25); pointer-events: none; }
-    .rygg { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+    .rygg { width: 100%; height: auto; display: block; background: radial-gradient(ellipse at 50% 40%, #24365a 0%, #111d30 70%); box-shadow: 0 30px 60px rgba(0,0,0,.45); }
     .rygg .tryck { opacity: 0; animation: tryckIn 1.2s ease 1.3s forwards; }
     @keyframes kortIn { from { opacity: 0; filter: blur(10px) brightness(.3); transform: translateY(30px) scale(1.03); } to { opacity: 1; filter: none; transform: none; } }
     @keyframes tryckIn { to { opacity: 1; } }
@@ -327,31 +327,31 @@
         </div>`;
     }
 
-    // Riktig spelarbild (rygg) – namn och nummer trycks på automatiskt
-    const RYGGBILD = './assets/spelare-rygg.webp';
-    const RYGGSKUGGA = './assets/spelare-rygg-skugga.webp';
+    // Matchtröjan bakifrån – namn och nummer trycks på automatiskt (samma tröja som i karusellen)
+    const TROJA = './assets/troja.webp';
+    const TROJASKUGGA = './assets/troja-skugga.webp';
     function ryggfoto(namn, nummer) {
       const u = 'r' + (trojaNr++);
       const efternamn = (namn.trim().split(' ').pop() || '').toUpperCase();
       const nr = nummer ? String(nummer) : '';
-      const namnSize = efternamn.length > 10 ? 28 : efternamn.length > 7 ? 34 : 40;
+      const namnSize = efternamn.length > 9 ? 52 : 62;
       return `
         <div class="rygg-wrap">
-        <svg class="rygg" viewBox="0 10 664 860" role="img" aria-label="${namn}, nummer ${nr}">
+        <svg class="rygg" viewBox="-50 -40 1299 1392" role="img" aria-label="${namn}, nummer ${nr}">
           <defs>
-            <mask id="${u}tryck" maskUnits="userSpaceOnUse" x="0" y="0" width="664" height="1010">
-              <rect width="664" height="1010" fill="#000"/>
+            <mask id="${u}tryck" maskUnits="userSpaceOnUse" x="0" y="0" width="1199" height="1312">
+              <rect width="1199" height="1312" fill="#000"/>
               <g fill="#fff" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" text-anchor="middle">
-                <text x="334" y="338" font-weight="500" font-size="${namnSize}" letter-spacing="7">${efternamn}</text>
-                ${nr ? `<text x="334" y="565" font-weight="600" font-size="230" letter-spacing="2">${nr}</text>` : ''}
+                <text x="606" y="340" font-weight="500" font-size="${namnSize}" letter-spacing="10">${efternamn}</text>
+                ${nr ? `<text x="606" y="830" font-weight="600" font-size="420">${nr}</text>` : ''}
               </g>
             </mask>
           </defs>
-          <image href="${RYGGBILD}" width="664" height="1010"/>
+          <image href="${TROJA}" width="1199" height="1312" style="filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))"/>
           <!-- tryck: vit färg + tröjans egna veck och skuggor ovanpå -->
           <g class="tryck" mask="url(#${u}tryck)">
-            <rect width="664" height="1010" fill="#ffffff" opacity=".96"/>
-            <image href="${RYGGSKUGGA}" width="664" height="1010" style="mix-blend-mode:multiply"/>
+            <rect width="1199" height="1312" fill="#ffffff" opacity=".96"/>
+            <image href="${TROJASKUGGA}" width="1199" height="1312" style="mix-blend-mode:multiply"/>
           </g>
         </svg>
         </div>`;

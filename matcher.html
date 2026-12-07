@@ -169,7 +169,7 @@
 let REFERAT = {};
 
 const MAN = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
-Promise.all([fetch("./src/data/data.json").then(r => r.json()), fetch("./src/data/referat.json").then(r => r.json()).catch(() => ({}))]).then(([d, ref]) => {
+Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()), fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({}))]).then(([d, ref]) => {
   REFERAT = ref;
   const m = d.matcher.filter(x => x.spelad).sort((a, b) => b.datum.localeCompare(a.datum));
   let v=0,o=0,f=0;

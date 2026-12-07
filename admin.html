@@ -87,6 +87,7 @@
     .mrad img { width: 30px; height: 30px; object-fit: contain; }
     .mrad .lbyt { position: relative; width: 32px; height: 32px; padding: 0; border: 1px dashed transparent; background: none; cursor: pointer; display: grid; place-items: center; }
     .mrad .lbyt:hover { border-color: var(--gold); }
+    .mrad .lbyt .las { position: absolute; right: -7px; bottom: -7px; font-size: 10px; line-height: 1; }
     .mrad .lbyt.std::after { content: "+"; position: absolute; right: -6px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); color: #fff; font: 700 12px/15px sans-serif; text-align: center; }
     .loggaval { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
     .loggaval .lprev { width: 48px; height: 48px; flex: none; background: #fff center/contain no-repeat; border: 1px solid #dfe2e6; }
@@ -345,7 +346,7 @@
     <div class="falt" style="margin:0;flex:1;min-width:200px"><label for="f-korpen">Serien hos Korpen</label><input id="f-korpen" placeholder="Klistra in länken, t.ex. korpenstockholm.zoezi.se/serie/8368" /></div>
     <button class="knapp sek" id="korpen-hamta" type="button">Hämta från Korpen</button>
   </div>
-  <div class="hjalp" id="korpen-info" style="margin:-6px 0 16px">Hämtar spelschema, resultat, loggor och tabell. Tabellen på startsidan uppdateras sedan av sig själv.</div>
+  <div class="hjalp" id="korpen-info" style="margin:-6px 0 16px">Hämtar spelschema, resultat, loggor och tabell. Lagens loggor följer Korpen – utom de du laddat upp själv (🔒). Tabellen på startsidan uppdateras sedan av sig själv.</div>
   <ul class="lista" id="m-lista"></ul>
 
   <h2 class="sektion">Lägg till match</h2>
@@ -633,7 +634,7 @@ function ritaMatcher() {
     const d = new Date(m.datum);
     return `<li class="mrad${m._ny ? " ny" : ""}">
       <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
-      <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt=""></button>
+      <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt="">${((DATA.lagLoggor || {})[m.motstandare.trim()] || {}).egen ? '<span class="las" title="Egen logga – Korpen skriver inte över den">🔒</span>' : ""}</button>
       <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div>
         ${m.spelad ? `<button class="prot-knapp${m.protokoll ? " klar" : ""}" data-p="${m.id}">${m.protokoll ? "✓ Protokoll" : "+ Protokoll"}</button>` : ""}</div>
       <input class="res" data-i="${i}" inputmode="numeric" placeholder="–" value="${m.spelad ? esc(m.resultat.replace("-", "–")) : ""}" aria-label="Resultat, Fiumelagos mål först">
@@ -673,14 +674,15 @@ $("korpen-hamta").onclick = async () => {
       Object.assign(x, { korpenId: m.id, tid: m.tid, hemma, arena: plats });
       if (resultat) { x.resultat = resultat; x.spelad = true; }
       if (!x._ny && fore !== JSON.stringify([x.tid, x.hemma, x.arena, x.resultat])) uppd++;
-      // logga: använd den vi har, annars hämta lagets logga från Korpen (förminskas och sparas på sajten)
+      // logga: Korpens logga gäller och hålls uppdaterad – utom när du själv laddat upp en egen (låst)
       const kand = Object.keys(KANDA_LAG).find(n => norm(n) === norm(mot));
       if (kand) x.logga = KANDA_LAG[kand];
-      else if (!x.logga || /icons\/fiumelago\.png$/.test(x.logga)) {
-        const lag = kd.lag.find(l => l.namn === mot);
-        if (lag && lag.bild) { try { const blob = await fetch(lag.bild).then(r => r.blob()); sattLogga(mot, await gorLogga(blob)); loggor++; } catch { x.logga = "./assets/icons/fiumelago.png"; } }
-        else x.logga = "./assets/icons/fiumelago.png";
-      }
+      const lag = kd.lag.find(l => l.namn === mot), nyckel = lag && lag.bild ? lag.bild.split("key=")[1] : null;
+      const info = (DATA.lagLoggor || {})[mot] || {};
+      if (!info.egen && nyckel && info.korpen !== nyckel) {
+        try { const blob = await fetch(lag.bild).then(r => r.blob()); sattLogga(mot, await gorLogga(blob)); DATA.lagLoggor = { ...(DATA.lagLoggor || {}), [mot]: { korpen: nyckel } }; loggor++; }
+        catch { if (!x.logga) x.logga = "./assets/icons/fiumelago.png"; }
+      } else if (!x.logga) x.logga = "./assets/icons/fiumelago.png";
     }
     DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() };
     if (kd.division) { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: kd.division }; }
@@ -704,7 +706,13 @@ let BYT_LAG = null;
 $("m-lista").addEventListener("click", e => { const pk = e.target.closest(".prot-knapp"); if (pk) { oppnaProtokoll(pk.dataset.p); return; } });
 $("m-lista").addEventListener("click", e => {
   const lb = e.target.closest(".lbyt");
-  if (lb) { BYT_LAG = lb.dataset.lag; $("byt-logga").value = ""; $("byt-logga").click(); return; }
+  if (lb) {
+    BYT_LAG = lb.dataset.lag;
+    if (((DATA.lagLoggor || {})[BYT_LAG] || {}).egen && confirm(`${BYT_LAG} har en egen logga.\n\nOK = gå tillbaka till Korpens logga (hämtas nästa gång du trycker Hämta från Korpen)\nAvbryt = välj en ny egen bild`)) {
+      delete DATA.lagLoggor[BYT_LAG]; markeraAndrat(); ritaMatcher(); toast(`${BYT_LAG} följer Korpens logga igen – tryck Hämta från Korpen`); return;
+    }
+    $("byt-logga").value = ""; $("byt-logga").click(); return;
+  }
   const b = e.target.closest(".x"); if (!b) return;
   const m = DATA.matcher[+b.dataset.i];
   if (REFERAT[m.id]) return toast("Matchen har ett referat – ta bort referatet först", "err");
@@ -713,7 +721,7 @@ $("m-lista").addEventListener("click", e => {
 });
 $("byt-logga").onchange = async e => {
   const f = e.target.files[0]; if (!f || !BYT_LAG) return;
-  try { sattLogga(BYT_LAG, await gorLogga(f)); toast(`Ny logga för ${BYT_LAG} – tryck Spara matcher`); }
+  try { sattLogga(BYT_LAG, await gorLogga(f)); DATA.lagLoggor = { ...(DATA.lagLoggor || {}), [BYT_LAG]: { egen: true } }; toast(`Egen logga för ${BYT_LAG} – Korpen skriver inte över den. Tryck Spara matcher`); }
   catch { toast("Kunde inte läsa bilden", "err"); }
 };
 $("n-logga").onchange = async e => {
@@ -733,7 +741,7 @@ $("n-lagg-till").onclick = () => {
   if (!datum || !mot) return toast("Fyll i datum och motståndare", "err");
   let id = "m" + datum.replace(/-/g, ""), n = 2; while (DATA.matcher.some(x => x.id === id)) id = "m" + datum.replace(/-/g, "") + "_" + n++;
   DATA.matcher.push({ id, datum, tid: $("n-tid").value || "20:30", motstandare: mot, hemma: $("n-hemma").value === "1", resultat: "", referat: "", spelad: false, arena: $("n-arena").value.trim() || "Kvickentorps BP", logga: KANDA_LAG[mot] || "./assets/icons/fiumelago.png", _ny: true });
-  if (N_LOGGA) sattLogga(mot, N_LOGGA);
+  if (N_LOGGA) { sattLogga(mot, N_LOGGA); DATA.lagLoggor = { ...(DATA.lagLoggor || {}), [mot]: { egen: true } }; }
   if (!$("lagslista").querySelector(`option[value="${CSS.escape(mot)}"]`)) $("lagslista").insertAdjacentHTML("beforeend", `<option value="${esc(mot)}">`);
   N_LOGGA = null; $("n-logga").value = ""; $("n-lprev").style.backgroundImage = ""; $("n-logga-info").textContent = "Kända lag får sin logga automatiskt.";
   VALT_AR = datum.slice(0, 4);

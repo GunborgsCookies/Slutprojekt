@@ -42,6 +42,9 @@ document.addEventListener("DOMContentLoaded", () => {
       return Promise.all([res.json(), referatP]);
     })
     .then(([data, REFERAT]) => {
+      // visa bara den senaste säsongen (året med senast datum i data.json)
+      const aktuelltAr = data.matcher.reduce((mx, m) => m.datum > mx ? m.datum : mx, "").slice(0, 4);
+      data.matcher = data.matcher.filter(m => m.datum.startsWith(aktuelltAr));
       // stil för "Läs referat" på matchkorten
       if (!document.getElementById('mk-ref-stil')) {
         document.head.insertAdjacentHTML('beforeend', `<style id="mk-ref-stil">
@@ -208,6 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
       function createMatchCard(match) {
         const { datum, tid, motstandare, resultat, spelad, logga } = match;
         const harReferat = !!REFERAT[match.id];
+        const lank = spelad;                       // alla spelade matcher länkar till matchsidan
         const status = spelad ? "Avslutad match" : "Kommande match";
         const fiumelagoLogo = "./assets/icons/fiumelago.png";
 
@@ -227,8 +231,8 @@ document.addEventListener("DOMContentLoaded", () => {
           : `<div class="match-result-label">Speldatum</div><div class="match-result">${datum} ${tid}</div>`;
 
         return `
-          <${harReferat ? `a href="./matcher.html#${match.id}"` : "div"} class="${allClasses} flex flex-col justify-between items-center text-center p-4 h-full">
-            ${harReferat ? `<span class="mk-ref-prick" aria-hidden="true"></span><span class="mk-ref">Läs referat</span>` : ""}
+          <${lank ? `a href="./matcher.html#${match.id}"` : "div"} class="${allClasses} flex flex-col justify-between items-center text-center p-4 h-full">
+            ${harReferat ? `<span class="mk-ref-prick" aria-hidden="true"></span>` : ""}${lank ? `<span class="mk-ref">${harReferat ? "Läs referat" : "Se matchen"}</span>` : ""}
             <div class="match-status">${status}</div>
             <div class="my-2 flex flex-col items-center">
               <img src="${fiumelagoLogo}" alt="Fiumelago" class="match-logo" />
@@ -238,7 +242,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <img src="${logga}" alt="${motstandare}" class="match-logo" />
             </div>
             <div class="mt-2">${mainInfo}</div>
-          </${harReferat ? "a" : "div"}>
+          </${lank ? "a" : "div"}>
         `;
       }
 

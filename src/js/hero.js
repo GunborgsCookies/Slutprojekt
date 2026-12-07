@@ -97,7 +97,7 @@ document.addEventListener("DOMContentLoaded", () => {
         container.innerHTML = `
           <div class="flex flex-col items-center gap-[12px] mt-[48px] mb-[32px] md:mt-[16px] md:mb-[24px] text-center">
             <div class="text-[#A68F55] text-[40px] md:text-[56px] font-semibold uppercase leading-none">
-              Matchdag
+              ${matchDate.getTime() === idag.getTime() ? "Matchdag" : "Nästa match"}
             </div>
             <div class="flex flex-col md:flex-row items-center justify-center gap-2 md:gap-[20px]">
               <div class="flex flex-col md:flex-row items-center gap-2 md:gap-4">
@@ -122,6 +122,52 @@ document.addEventListener("DOMContentLoaded", () => {
             </a>
           </div>
         `;
+      } else if (container && data.matcher.length && data.matcher.every(m => m.spelad)) {
+        // Säsongen är slut: summering tills nästa säsong aktiveras i admin
+        const spelade = [...data.matcher].sort((a, b) => a.datum.localeCompare(b.datum));
+        const sista = spelade[spelade.length - 1];
+        const [sv, sd] = sista.resultat.split(/[\u2013-]/).map(Number);
+        const div = (data.divisioner || {})[aktuelltAr] || "";
+        container.innerHTML = `
+          <style>
+            .ss { display: flex; flex-direction: column; align-items: center; text-align: center; margin: 40px auto 0; max-width: 720px; padding: 0 8px; }
+            .ss-etik { color: #A68F55; font-size: 14px; letter-spacing: .35em; text-transform: uppercase; padding-left: .35em; }
+            .ss-rub { font-size: 44px; font-weight: 600; text-transform: uppercase; line-height: 1; margin-top: 10px; }
+            .ss-div { color: rgba(255,255,255,.75); font-size: 18px; margin-top: 10px; }
+            .ss-stat { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 28px 0 22px; border-top: 1px solid rgba(166,143,85,.5); border-bottom: 1px solid rgba(166,143,85,.5); }
+            .ss-stat div { padding: 14px 4px; }
+            .ss-stat div + div { border-left: 1px solid rgba(255,255,255,.12); }
+            .ss-stat b { display: block; font-size: 36px; line-height: 1; font-weight: 600; font-variant-numeric: lining-nums; }
+            .ss-stat span { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-top: 6px; padding-left: .2em; }
+            .ss-linje { width: 64px; height: 2px; background: #A68F55; margin: 26px 0 22px; }
+            .ss-sista { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-size: 17px; }
+            .ss-sista img { height: 26px; }
+            .ss-sista em { font-style: normal; color: #A68F55; font-weight: 600; font-variant-numeric: lining-nums; }
+            .ss-sista:hover u { text-decoration-color: #A68F55; }
+            .ss-sista u { text-decoration: underline; text-decoration-color: rgba(255,255,255,.3); text-underline-offset: 4px; }
+            .ss-vi { color: rgba(255,255,255,.75); font-size: 18px; margin: 22px 0 30px; }
+            .ss-knappar { display: flex; gap: 12px; justify-content: center; margin-bottom: 64px; }
+            @media (max-width: 767px) {
+              .ss-rub { font-size: 38px; }
+              .ss-stat b { font-size: 30px; white-space: nowrap; }
+              .ss-stat span { font-size: 9px; letter-spacing: .12em; padding-left: .12em; }
+              .ss-sista { flex-wrap: wrap; justify-content: center; font-size: 16px; row-gap: 4px; }
+              .ss-knappar a { width: 140px; }
+            }
+            @media (min-width: 768px) { .ss-rub { font-size: 64px; } .ss-stat b { font-size: 46px; } .ss-sista { font-size: 19px; } }
+          </style>
+          <div class="ss">
+            <div class="ss-etik">Säsongen är slut</div>
+            <div class="ss-rub">Tack för ${aktuelltAr}</div>
+            <div class="ss-div" id="ss-div">${div}</div>
+            <div class="ss-linje"></div>
+            <a class="ss-sista" href="./matcher.html#${sista.id}">Sista matchen: <u>${sista.motstandare}</u> <img src="${sista.logga}" alt=""> <em>${sv}–${sd}</em></a>
+            <p class="ss-vi">Vi ses på planen igen i vår.</p>
+            <div class="ss-knappar">
+              <a href="#tabellen" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">Tabellen</a>
+              <a href="./matcher.html" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">Alla matcher</a>
+            </div>
+          </div>`;
       } else if (container) {
         // Ingen kommande match: visa senast spelade matchen istället
         const sista = data.matcher
@@ -289,6 +335,11 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         swiperEl.initialize();
+        const nasta = data.matcher.findIndex(m => !m.spelad);
+        const start = nasta === -1 ? data.matcher.length - 1 : Math.max(0, nasta - 1);
+        swiperEl.swiper.slideTo(start, 0);
+        document.getElementById("prevBtn").classList.toggle("invisible", swiperEl.swiper.isBeginning);
+        document.getElementById("nextBtn").classList.toggle("invisible", swiperEl.swiper.isEnd);
 
         const swiper = swiperEl.swiper;
         swiper.on('slideChange', () => {

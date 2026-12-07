@@ -1,4 +1,7 @@
 {
+  "divisioner": {
+    "2026": "Division 3"
+  },
   "matcher": [
     {
       "id": "match_1",

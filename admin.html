@@ -134,6 +134,15 @@
     .forhand .fakta div { background: #fff; padding: 12px 14px; }
     .forhand .fakta span { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8a929b; }
     .forhand .fakta b { font: 600 19px/1.2 'Cormorant Garamond', serif; }
+    .lirval { display: flex; gap: 12px; align-items: center; }
+    .lirval .ltumme { width: 64px; height: 80px; flex: none; background: #dfe2e6 center 20%/cover; }
+    .lirval label.knapp, .lirval button.knapp { margin: 0; padding: 10px 14px; font-size: 12px; }
+    .lir { display: grid; grid-template-columns: 38% 1fr; background: #0b1622; color: #fff; margin: 32px 0; overflow: hidden; }
+    .lir .foto { aspect-ratio: 4/5; background: #1a2735 center 20%/cover; }
+    .lir .txt { padding: 22px 20px; display: flex; flex-direction: column; justify-content: center; gap: 8px; border-left: 3px solid #a88b4f; }
+    .lir .etik { font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: #c9a961; }
+    .lir .namn { font: 700 30px/1 'Cormorant Garamond', serif; text-transform: uppercase; }
+    .lir .mot { font: 400 15px/1.5 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.78); margin: 0; }
 
     .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: var(--navy); color: #fff; padding: 12px 18px; font-size: 14px; opacity: 0; transition: opacity .25s, transform .25s; z-index: 60; max-width: calc(100% - 32px); }
     .toast.syns { opacity: 1; transform: translate(-50%, 0); }
@@ -249,6 +258,16 @@
     <div class="falt"><label for="f-halvtid">Halvtid</label><input id="f-halvtid" placeholder="1–2" /></div>
   </div>
   <datalist id="spelarlista"></datalist>
+  <div class="falt">
+    <label>Foto på matchens lirare <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfritt)</span></label>
+    <div class="lirval">
+      <div class="ltumme" id="l-tumme"></div>
+      <label class="knapp sek">Välj foto<input type="file" id="l-bild" accept="image/*" hidden /></label>
+      <button type="button" class="knapp fara" id="l-ta-bort">Ta bort</button>
+    </div>
+    <div class="hjalp">Stående bild funkar bäst. Visas som ett eget kort i referatet.</div>
+  </div>
+  <div class="falt"><label for="l-text">Motivering <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label><input id="l-text" placeholder="Styrde mittfältet och satte 2–1" /></div>
 
   <h2 class="sektion">Övrigt</h2>
   <div class="falt">
@@ -321,7 +340,7 @@ async function sparaFil(fil, innehallB64, sha, meddelande) {
 /* ================== DATA ================== */
 let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null, REF_AR = null;
 let KANDA_LAG = {}, NYA_LOGGOR = {}, N_LOGGA = null;
-let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, FILTER = "alla";
+let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, NY_LBILD = null, FILTER = "alla";
 
 async function laddaAllt() {
   const [m, r, s] = await Promise.all([hamtaFil(MATCH_FIL), hamtaFil(REF_FIL), hamtaFil(SPEL_FIL).catch(() => ({ data: {} }))]);
@@ -367,7 +386,7 @@ function ritaLista() {
 }
 
 function oppna(id) {
-  AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null;
+  AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null; NY_LBILD = null;
   const r = REFERAT[id] || {}, d = new Date(AKTIV.datum), [vi, dom] = AKTIV.resultat.split(/[-–]/);
   $("matchhuvud").innerHTML = `
     <div><img src="./assets/fiumelago_logotyp.png" alt=""><div class="lag">Fiumelago</div></div>
@@ -379,11 +398,13 @@ function oppna(id) {
   const v = utkast || {
     rubrik: r.rubrik || "", ingress: r.ingress || "", text: (r.text || []).map(tillText).join("\n\n"),
     mal: fakta["målskyttar"] || fakta["målskytt"] || "", assist: fakta["assist"] || "", lirare: fakta["matchens lirare"] || "", halvtid: fakta["halvtid"] || "",
-    av: r.av || STANDARD_AV, bild: r.bild || "" };
+    av: r.av || STANDARD_AV, bild: r.bild || "", lbild: (r.lirare || {}).bild || "", ltext: (r.lirare || {}).text || "" };
   $("f-rubrik").value = v.rubrik; $("f-ingress").value = v.ingress; $("f-text").value = v.text;
   $("f-mal").value = v.mal; $("f-assist").value = v.assist; $("f-lirare").value = v.lirare; $("f-halvtid").value = v.halvtid; $("f-av").value = v.av;
   $("f-bild").dataset.befintlig = v.bild || "";
   $("tumme").style.backgroundImage = v.bild ? `url(${v.bild})` : "";
+  $("l-bild").dataset.befintlig = v.lbild || ""; $("l-text").value = v.ltext || "";
+  $("l-tumme").style.backgroundImage = v.lbild ? `url(${v.lbild})` : "";
   $("radera").classList.toggle("dold", !REFERAT[id]);
   $("publicera").textContent = REFERAT[id] ? "Uppdatera" : "Publicera";
   if (utkast) toast("Ett osparat utkast återställdes");
@@ -399,14 +420,23 @@ function lasFormular() {
     bild: $("f-bild").dataset.befintlig || "./assets/fiume2.jpg",
     ingress: $("f-ingress").value.trim(),
     text: $("f-text").value.split(/\n\s*\n/).map(s => s.trim().replace(/\n/g, " ")).filter(Boolean).map(tillHtml),
-    fakta
+    fakta,
+    ...(($("l-bild").dataset.befintlig || $("l-text").value.trim()) && $("f-lirare").value.trim()
+      ? { lirare: { bild: $("l-bild").dataset.befintlig || "", text: $("l-text").value.trim() } } : {})
   };
+}
+function lirareKort(r, bildUrl) {
+  const namn = ((r.fakta || []).find(([k]) => /lirare/i.test(k)) || [])[1];
+  const l = r.lirare; if (!namn || !l) return "";
+  const b = bildUrl || l.bild;
+  return `<div class="lir"${b ? "" : ' style="grid-template-columns:1fr"'}>${b ? `<div class="foto" style="background-image:url('${b}')"></div>` : ""}
+    <div class="txt"><span class="etik">Matchens lirare</span><div class="namn">${esc(namn)}</div>${l.text ? `<p class="mot">${esc(l.text)}</p>` : ""}</div></div>`;
 }
 
 /* ================== BILD ================== */
-async function forminskaBild(fil) {
+async function forminskaBild(fil, max = 1600) {
   const img = await createImageBitmap(fil);
-  const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const s = Math.min(1, max / Math.max(img.width, img.height));
   const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
   c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
   return c.toDataURL("image/jpeg", 0.82);
@@ -565,9 +595,9 @@ $("lista").onclick = e => { const b = e.target.closest(".rad"); if (b) oppna(b.d
 $("till-lista").onclick = () => { ritaLista(); visaVy("vy-lista"); };
 
 // utkast sparas automatiskt i telefonen medan man skriver
-["f-rubrik", "f-ingress", "f-text", "f-mal", "f-assist", "f-lirare", "f-halvtid", "f-av"].forEach(id => $(id).addEventListener("input", () => {
+["f-rubrik", "f-ingress", "f-text", "f-mal", "f-assist", "f-lirare", "f-halvtid", "f-av", "l-text"].forEach(id => $(id).addEventListener("input", () => {
   if (!AKTIV) return;
-  lagra.set(UTKAST_KEY + AKTIV.id, JSON.stringify({ rubrik: $("f-rubrik").value, ingress: $("f-ingress").value, text: $("f-text").value, mal: $("f-mal").value, assist: $("f-assist").value, lirare: $("f-lirare").value, halvtid: $("f-halvtid").value, av: $("f-av").value, bild: $("f-bild").dataset.befintlig }), true);
+  lagra.set(UTKAST_KEY + AKTIV.id, JSON.stringify({ rubrik: $("f-rubrik").value, ingress: $("f-ingress").value, text: $("f-text").value, mal: $("f-mal").value, assist: $("f-assist").value, lirare: $("f-lirare").value, halvtid: $("f-halvtid").value, av: $("f-av").value, bild: $("f-bild").dataset.befintlig, lbild: $("l-bild").dataset.befintlig, ltext: $("l-text").value }), true);
 }));
 
 $("fet").onclick = () => { const t = $("f-text"), a = t.selectionStart, b = t.selectionEnd; if (a === b) return toast("Markera text först"); t.setRangeText("**" + t.value.slice(a, b) + "**", a, b, "end"); t.focus(); t.dispatchEvent(new Event("input")); };
@@ -578,13 +608,20 @@ $("f-bild").onchange = async e => {
   NY_BILD = await forminskaBild(f);
   $("tumme").style.backgroundImage = `url(${NY_BILD})`;
 };
+$("l-bild").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { NY_LBILD = await forminskaBild(f, 1000); $("l-tumme").style.backgroundImage = `url(${NY_LBILD})`; }
+  catch { toast("Kunde inte läsa bilden", "err"); }
+};
+$("l-ta-bort").onclick = () => { NY_LBILD = null; $("l-bild").dataset.befintlig = ""; $("l-bild").value = ""; $("l-tumme").style.backgroundImage = ""; };
 $("ta-bort-bild").onclick = () => { NY_BILD = null; $("f-bild").dataset.befintlig = ""; $("f-bild").value = ""; $("tumme").style.backgroundImage = ""; };
 
 $("forhandsvisa").onclick = () => {
   const r = lasFormular();
   $("forhand-inre").innerHTML = `<h3>${esc(r.rubrik) || "<i>Rubrik saknas</i>"}</h3><p class="av">Matchreferat av <b>${esc(r.av)}</b></p>
     ${r.ingress ? `<p class="ing">${esc(r.ingress)}</p>` : ""}${r.text.map(t => `<p>${t}</p>`).join("")}
-    ${r.fakta.length ? `<div class="fakta">${r.fakta.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}`;
+    ${r.fakta.length ? `<div class="fakta">${r.fakta.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+    ${lirareKort(NY_LBILD && $("f-lirare").value.trim() ? { ...r, lirare: r.lirare || { text: "" } } : r, NY_LBILD)}`;
   $("forhand").classList.remove("dold");
 };
 $("stang-forhand").onclick = () => $("forhand").classList.add("dold");
@@ -601,6 +638,11 @@ async function publicera(tabort = false) {
       const fil = `assets/referat/${AKTIV.id}-${Date.now()}.jpg`;
       await sparaFil(fil, NY_BILD.split(",")[1], null, `Bild till referat: ${AKTIV.motstandare}`);
       r.bild = "./" + fil;
+    }
+    if (!tabort && NY_LBILD && $("f-lirare").value.trim()) {
+      const fil = `assets/referat/${AKTIV.id}-lirare-${Date.now()}.jpg`;
+      await sparaFil(fil, NY_LBILD.split(",")[1], null, `Matchens lirare: ${$("f-lirare").value.trim()}`);
+      r.lirare = { ...(r.lirare || { text: "" }), bild: "./" + fil };
     }
     // hämta senaste versionen precis innan, så att två personer inte skriver över varandra
     const senaste = await hamtaFil(REF_FIL);

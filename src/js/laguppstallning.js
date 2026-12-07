@@ -1,11 +1,18 @@
 // Laguppställning: prickar på en ritad plan. Tryck/håll över en prick för namn och länk till profilen.
 // Spelarna hämtas från src/data/spelare.json. Placeringen (x/y i %) styrs av LU_PLATS nedan,
 // räknat på en stående plan där eget mål är nere (y=100) och anfall uppåt (y=0).
+// 7-manna, 2–3–1. Byt id:n här för att ändra vilka som startar – övriga hamnar på bänken.
+const LU_START = {
+  "Målvakt":    ["mattsson"],
+  "Försvarare": ["patrik-kenney", "filip-jaatmaa"],
+  "Mittfältare":["johan-bartoli", "mathias-eidehall", "a-sundin"],
+  "Anfallare":  ["viktor-kopcke"],
+};
 const LU_PLATS = {
-  "Målvakt":    [[50, 90]],
-  "Försvarare": [[24, 71], [50, 74], [76, 71]],
-  "Mittfältare":[[18, 50], [50, 53], [82, 50], [34, 38], [66, 38]],
-  "Anfallare":  [[24, 19], [50, 14], [76, 19]],
+  "Målvakt":    [[50, 89]],
+  "Försvarare": [[30, 70], [70, 70]],
+  "Mittfältare":[[17, 46], [50, 49], [83, 46]],
+  "Anfallare":  [[50, 20]],
 };
 
 (function () {
@@ -24,8 +31,10 @@ const LU_PLATS = {
     const antal = {}; spelare.forEach(s => antal[efter(s)] = (antal[efter(s)] || 0) + 1);
     const kort = s => antal[efter(s)] > 1 ? s.namn[0] + ". " + efter(s) : efter(s);
     let html = "";
+    const startId = new Set(Object.values(LU_START).flat());
+    const byId = Object.fromEntries(spelare.map(s => [s.id, s]));
     Object.entries(LU_PLATS).forEach(([pos, platser]) => {
-      (per[pos] || []).forEach((s, i) => {
+      (LU_START[pos] || []).map(id => byId[id]).filter(Boolean).forEach((s, i) => {
         const [x, y] = platser[i % platser.length];
         const roll = s.roll ? (/assist/i.test(s.roll) ? "A" : "C") : "";
         html += `
@@ -45,11 +54,13 @@ const LU_PLATS = {
     });
     plan.insertAdjacentHTML("beforeend", html);
 
-    // lista per position (under planen)
-    lista.innerHTML = Object.keys(LU_PLATS).map(pos => `
-      <div class="lu-grupp"><h5>${pos}</h5>
-        ${(per[pos] || []).map(s => `<a href="./spelare.html?id=${s.id}"><b>${s.nummer ?? "–"}</b>${s.namn}${s.roll ? ` <i>${/assist/i.test(s.roll) ? "A" : "C"}</i>` : ""}</a>`).join("")}
-      </div>`).join("");
+    // avbytarbänk under planen
+    const bank = spelare.filter(s => !startId.has(s.id));
+    lista.innerHTML = `<h5 class="lu-bank-rubrik">Avbytare</h5><div class="lu-bank">` + bank.map(s => `
+      <a class="lu-bank-spelare" href="./spelare.html?id=${s.id}">
+        <span class="lu-prick lu-prick-liten">${s.nummer ?? "–"}${s.roll ? `<span class="lu-roll">${/assist/i.test(s.roll) ? "A" : "C"}</span>` : ""}</span>
+        <span class="lu-bank-namn">${s.namn}<small>${s.position}</small></span>
+      </a>`).join("") + `</div>`;
 
     let oppen = null;
     const stang = () => { if (oppen) { oppen.classList.remove("oppen"); oppen.querySelector(".lu-prick").setAttribute("aria-expanded", "false"); oppen = null; } };

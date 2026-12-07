@@ -705,57 +705,71 @@
       <!-- FÄLLBART INNEHÅLL -->
       <div x-show="open" x-collapse>
 
-        <!-- PLAN + SPELARE I SAMMA RELATIVE -->
-        <div class="relative w-full max-w-[970px] h-[920px] mx-auto" style="overflow:hidden">
-
-          <!-- PLANBILD -->
-          <img
-            src="./assets/pitch2.png"
-            alt="Fotbollsplan horisontell"
-            class="absolute inset-0 w-full h-full object-contain transform -rotate-90 opacity-30"
-          />
-
-          <!-- SPELARE (nu inne i samma relative-container) -->
-          <div class="absolute inset-0 z-10 text-sm text-gray-800 font-source px-4">
-
-            <!-- MÅLVAKT -->
-            <div class="absolute top-1/2 left-[6%] -translate-y-1/2 text-center">
-              <h4 class="text-[20px] font-cormorant text-[#A68F55] mb-2">Målvakt</h4>
-              <p>1. V. Mattsson</p>
-            </div>
-
-            <!-- FÖRSVARARE -->
-            <div class="absolute top-1/2 left-[24%] -translate-y-1/2 text-center">
-              <h4 class="text-[20px] font-cormorant text-[#A68F55] mb-2">Försvarare</h4>
-              <div class="flex flex-col gap-1">
-                <p>2. P. Kenney</p>
-                <p>5. J. Kenney</p>
-                <p>8. F. Jäätmaa (A)</p>
-              </div>
-            </div>
-
-            <!-- MITTFÄLTARE -->
-            <div class="absolute top-1/2 left-[50%] -translate-y-1/2 text-center">
-              <h4 class="text-[20px] font-cormorant text-[#A68F55] mb-2">Mittfältare</h4>
-              <div class="flex flex-col gap-1">
-                <p>7. A. Sundin</p>
-                <p>11. J. Bartoli (C)</p>
-                <p>12. J. Folstad</p>
-                <p>15. M. Eidehall</p>
-                <p>23. V. Sundin</p>
-              </div>
-            </div>
-
-            <!-- ANFALLARE -->
-            <div class="absolute top-1/2 left-[76%] -translate-y-1/2 text-center">
-              <h4 class="text-[20px] font-cormorant text-[#A68F55] mb-2">Anfallare</h4>
-              <div class="flex flex-col gap-1">
-                <p>14. R. Hansson</p>
-                <p>21. V. Köpcke</p>
-                <p>22. A. Haanpää</p>
-              </div>
-            </div>
+        <!-- LAGUPPSTÄLLNING: ritad plan med prickar (stående på mobil, liggande på dator) -->
+        <div id="lu">
+          <style>
+            #lu { max-width: 970px; margin: 0 auto; font-family: 'Source Sans Pro', sans-serif; }
+            .lu-tips { margin: 0 0 14px; font-size: 13px; color: #5b6570; }
+            .lu-plan { position: relative; width: 100%; aspect-ratio: 68 / 100; background: repeating-linear-gradient(0deg, #13202E 0 10%, #101B27 10% 20%); border: 1px solid rgba(166,143,85,.35); box-shadow: 0 20px 50px rgba(10,18,26,.18); }
+            .lu-linjer { position: absolute; inset: 0; width: 100%; height: 100%; }
+            .lu-linjer.ligg { display: none; }
+            .lu-spelare { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 1; }
+            .lu-spelare.oppen { z-index: 5; }
+            .lu-prick { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #A68F55; background: #F4F1EA; color: #0A121A; font: 700 17px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0,0,0,.35); transition: transform .2s, background .2s, color .2s; }
+            .lu-prick:hover, .oppen .lu-prick { transform: scale(1.12); background: #A68F55; color: #fff; }
+            .lu-prick:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+            .lu-roll { position: absolute; top: -6px; right: -8px; width: 18px; height: 18px; border-radius: 50%; background: #0A121A; color: #A68F55; border: 1px solid #A68F55; font: 700 10px/16px 'Source Sans Pro', sans-serif; }
+            .lu-namn { margin-top: 5px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.8); white-space: nowrap; }
+            .lu-ruta { position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 6px); width: 210px; background: #fff; color: #0A121A; padding: 12px 14px 14px; box-shadow: 0 16px 36px rgba(0,0,0,.35); border-top: 3px solid #A68F55; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; text-align: left; }
+            .oppen .lu-ruta { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+            .lu-r-pos { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #A68F55; }
+            .lu-r-namn { font: 600 22px/1.1 'Cormorant Garamond', serif; margin-top: 3px; }
+            .lu-r-sedan { font-size: 13px; color: #5b6570; margin-top: 4px; }
+            .lu-r-lank { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: #0A121A; text-decoration: none; border-bottom: 1px solid #A68F55; }
+            /* håll rutan innanför planen */
+            .m-v .lu-ruta { left: -4px; transform: translate(0, 6px); } .oppen.m-v .lu-ruta { transform: none; }
+            .m-h .lu-ruta { left: auto; right: -4px; transform: translate(0, 6px); } .oppen.m-h .lu-ruta { transform: none; }
+            .m-upp .lu-ruta { top: auto; bottom: calc(100% + 8px); }
+            /* avbytarbänk */
+            .lu-lista { margin-top: 26px; }
+            .lu-bank-rubrik { margin: 0 0 12px; font: 600 20px/1 'Cormorant Garamond', serif; color: #A68F55; text-transform: uppercase; }
+            .lu-bank { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+            .lu-bank-spelare { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #0A121A; padding: 6px 0; }
+            .lu-prick-liten { width: 38px; height: 38px; font-size: 16px; flex: none; cursor: pointer; }
+            .lu-bank-spelare:hover .lu-prick-liten { background: #A68F55; color: #fff; }
+            .lu-bank-namn { display: flex; flex-direction: column; font-size: 15px; line-height: 1.2; }
+            .lu-bank-namn small { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a929b; margin-top: 2px; }
+            @media (min-width: 768px) {
+              .lu-plan { aspect-ratio: 100 / 62; background: repeating-linear-gradient(90deg, #13202E 0 10%, #101B27 10% 20%); }
+              .lu-linjer.stå { display: none; } .lu-linjer.ligg { display: block; }
+              .lu-spelare { left: calc((100 - var(--y)) * 1%); top: calc(var(--x) * 1%); }
+              .lu-prick { width: 50px; height: 50px; font-size: 20px; }
+              .lu-namn { font-size: 13px; }
+              .m-v .lu-ruta, .m-h .lu-ruta { left: 50%; right: auto; transform: translate(-50%, 6px); }
+              .oppen.m-v .lu-ruta, .oppen.m-h .lu-ruta { transform: translate(-50%, 0); }
+              .m-upp .lu-ruta { top: calc(100% + 8px); bottom: auto; }
+              .d-v .lu-ruta { left: -4px; transform: translate(0, 6px); } .oppen.d-v .lu-ruta { transform: none; }
+              .d-h .lu-ruta { left: auto; right: -4px; transform: translate(0, 6px); } .oppen.d-h .lu-ruta { transform: none; }
+              .d-upp .lu-ruta { top: auto; bottom: calc(100% + 8px); }
+              .lu-bank { grid-template-columns: repeat(5, 1fr); }
+            }
+          </style>
+          <p class="lu-tips">Tryck på en spelare för namn och profil.</p>
+          <div class="lu-plan">
+            <!-- stående plan (mobil) -->
+            <svg class="lu-linjer stå" viewBox="0 0 68 100" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".35" aria-hidden="true">
+              <rect x="3" y="3" width="62" height="94"/><line x1="3" y1="50" x2="65" y2="50"/><circle cx="34" cy="50" r="8"/><circle cx="34" cy="50" r=".6" fill="rgba(255,255,255,.35)"/>
+              <rect x="18" y="3" width="32" height="14"/><rect x="26" y="3" width="16" height="5"/><rect x="18" y="83" width="32" height="14"/><rect x="26" y="92" width="16" height="5"/>
+              <path d="M28 17a7 5 0 0 0 12 0M28 83a7 5 0 0 1 12 0"/>
+            </svg>
+            <!-- liggande plan (dator) -->
+            <svg class="lu-linjer ligg" viewBox="0 0 100 62" preserveAspectRatio="none" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".3" aria-hidden="true">
+              <rect x="2" y="2" width="96" height="58"/><line x1="50" y1="2" x2="50" y2="60"/><ellipse cx="50" cy="31" rx="7" ry="11"/><circle cx="50" cy="31" r=".5" fill="rgba(255,255,255,.35)"/>
+              <rect x="2" y="16" width="14" height="30"/><rect x="2" y="24" width="5" height="14"/><rect x="84" y="16" width="14" height="30"/><rect x="93" y="24" width="5" height="14"/>
+            </svg>
           </div>
+          <div class="lu-lista"></div>
+          <script src="./src/js/laguppstallning.js" defer></script>
         </div>
 
         <!-- UNDRE LINJE -->

@@ -391,6 +391,55 @@
       Nyheter
     </h2>
 
+    <!-- FILMEN – utvalt kort ovanför nyheterna -->
+    <article class="film-kort" id="filmen">
+      <style>
+        .film-kort { display: grid; grid-template-columns: 1fr; background: #0A121A; color: #fff; margin: -24px 0 48px; box-shadow: 0 18px 40px rgba(10,18,26,.16); font-family: 'Source Sans Pro', sans-serif; }
+        .film-media { position: relative; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+        .film-media video { width: 100%; height: 100%; display: block; object-fit: cover; }
+        .film-play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(0deg, rgba(10,18,26,.45), rgba(10,18,26,.05)); border: 0; cursor: pointer; transition: background .25s; }
+        .film-play span { width: 74px; height: 74px; border-radius: 50%; border: 2px solid #A68F55; background: rgba(10,18,26,.55); display: flex; align-items: center; justify-content: center; transition: transform .25s, background .25s; }
+        .film-play svg { width: 26px; height: 26px; margin-left: 4px; fill: #fff; }
+        .film-play:hover span { transform: scale(1.08); background: #A68F55; }
+        .film-play.dold { opacity: 0; pointer-events: none; }
+        .film-tid { position: absolute; right: 12px; bottom: 10px; font-size: 12px; letter-spacing: .1em; background: rgba(10,18,26,.7); padding: 3px 8px; }
+        .film-text { padding: 26px 22px 28px; display: flex; flex-direction: column; justify-content: center; }
+        .film-etikett { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #A68F55; margin: 0 0 8px; }
+        .film-text h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; line-height: 1.05; font-weight: 600; text-transform: uppercase; margin: 0 0 12px; color: #fff; }
+        .film-text p { margin: 0 0 20px; font-size: 15px; line-height: 1.55; color: rgba(255,255,255,.78); }
+        .film-knapp { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; background: none; border: 1px solid #A68F55; color: #fff; padding: 10px 18px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+        .film-knapp:hover { background: #A68F55; }
+        .film-knapp svg { width: 11px; height: 11px; fill: currentColor; }
+        @media (min-width: 768px) {
+          .film-kort { grid-template-columns: 1.35fr 1fr; }
+          .film-media { aspect-ratio: auto; min-height: 340px; height: 100%; }
+          .film-text { padding: 32px 36px; }
+          .film-text h3 { font-size: 38px; }
+        }
+      </style>
+      <div class="film-media">
+        <video id="film-video" src="./assets/fiumelago-filmen.mp4" poster="./assets/fiumelago-filmen-poster.jpg" preload="none" playsinline></video>
+        <button class="film-play" id="film-play" aria-label="Spela filmen">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg></span>
+        </button>
+        <span class="film-tid">1:45</span>
+      </div>
+      <div class="film-text">
+        <p class="film-etikett">Film · Ljud på</p>
+        <h3>Det här är Fiumelago</h3>
+        <p>Snart tjugo år i Korpen. Det här är vår film.</p>
+        <button class="film-knapp" id="film-knapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>Spela filmen</button>
+      </div>
+      <script>
+        (function () {
+          const v = document.getElementById('film-video'), play = document.getElementById('film-play'), knapp = document.getElementById('film-knapp');
+          const starta = () => { play.classList.add('dold'); v.controls = true; v.muted = false; v.play(); };
+          play.addEventListener('click', starta);
+          knapp.addEventListener('click', () => { document.getElementById('filmen').scrollIntoView({ behavior: 'smooth', block: 'center' }); starta(); });
+          v.addEventListener('ended', () => { v.controls = false; v.load(); play.classList.remove('dold'); });
+        })();
+      </script>
+    </article>
 
     <div class="relative">
 

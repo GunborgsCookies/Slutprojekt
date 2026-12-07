@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Referat – Fiumelago admin</title>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy: #0A121A; --navy2: #111A26; --gold: #A68F55; --gold-d: #8C773F; --grey: #E4E4E4; --ok: #2E6B3F; --bad: #9B2C2C; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--grey); color: var(--navy); font-family: 'Source Sans Pro', sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    .dold { display: none !important; }
+
+    /* topp */
+    .topp { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+    .topp .marke { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .topp img { height: 40px; }
+    .topp b { font: 600 22px/1 'Cormorant Garamond', serif; letter-spacing: .04em; text-transform: uppercase; }
+    .topp small { display: block; font-size: 10px; letter-spacing: .2em; color: var(--gold); text-transform: uppercase; margin-top: 3px; }
+    .topp .ut { background: none; border: 1px solid rgba(255,255,255,.25); color: #fff; padding: 7px 12px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+
+    .sida { max-width: 720px; margin: 0 auto; padding: 24px 16px 120px; }
+    h1 { font: 600 34px/1.05 'Cormorant Garamond', serif; text-transform: uppercase; margin: 8px 0 6px; }
+    .under { color: #5b6570; margin: 0 0 22px; font-size: 15px; }
+
+    /* inloggning */
+    .login { max-width: 440px; margin: 40px auto 0; background: #fff; padding: 28px 22px; border-top: 3px solid var(--gold); box-shadow: 0 18px 40px rgba(10,18,26,.1); }
+    .login h1 { font-size: 30px; }
+    .falt { margin: 0 0 18px; }
+    .falt label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #5b6570; margin-bottom: 6px; }
+    .falt input, .falt textarea, .falt select { width: 100%; border: 1px solid #cfd3d8; background: #fff; padding: 13px 14px; font-size: 16px; border-radius: 0; outline: none; transition: border-color .2s; }
+    .falt input:focus, .falt textarea:focus { border-color: var(--gold); }
+    .falt textarea { min-height: 260px; line-height: 1.55; resize: vertical; }
+    .falt .hjalp { font-size: 13px; color: #6b7480; margin-top: 6px; line-height: 1.4; }
+    .kryss { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 0 0 20px; }
+    .kryss input { width: 20px; height: 20px; accent-color: var(--gold); }
+    .knapp { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: var(--gold); color: var(--navy); border: 0; padding: 14px 22px; font-weight: 700; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: background .2s; }
+    .knapp:hover { background: #b9a26a; }
+    .knapp.hel { width: 100%; }
+    .knapp.sek { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
+    .knapp.sek:hover { background: var(--navy); color: #fff; }
+    .knapp.fara { background: transparent; color: var(--bad); padding-left: 0; padding-right: 0; }
+    .knapp:disabled { opacity: .5; cursor: default; }
+    .fel { background: #fbeaea; color: var(--bad); padding: 10px 12px; font-size: 14px; margin: 0 0 16px; }
+    details.hur { margin-top: 22px; font-size: 14px; color: #3c4652; }
+    details.hur summary { cursor: pointer; font-weight: 600; color: var(--gold-d); }
+    details.hur ol { padding-left: 18px; line-height: 1.6; }
+
+    /* matchlista */
+    .filter { display: flex; gap: 6px; margin: 0 0 14px; }
+    .filter button { background: none; border: 1px solid #c9ccd1; padding: 7px 12px; font-size: 13px; cursor: pointer; }
+    .filter button.vald { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .rad { display: grid; grid-template-columns: 52px 36px 1fr auto; align-items: center; gap: 12px; background: #fff; padding: 12px 14px; cursor: pointer; border: 0; width: 100%; text-align: left; border-left: 3px solid transparent; transition: background .15s; }
+    .rad:hover { background: #faf8f3; }
+    .rad.klar { border-left-color: var(--gold); }
+    .rad .d { text-align: center; line-height: 1; }
+    .rad .d b { display: block; font: 700 22px/1 'Cormorant Garamond', serif; }
+    .rad .d span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; }
+    .rad img { width: 34px; height: 34px; object-fit: contain; }
+    .rad .n { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .rad .r { font-size: 13px; color: #6b7480; }
+    .status { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: 5px 9px; white-space: nowrap; }
+    .status.ja { background: #f3ecd9; color: var(--gold-d); }
+    .status.nej { background: #eef0f2; color: #6b7480; }
+
+    .flikar { position: sticky; top: 64px; z-index: 15; background: #fff; display: flex; border-bottom: 1px solid #d9d6cf; }
+    .flikar button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 14px; font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #6b7480; cursor: pointer; }
+    .flikar button.vald { color: var(--navy); border-bottom-color: var(--gold); }
+    .sasongrad { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .sasongrad .filter { margin: 0; }
+    .mrad { display: grid; grid-template-columns: 52px 32px 1fr auto auto; align-items: center; gap: 10px; background: #fff; padding: 10px 12px; }
+    .mrad .d { text-align: center; line-height: 1; }
+    .mrad .d b { display: block; font: 700 20px/1 'Cormorant Garamond', serif; }
+    .mrad .d span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; }
+    .mrad img { width: 30px; height: 30px; object-fit: contain; }
+    .mrad .n { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mrad .r { font-size: 12px; color: #6b7480; }
+    .mrad input.res { width: 64px; text-align: center; border: 1px solid #cfd3d8; padding: 8px 4px; font: 700 17px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+    .mrad input.res:focus { outline: none; border-color: var(--gold); }
+    .mrad .x { background: none; border: 0; color: #9aa1a9; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px; }
+    .mrad .x:hover { color: var(--bad); }
+    .mrad.ny { box-shadow: inset 3px 0 0 var(--gold); }
+    .fot .spar { flex: 1; }
+
+    /* editor */
+    .tillbaka { background: none; border: 0; padding: 0; color: #5b6570; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; margin-bottom: 14px; }
+    .matchhuvud { background: var(--navy); color: #fff; padding: 18px; display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 12px; text-align: center; margin-bottom: 22px; }
+    .matchhuvud img { height: 40px; display: block; margin: 0 auto 6px; }
+    .matchhuvud .lag { font: 600 15px/1.1 'Cormorant Garamond', serif; text-transform: uppercase; overflow-wrap: anywhere; }
+    .matchhuvud .res { font: 700 40px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
+    .matchhuvud .meta { grid-column: 1 / -1; font-size: 13px; color: rgba(255,255,255,.65); }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+    .verktyg { display: flex; gap: 6px; margin-bottom: 6px; }
+    .verktyg button { border: 1px solid #cfd3d8; background: #fff; padding: 6px 10px; font-size: 13px; cursor: pointer; }
+    .bildval { display: flex; gap: 12px; align-items: center; }
+    .bildval .tumme { width: 96px; height: 64px; background: #dfe2e6 center/cover; flex: none; }
+    .bildval label.knapp { margin: 0; padding: 10px 14px; font-size: 12px; }
+    .sektion { font: 600 20px/1 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold-d); margin: 30px 0 14px; padding-top: 18px; border-top: 1px solid #d3d0c8; }
+    .fot { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #d9d6cf; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
+    .fot .in { max-width: 720px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
+    .fot .in .knapp { flex: 1; }
+    .fot .spar { font-size: 12px; color: #6b7480; }
+
+    /* förhandsvisning */
+    .forhand { position: fixed; inset: 0; background: rgba(10,18,26,.6); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+    .forhand .ark { background: var(--grey); width: 100%; max-width: 720px; max-height: 92vh; overflow: auto; }
+    .forhand .ark header { position: sticky; top: 0; background: var(--navy); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .forhand .ark header button { background: none; border: 0; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
+    .forhand .ark .inre { padding: 24px 18px 40px; }
+    .forhand h3 { font: 600 32px/1.05 'Cormorant Garamond', serif; margin: 0 0 8px; }
+    .forhand .av { font-size: 13px; color: #6b7480; margin: 0 0 20px; }
+    .forhand .av b { color: var(--gold-d); }
+    .forhand p { font-size: 17px; line-height: 1.7; margin: 0 0 16px; }
+    .forhand p.ing { font-weight: 600; font-size: 18px; }
+    .forhand .fakta { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #d9d6cf; margin-top: 24px; }
+    .forhand .fakta div { background: #fff; padding: 12px 14px; }
+    .forhand .fakta span { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8a929b; }
+    .forhand .fakta b { font: 600 19px/1.2 'Cormorant Garamond', serif; }
+
+    .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: var(--navy); color: #fff; padding: 12px 18px; font-size: 14px; opacity: 0; transition: opacity .25s, transform .25s; z-index: 60; max-width: calc(100% - 32px); }
+    .toast.syns { opacity: 1; transform: translate(-50%, 0); }
+    .toast.ok { border-left: 4px solid var(--gold); }
+    .toast.err { border-left: 4px solid #e05656; }
+
+    @media (min-width: 768px) {
+      h1 { font-size: 44px; }
+      .sida { padding-top: 40px; }
+      .matchhuvud .lag { font-size: 20px; }
+      .matchhuvud .res { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topp">
+  <a class="marke" href="./index.html">
+    <img src="./assets/fiumelago_logotyp.png" alt="" />
+    <span><b>Fiumelago</b><small>Referat · admin</small></span>
+  </a>
+  <button class="ut dold" id="logga-ut">Logga ut</button>
+</header>
+
+<!-- 1. INLOGGNING -->
+<main class="sida" id="vy-login">
+  <div class="login">
+    <h1>Logga in</h1>
+    <p class="under">Skriv och publicera matchreferat direkt på fiumelago.se.</p>
+    <div class="fel dold" id="login-fel"></div>
+    <div class="falt">
+      <label for="nyckel">Inloggningsnyckel</label>
+      <input id="nyckel" type="password" autocomplete="current-password" placeholder="github_pat_…" />
+      <div class="hjalp">Du får nyckeln av Alexander. Den fungerar bara för Fiumelagos sajt.</div>
+    </div>
+    <label class="kryss"><input type="checkbox" id="kom-ihag" checked /> Kom ihåg mig på den här enheten</label>
+    <button class="knapp hel" id="logga-in">Logga in</button>
+    <details class="hur">
+      <summary>Hur skapar man en nyckel? (för Alexander)</summary>
+      <ol>
+        <li>GitHub → Settings → Developer settings → Personal access tokens → <b>Fine-grained tokens</b> → Generate new token.</li>
+        <li>Repository access: <b>Only select repositories</b> → GunborgsCookies/Slutprojekt.</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b>. Inget annat.</li>
+        <li>Välj en giltighetstid, till exempel ett år, och skicka nyckeln till kaptenen privat.</li>
+      </ol>
+    </details>
+  </div>
+</main>
+
+<nav class="flikar dold" id="flikar">
+  <button data-v="vy-lista" class="vald">Referat</button>
+  <button data-v="vy-matcher">Matcher</button>
+</nav>
+
+<!-- 2. MATCHLISTA -->
+<main class="sida dold" id="vy-lista">
+  <h1>Referat</h1>
+  <p class="under" id="hej">Välj en match att skriva om.</p>
+  <div class="filter" id="filter">
+    <button data-f="alla" class="vald">Alla</button>
+    <button data-f="saknas">Saknar referat</button>
+    <button data-f="klara">Publicerade</button>
+  </div>
+  <ul class="lista" id="lista"></ul>
+</main>
+
+<!-- 2b. MATCHER (spelschema + resultat) -->
+<main class="sida dold" id="vy-matcher">
+  <h1>Matcher</h1>
+  <p class="under">Lägg in nästa års spelschema och fyll i resultaten efter varje match. Startsidan visar automatiskt den senaste säsongen.</p>
+  <div class="sasongrad">
+    <div class="filter" id="ar-filter"></div>
+    <div class="falt" style="margin:0;min-width:150px"><label for="f-division">Division</label><input id="f-division" placeholder="Division 3" /></div>
+  </div>
+  <ul class="lista" id="m-lista"></ul>
+
+  <h2 class="sektion">Lägg till match</h2>
+  <div class="grid2">
+    <div class="falt"><label for="n-datum">Datum</label><input id="n-datum" type="date" /></div>
+    <div class="falt"><label for="n-tid">Avspark</label><input id="n-tid" type="time" value="20:30" /></div>
+  </div>
+  <div class="falt"><label for="n-mot">Motståndare</label><input id="n-mot" list="lagslista" placeholder="Skriv eller välj" /><div class="hjalp" id="n-logga-info">Kända lag får sin logga automatiskt.</div></div>
+  <datalist id="lagslista"></datalist>
+  <div class="grid2">
+    <div class="falt"><label for="n-hemma">Hemma/borta</label><select id="n-hemma"><option value="1">Hemma</option><option value="0">Borta</option></select></div>
+    <div class="falt"><label for="n-arena">Plan</label><input id="n-arena" value="Kvickentorps BP" /></div>
+  </div>
+  <button class="knapp sek hel" id="n-lagg-till">+ Lägg till i schemat</button>
+  <div class="hjalp" style="margin-top:10px">Ändringarna sparas på sajten först när du trycker <b>Spara matcher</b>.</div>
+</main>
+
+<!-- 3. EDITOR -->
+<main class="sida dold" id="vy-editor">
+  <button class="tillbaka" id="till-lista">&larr; Alla matcher</button>
+  <div class="matchhuvud" id="matchhuvud"></div>
+
+  <div class="falt">
+    <label for="f-rubrik">Rubrik</label>
+    <input id="f-rubrik" placeholder="T.ex. Säsongens bästa fight – trots torsk" />
+  </div>
+  <div class="falt">
+    <label for="f-ingress">Ingress <span style="font-weight:400;text-transform:none;letter-spacing:0">(första meningen, visas fetad)</span></label>
+    <input id="f-ingress" placeholder="En mening som sammanfattar kvällen" />
+  </div>
+  <div class="falt">
+    <label for="f-text">Referat</label>
+    <div class="verktyg">
+      <button type="button" id="fet"><b>F</b> Fetstil</button>
+      <button type="button" id="malrad">+ Målrad</button>
+    </div>
+    <textarea id="f-text" placeholder="Skriv fritt. Tom rad = nytt stycke.&#10;&#10;**1–0 Matte.** Text om målet …"></textarea>
+    <div class="hjalp">Tom rad mellan stycken. Markera text och tryck <b>Fetstil</b>, eller skriv **så här**.</div>
+  </div>
+
+  <h2 class="sektion">Fakta</h2>
+  <div class="grid2">
+    <div class="falt"><label for="f-mal">Målskyttar</label><input id="f-mal" placeholder="Eidehall 2, Köpcke" /></div>
+    <div class="falt"><label for="f-assist">Assist</label><input id="f-assist" placeholder="Jäätmaa" /></div>
+    <div class="falt"><label for="f-lirare">Matchens lirare</label><input id="f-lirare" list="spelarlista" placeholder="Välj eller skriv" /></div>
+    <div class="falt"><label for="f-halvtid">Halvtid</label><input id="f-halvtid" placeholder="1–2" /></div>
+  </div>
+  <datalist id="spelarlista"></datalist>
+
+  <h2 class="sektion">Övrigt</h2>
+  <div class="falt">
+    <label>Bild <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label>
+    <div class="bildval">
+      <div class="tumme" id="tumme"></div>
+      <label class="knapp sek">Välj bild<input type="file" id="f-bild" accept="image/*" hidden /></label>
+      <button type="button" class="knapp fara" id="ta-bort-bild">Ta bort</button>
+    </div>
+  </div>
+  <div class="falt">
+    <label for="f-av">Skrivet av</label>
+    <input id="f-av" />
+  </div>
+  <button type="button" class="knapp fara" id="radera">Ta bort referatet från sajten</button>
+</main>
+
+<div class="fot dold" id="fot-matcher"><div class="in"><span class="spar" id="m-osparat">Inga ändringar</span><button class="knapp" id="m-spara" style="flex:0 0 auto">Spara matcher</button></div></div>
+
+<div class="fot dold" id="fot">
+  <div class="in">
+    <button class="knapp sek" id="forhandsvisa">Förhandsvisa</button>
+    <button class="knapp" id="publicera">Publicera</button>
+  </div>
+</div>
+
+<div class="forhand dold" id="forhand"><div class="ark"><header><span>Förhandsvisning</span><button id="stang-forhand" aria-label="Stäng">&times;</button></header><div class="inre" id="forhand-inre"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== INSTÄLLNINGAR ================== */
+const REPO = "GunborgsCookies/Slutprojekt", GREN = "main";
+const REF_FIL = "src/data/referat.json", MATCH_FIL = "src/data/data.json", SPEL_FIL = "src/data/spelare.json";
+const STANDARD_AV = "Filip Jäätmaa, assisterande kapten";
+const NYCKEL_KEY = "fiume-admin-nyckel", UTKAST_KEY = "fiume-admin-utkast-";
+const DEMO = new URLSearchParams(location.search).has("demo");   // ?demo = visa utan inloggning, sparar inget
+
+/* ================== HJÄLP ================== */
+const $ = id => document.getElementById(id);
+const MAN = ["jan","feb","mar","apr","maj","jun","jul","aug","sep","okt","nov","dec"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const b64enc = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
+const lagra = { get(k) { try { return localStorage.getItem(k) || sessionStorage.getItem(k); } catch { return null; } },
+                set(k, v, ihag) { try { (ihag ? localStorage : sessionStorage).setItem(k, v); } catch {} },
+                del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch {} } };
+function toast(txt, typ = "ok") { const t = $("toast"); t.textContent = txt; t.className = `toast syns ${typ}`; clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("syns"), 3500); }
+// **fet** <-> <b>fet</b>
+const tillHtml = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const tillText = h => String(h).replace(/<b>(.*?)<\/b>/g, "**$1**").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"');
+
+/* ================== GITHUB ================== */
+let NYCKEL = null;
+async function gh(path, opt = {}) {
+  const r = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
+    ...opt, headers: { "Accept": "application/vnd.github+json", "Authorization": `Bearer ${NYCKEL}`, ...(opt.headers || {}) } });
+  if (!r.ok) { const e = new Error(`GitHub ${r.status}`); e.status = r.status; e.body = await r.text(); throw e; }
+  return r.status === 204 ? null : r.json();
+}
+async function hamtaFil(fil) {
+  if (DEMO) { const r = await fetch("./" + fil + "?ts=" + Date.now()); return { data: await r.json(), sha: null }; }
+  const j = await gh(`/contents/${fil}?ref=${GREN}&ts=${Date.now()}`);
+  return { data: JSON.parse(b64dec(j.content)), sha: j.sha };
+}
+async function sparaFil(fil, innehallB64, sha, meddelande) {
+  if (DEMO) { await new Promise(r => setTimeout(r, 600)); return { content: { sha: "demo" } }; }
+  return gh(`/contents/${fil}`, { method: "PUT", body: JSON.stringify({ message: meddelande, content: innehallB64, branch: GREN, ...(sha ? { sha } : {}) }) });
+}
+
+/* ================== DATA ================== */
+let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null;
+let KANDA_LAG = {};
+let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, FILTER = "alla";
+
+async function laddaAllt() {
+  const [m, r, s] = await Promise.all([hamtaFil(MATCH_FIL), hamtaFil(REF_FIL), hamtaFil(SPEL_FIL).catch(() => ({ data: {} }))]);
+  DATA = m.data; DATA_SHA = m.sha; ANDRAT = false;
+  MATCHER = DATA.matcher.filter(x => x.spelad).sort((a, b) => b.datum.localeCompare(a.datum));
+  const lag = {}; DATA.matcher.forEach(x => { if (x.logga) lag[x.motstandare.trim()] = x.logga; });
+  KANDA_LAG = lag;
+  $("lagslista").innerHTML = Object.keys(lag).sort().map(n => `<option value="${esc(n)}">`).join("");
+  REFERAT = r.data || {}; REF_SHA = r.sha;
+  const sp = Array.isArray(s.data) ? s.data : (s.data.spelare || Object.values(s.data)[0] || []);
+  SPELARE = sp.map(x => x.namn);
+  $("spelarlista").innerHTML = SPELARE.map(n => `<option value="${esc(n)}">`).join("");
+}
+
+/* ================== VYER ================== */
+function visaVy(v) {
+  ["vy-login", "vy-lista", "vy-matcher", "vy-editor"].forEach(id => $(id).classList.toggle("dold", id !== v));
+  $("fot").classList.toggle("dold", v !== "vy-editor");
+  $("fot-matcher").classList.toggle("dold", v !== "vy-matcher");
+  $("flikar").classList.toggle("dold", !(v === "vy-lista" || v === "vy-matcher"));
+  [...$("flikar").children].forEach(b => b.classList.toggle("vald", b.dataset.v === v));
+  $("logga-ut").classList.toggle("dold", v === "vy-login");
+  scrollTo(0, 0);
+}
+
+function ritaLista() {
+  const saknas = MATCHER.filter(m => !REFERAT[m.id]).length;
+  $("hej").textContent = saknas ? `${saknas} av ${MATCHER.length} matcher saknar referat.` : "Alla matcher har referat. Snyggt!";
+  $("lista").innerHTML = MATCHER.filter(m => FILTER === "alla" || (FILTER === "klara") === !!REFERAT[m.id]).map(m => {
+    const d = new Date(m.datum), har = !!REFERAT[m.id];
+    return `<li><button class="rad${har ? " klar" : ""}" data-id="${m.id}">
+      <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
+      <img src="${m.logga}" alt="">
+      <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.resultat.replace("-", "–")} · ${m.hemma ? "hemma" : "borta"}</div></div>
+      <span class="status ${har ? "ja" : "nej"}">${har ? "Publicerat" : "Saknas"}</span>
+    </button></li>`;
+  }).join("") || `<li class="under">Inga matcher här.</li>`;
+}
+
+function oppna(id) {
+  AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null;
+  const r = REFERAT[id] || {}, d = new Date(AKTIV.datum), [vi, dom] = AKTIV.resultat.split(/[-–]/);
+  $("matchhuvud").innerHTML = `
+    <div><img src="./assets/fiumelago_logotyp.png" alt=""><div class="lag">Fiumelago</div></div>
+    <div class="res">${vi} – ${dom}</div>
+    <div><img src="${AKTIV.logga}" alt=""><div class="lag">${esc(AKTIV.motstandare)}</div></div>
+    <div class="meta">${d.getDate()} ${MAN[d.getMonth()]} ${d.getFullYear()} · ${AKTIV.tid} · ${esc(AKTIV.arena)}</div>`;
+  const fakta = Object.fromEntries((r.fakta || []).map(([k, v]) => [k.toLowerCase(), v]));
+  const utkast = (() => { try { return JSON.parse(lagra.get(UTKAST_KEY + id)); } catch { return null; } })();
+  const v = utkast || {
+    rubrik: r.rubrik || "", ingress: r.ingress || "", text: (r.text || []).map(tillText).join("\n\n"),
+    mal: fakta["målskyttar"] || fakta["målskytt"] || "", assist: fakta["assist"] || "", lirare: fakta["matchens lirare"] || "", halvtid: fakta["halvtid"] || "",
+    av: r.av || STANDARD_AV, bild: r.bild || "" };
+  $("f-rubrik").value = v.rubrik; $("f-ingress").value = v.ingress; $("f-text").value = v.text;
+  $("f-mal").value = v.mal; $("f-assist").value = v.assist; $("f-lirare").value = v.lirare; $("f-halvtid").value = v.halvtid; $("f-av").value = v.av;
+  $("f-bild").dataset.befintlig = v.bild || "";
+  $("tumme").style.backgroundImage = v.bild ? `url(${v.bild})` : "";
+  $("radera").classList.toggle("dold", !REFERAT[id]);
+  $("publicera").textContent = REFERAT[id] ? "Uppdatera" : "Publicera";
+  if (utkast) toast("Ett osparat utkast återställdes");
+  visaVy("vy-editor");
+}
+
+function lasFormular() {
+  const fakta = [["Målskyttar", $("f-mal").value], ["Assist", $("f-assist").value], ["Matchens lirare", $("f-lirare").value], ["Halvtid", $("f-halvtid").value]]
+    .filter(([, v]) => v.trim()).map(([k, v]) => [k, v.trim()]);
+  return {
+    rubrik: $("f-rubrik").value.trim(),
+    av: $("f-av").value.trim() || STANDARD_AV,
+    bild: $("f-bild").dataset.befintlig || "./assets/fiume2.jpg",
+    ingress: $("f-ingress").value.trim(),
+    text: $("f-text").value.split(/\n\s*\n/).map(s => s.trim().replace(/\n/g, " ")).filter(Boolean).map(tillHtml),
+    fakta
+  };
+}
+
+/* ================== BILD ================== */
+async function forminskaBild(fil) {
+  const img = await createImageBitmap(fil);
+  const s = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.82);
+}
+
+/* ================== MATCHER ================== */
+const arAv = m => m.datum.slice(0, 4);
+function markeraAndrat() { ANDRAT = true; $("m-osparat").textContent = "Osparade ändringar"; $("m-osparat").style.color = "var(--gold-d)"; }
+function ritaMatcher() {
+  const ar = [...new Set(DATA.matcher.map(arAv))].sort().reverse();
+  if (!VALT_AR || !ar.includes(VALT_AR)) VALT_AR = ar[0] || String(new Date().getFullYear());
+  if (!ar.includes(VALT_AR)) ar.unshift(VALT_AR);
+  $("ar-filter").innerHTML = ar.map(a => `<button data-ar="${a}" class="${a === VALT_AR ? "vald" : ""}">${a}</button>`).join("");
+  $("f-division").value = (DATA.divisioner || {})[VALT_AR] || "";
+  const lista = DATA.matcher.map((m, i) => ({ m, i })).filter(({ m }) => arAv(m) === VALT_AR).sort((a, b) => (a.m.datum + a.m.tid).localeCompare(b.m.datum + b.m.tid));
+  $("m-lista").innerHTML = lista.map(({ m, i }) => {
+    const d = new Date(m.datum);
+    return `<li class="mrad${m._ny ? " ny" : ""}">
+      <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
+      <img src="${m.logga || "./assets/icons/fiumelago.png"}" alt="">
+      <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div></div>
+      <input class="res" data-i="${i}" inputmode="numeric" placeholder="–" value="${m.spelad ? esc(m.resultat.replace("-", "–")) : ""}" aria-label="Resultat, Fiumelagos mål först">
+      <button class="x" data-i="${i}" aria-label="Ta bort matchen">&times;</button>
+    </li>`;
+  }).join("") || `<li class="under">Inga matcher för ${VALT_AR} än. Lägg till nedan.</li>`;
+}
+$("ar-filter").onclick = e => { const b = e.target.closest("button"); if (!b) return; VALT_AR = b.dataset.ar; ritaMatcher(); };
+$("f-division").oninput = () => { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: $("f-division").value.trim() }; markeraAndrat(); };
+$("m-lista").addEventListener("change", e => {
+  if (!e.target.matches("input.res")) return;
+  const m = DATA.matcher[+e.target.dataset.i], v = e.target.value.trim().replace(/\s/g, "").replace(/[–—:]/g, "-");
+  if (v && !/^\d+-\d+$/.test(v)) { toast("Skriv resultatet som 3-1 (Fiumelagos mål först)", "err"); e.target.value = m.spelad ? m.resultat : ""; return; }
+  m.resultat = v || ""; m.spelad = !!v; e.target.value = v.replace("-", "–"); markeraAndrat();
+});
+$("m-lista").addEventListener("click", e => {
+  const b = e.target.closest(".x"); if (!b) return;
+  const m = DATA.matcher[+b.dataset.i];
+  if (REFERAT[m.id]) return toast("Matchen har ett referat – ta bort referatet först", "err");
+  if (!confirm(`Ta bort matchen mot ${m.motstandare} ${m.datum}?`)) return;
+  DATA.matcher.splice(+b.dataset.i, 1); markeraAndrat(); ritaMatcher();
+});
+$("n-mot").oninput = () => { const l = KANDA_LAG[$("n-mot").value.trim()]; $("n-logga-info").textContent = l ? "Loggan hittades ✓" : "Nytt lag – får en standardlogga tills en egen läggs till."; };
+$("n-lagg-till").onclick = () => {
+  const datum = $("n-datum").value, mot = $("n-mot").value.trim();
+  if (!datum || !mot) return toast("Fyll i datum och motståndare", "err");
+  let id = "m" + datum.replace(/-/g, ""), n = 2; while (DATA.matcher.some(x => x.id === id)) id = "m" + datum.replace(/-/g, "") + "_" + n++;
+  DATA.matcher.push({ id, datum, tid: $("n-tid").value || "20:30", motstandare: mot, hemma: $("n-hemma").value === "1", resultat: "", referat: "", spelad: false, arena: $("n-arena").value.trim() || "Kvickentorps BP", logga: KANDA_LAG[mot] || "./assets/icons/fiumelago.png", _ny: true });
+  VALT_AR = datum.slice(0, 4); markeraAndrat(); ritaMatcher();
+  $("n-mot").value = ""; $("n-datum").value = ""; toast(`Tillagd: ${mot} ${datum}`);
+};
+$("m-spara").onclick = async () => {
+  if (!ANDRAT) return toast("Inget att spara");
+  const k = $("m-spara"); k.disabled = true; k.textContent = "Sparar …";
+  try {
+    const ut = { ...DATA, matcher: DATA.matcher.map(({ _ny, ...m }) => m).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid)) };
+    const svar = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(ut, null, 2)), DATA_SHA, "Uppdatera matcher och resultat");
+    DATA_SHA = svar.content.sha; DATA = ut; ANDRAT = false;
+    MATCHER = DATA.matcher.filter(x => x.spelad).sort((a, b) => b.datum.localeCompare(a.datum));
+    $("m-osparat").textContent = "Sparat"; $("m-osparat").style.color = "";
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut."); ritaMatcher();
+  } catch (e) { toast(e.status === 409 ? "Filen ändrades av någon annan – ladda om sidan" : "Det gick inte att spara", "err"); }
+  finally { k.disabled = false; k.textContent = "Spara matcher"; }
+};
+$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else ritaLista(); visaVy(b.dataset.v); };
+addEventListener("beforeunload", e => { if (ANDRAT) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ================== HÄNDELSER ================== */
+$("logga-in").onclick = async () => {
+  const n = $("nyckel").value.trim(), fel = $("login-fel");
+  fel.classList.add("dold");
+  if (!n) { fel.textContent = "Klistra in din nyckel."; fel.classList.remove("dold"); return; }
+  NYCKEL = n; $("logga-in").disabled = true; $("logga-in").textContent = "Loggar in …";
+  try {
+    const repo = await gh("");
+    if (!repo.permissions || !repo.permissions.push) throw Object.assign(new Error(), { status: 403 });
+    lagra.set(NYCKEL_KEY, n, $("kom-ihag").checked);
+    await laddaAllt(); ritaLista(); visaVy("vy-lista");
+  } catch (e) {
+    NYCKEL = null;
+    fel.textContent = e.status === 401 ? "Nyckeln fungerar inte. Kontrollera att den är rätt inklistrad och inte har gått ut."
+      : e.status === 403 || e.status === 404 ? "Nyckeln saknar behörighet till Fiumelagos sajt. Be Alexander kolla inställningarna."
+      : "Kunde inte nå GitHub. Kontrollera nätet och försök igen.";
+    fel.classList.remove("dold");
+  } finally { $("logga-in").disabled = false; $("logga-in").textContent = "Logga in"; }
+};
+$("nyckel").addEventListener("keydown", e => { if (e.key === "Enter") $("logga-in").click(); });
+$("logga-ut").onclick = () => { lagra.del(NYCKEL_KEY); NYCKEL = null; $("nyckel").value = ""; visaVy("vy-login"); };
+$("filter").onclick = e => { const b = e.target.closest("button"); if (!b) return; FILTER = b.dataset.f; [...$("filter").children].forEach(x => x.classList.toggle("vald", x === b)); ritaLista(); };
+$("lista").onclick = e => { const b = e.target.closest(".rad"); if (b) oppna(b.dataset.id); };
+$("till-lista").onclick = () => { ritaLista(); visaVy("vy-lista"); };
+
+// utkast sparas automatiskt i telefonen medan man skriver
+["f-rubrik", "f-ingress", "f-text", "f-mal", "f-assist", "f-lirare", "f-halvtid", "f-av"].forEach(id => $(id).addEventListener("input", () => {
+  if (!AKTIV) return;
+  lagra.set(UTKAST_KEY + AKTIV.id, JSON.stringify({ rubrik: $("f-rubrik").value, ingress: $("f-ingress").value, text: $("f-text").value, mal: $("f-mal").value, assist: $("f-assist").value, lirare: $("f-lirare").value, halvtid: $("f-halvtid").value, av: $("f-av").value, bild: $("f-bild").dataset.befintlig }), true);
+}));
+
+$("fet").onclick = () => { const t = $("f-text"), a = t.selectionStart, b = t.selectionEnd; if (a === b) return toast("Markera text först"); t.setRangeText("**" + t.value.slice(a, b) + "**", a, b, "end"); t.focus(); t.dispatchEvent(new Event("input")); };
+$("malrad").onclick = () => { const t = $("f-text"); const pre = t.value && !t.value.endsWith("\n\n") ? (t.value.endsWith("\n") ? "\n" : "\n\n") : ""; t.value += pre + "**X–X Namn (assist).** "; t.focus(); t.setSelectionRange(t.value.length, t.value.length); t.dispatchEvent(new Event("input")); };
+
+$("f-bild").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  NY_BILD = await forminskaBild(f);
+  $("tumme").style.backgroundImage = `url(${NY_BILD})`;
+};
+$("ta-bort-bild").onclick = () => { NY_BILD = null; $("f-bild").dataset.befintlig = ""; $("f-bild").value = ""; $("tumme").style.backgroundImage = ""; };
+
+$("forhandsvisa").onclick = () => {
+  const r = lasFormular();
+  $("forhand-inre").innerHTML = `<h3>${esc(r.rubrik) || "<i>Rubrik saknas</i>"}</h3><p class="av">Matchreferat av <b>${esc(r.av)}</b></p>
+    ${r.ingress ? `<p class="ing">${esc(r.ingress)}</p>` : ""}${r.text.map(t => `<p>${t}</p>`).join("")}
+    ${r.fakta.length ? `<div class="fakta">${r.fakta.map(([k, v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}`;
+  $("forhand").classList.remove("dold");
+};
+$("stang-forhand").onclick = () => $("forhand").classList.add("dold");
+$("forhand").onclick = e => { if (e.target.id === "forhand") $("forhand").classList.add("dold"); };
+
+async function publicera(tabort = false) {
+  const knapp = $("publicera");
+  const r = lasFormular();
+  if (!tabort && !r.rubrik) return toast("Skriv en rubrik först", "err");
+  if (!tabort && !r.text.length) return toast("Referatet är tomt", "err");
+  knapp.disabled = true; knapp.textContent = tabort ? "Tar bort …" : "Publicerar …";
+  try {
+    if (!tabort && NY_BILD) {
+      const fil = `assets/referat/${AKTIV.id}-${Date.now()}.jpg`;
+      await sparaFil(fil, NY_BILD.split(",")[1], null, `Bild till referat: ${AKTIV.motstandare}`);
+      r.bild = "./" + fil;
+    }
+    // hämta senaste versionen precis innan, så att två personer inte skriver över varandra
+    const senaste = await hamtaFil(REF_FIL);
+    const nytt = { ...(senaste.data || {}) };
+    if (tabort) delete nytt[AKTIV.id]; else nytt[AKTIV.id] = r;
+    const svar = await sparaFil(REF_FIL, b64enc(JSON.stringify(nytt, null, 1)), senaste.sha,
+      `${tabort ? "Ta bort" : REFERAT[AKTIV.id] ? "Uppdatera" : "Nytt"} referat: ${AKTIV.motstandare} ${AKTIV.resultat}`);
+    REFERAT = nytt; REF_SHA = svar.content.sha;
+    lagra.del(UTKAST_KEY + AKTIV.id);
+    toast(DEMO ? "Demo – inget sparades" : tabort ? "Referatet är borttaget" : "Publicerat! Syns på sajten om någon minut.");
+    ritaLista(); visaVy("vy-lista");
+  } catch (e) {
+    toast(e.status === 409 ? "Någon annan sparade samtidigt – försök igen" : e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att spara. Utkastet finns kvar.", "err");
+  } finally { knapp.disabled = false; knapp.textContent = REFERAT[AKTIV?.id] ? "Uppdatera" : "Publicera"; }
+}
+$("publicera").onclick = () => publicera(false);
+$("radera").onclick = () => { if (confirm("Ta bort referatet från sajten? Matchen ligger kvar.")) publicera(true); };
+
+/* ================== START ================== */
+(async () => {
+  if (DEMO) { await laddaAllt(); ritaLista(); visaVy("vy-lista"); return; }
+  const sparad = lagra.get(NYCKEL_KEY);
+  if (sparad) { NYCKEL = sparad; try { await laddaAllt(); ritaLista(); visaVy("vy-lista"); return; } catch { lagra.del(NYCKEL_KEY); NYCKEL = null; } }
+  visaVy("vy-login");
+})();
+</script>
+</body>
+</html>

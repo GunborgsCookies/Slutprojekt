@@ -17,7 +17,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/tullingedragons.png"
+      "logga": "./assets/icons/lag/tullinge-dragons-fc-1796680584488.png",
+      "korpenId": 128206
     },
     {
       "id": "match_2",
@@ -29,7 +30,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/snipers.png"
+      "logga": "./assets/icons/lag/fc-snipers-1796680586407.png",
+      "korpenId": 128208
     },
     {
       "id": "match_3",
@@ -41,7 +43,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/pmfc.png"
+      "logga": "./assets/icons/lag/pmfc-1796680588994.png",
+      "korpenId": 128213
     },
     {
       "id": "match_4",
@@ -53,7 +56,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/audeoredire.png"
+      "logga": "./assets/icons/lag/audeo-redire-1796680590874.png",
+      "korpenId": 128215
     },
     {
       "id": "match_5",
@@ -65,7 +69,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/strogano.png"
+      "logga": "./assets/icons/lag/strogano-ff-1796680592709.png",
+      "korpenId": 128220
     },
     {
       "id": "match_6",
@@ -77,7 +82,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/gambrinus.png"
+      "logga": "./assets/icons/lag/bk-gambrinus-1796680594949.png",
+      "korpenId": 128226
     },
     {
       "id": "match_7",
@@ -89,7 +95,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/bondegatan.png"
+      "logga": "./assets/icons/lag/bondegatans-bajare-ff-1796680596914.png",
+      "korpenId": 128229
     },
     {
       "id": "match_8",
@@ -101,7 +108,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/tullingedragons.png"
+      "logga": "./assets/icons/lag/tullinge-dragons-fc-1796680584488.png",
+      "korpenId": 128234
     },
     {
       "id": "match_9",
@@ -113,7 +121,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/snipers.png"
+      "logga": "./assets/icons/lag/fc-snipers-1796680586407.png",
+      "korpenId": 128236
     },
     {
       "id": "match_10",
@@ -125,7 +134,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/pmfc.png"
+      "logga": "./assets/icons/lag/pmfc-1796680588994.png",
+      "korpenId": 128241
     },
     {
       "id": "match_11",
@@ -137,7 +147,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/audeoredire.png"
+      "logga": "./assets/icons/lag/audeo-redire-1796680590874.png",
+      "korpenId": 128243
     },
     {
       "id": "match_12",
@@ -149,7 +160,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/strogano.png"
+      "logga": "./assets/icons/lag/strogano-ff-1796680592709.png",
+      "korpenId": 128248
     },
     {
       "id": "match_13",
@@ -161,7 +173,8 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/gambrinus.png"
+      "logga": "./assets/icons/lag/bk-gambrinus-1796680594949.png",
+      "korpenId": 128254
     },
     {
       "id": "match_14",
@@ -173,10 +186,137 @@
       "referat": "",
       "spelad": true,
       "arena": "Kvickentorps BP",
-      "logga": "./assets/icons/bondegatan.png"
+      "logga": "./assets/icons/lag/bondegatans-bajare-ff-1796680596914.png",
+      "korpenId": 128257
     }
   ],
   "korpen": {
     "2026": "https://korpenstockholm.zoezi.se/serie/8368"
+  },
+  "lagLoggor": {
+    "Tullinge Dragons Fc": {
+      "korpen": "1d932b05-a52b-4c05-ae1a-03d83b211ac5"
+    },
+    "FC Snipers": {
+      "korpen": "9fae03fa-b514-4c26-8783-db33b13abe7a"
+    },
+    "PMFC": {
+      "korpen": "0e2304b2-0f67-4b03-9792-0b5908e26a90"
+    },
+    "Audeo Redire": {
+      "korpen": "7d282e18-85d8-4ede-beb3-9375482bc8d1"
+    },
+    "Strogáno FF": {
+      "korpen": "df5a592a-6f79-420e-aa69-00e58d2c12bc"
+    },
+    "BK Gambrinus": {
+      "korpen": "b7c9963a-4302-4b28-a26a-accefce9529a"
+    },
+    "Bondegatans Bajare FF": {
+      "korpen": "94768ab0-56bf-418d-99a3-b2d36a9f72a7"
+    }
+  },
+  "tabeller": {
+    "2026": {
+      "datum": "2026-12-07",
+      "rader": [
+        {
+          "placering": 1,
+          "lag": "Audeo Redire",
+          "matcher": 14,
+          "vinster": 11,
+          "oavgjorda": 1,
+          "forluster": 2,
+          "gjorda": 63,
+          "insläppta": 17,
+          "poang": 34,
+          "malskillnad": 46
+        },
+        {
+          "placering": 2,
+          "lag": "Strogáno FF",
+          "matcher": 14,
+          "vinster": 10,
+          "oavgjorda": 2,
+          "forluster": 2,
+          "gjorda": 49,
+          "insläppta": 34,
+          "poang": 32,
+          "malskillnad": 15
+        },
+        {
+          "placering": 3,
+          "lag": "FC Snipers",
+          "matcher": 14,
+          "vinster": 8,
+          "oavgjorda": 3,
+          "forluster": 3,
+          "gjorda": 50,
+          "insläppta": 34,
+          "poang": 27,
+          "malskillnad": 16
+        },
+        {
+          "placering": 4,
+          "lag": "BK Gambrinus",
+          "matcher": 14,
+          "vinster": 8,
+          "oavgjorda": 0,
+          "forluster": 6,
+          "gjorda": 61,
+          "insläppta": 44,
+          "poang": 24,
+          "malskillnad": 17
+        },
+        {
+          "placering": 5,
+          "lag": "Bondegatans Bajare FF",
+          "matcher": 14,
+          "vinster": 6,
+          "oavgjorda": 0,
+          "forluster": 8,
+          "gjorda": 38,
+          "insläppta": 54,
+          "poang": 18,
+          "malskillnad": -16
+        },
+        {
+          "placering": 6,
+          "lag": "PMFC",
+          "matcher": 14,
+          "vinster": 3,
+          "oavgjorda": 1,
+          "forluster": 10,
+          "gjorda": 33,
+          "insläppta": 51,
+          "poang": 10,
+          "malskillnad": -18
+        },
+        {
+          "placering": 7,
+          "lag": "Fiumelago",
+          "matcher": 14,
+          "vinster": 3,
+          "oavgjorda": 1,
+          "forluster": 10,
+          "gjorda": 27,
+          "insläppta": 63,
+          "poang": 10,
+          "malskillnad": -36
+        },
+        {
+          "placering": 8,
+          "lag": "Tullinge Dragons Fc",
+          "matcher": 14,
+          "vinster": 2,
+          "oavgjorda": 2,
+          "forluster": 10,
+          "gjorda": 25,
+          "insläppta": 49,
+          "poang": 8,
+          "malskillnad": -24
+        }
+      ]
+    }
   }
 }

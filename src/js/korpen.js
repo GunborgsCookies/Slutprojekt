@@ -19,11 +19,17 @@ window.Korpen = (function () {
       lag,
       matcher: (matcher || []).filter(m => (m.competitors || []).length === 2).map(m => {
         const [h, b] = m.competitors.map(c => c.team_id);
-        const res = id => { const r = (m.result || []).find(x => x.team_id === id); return r ? r.result : null; };
-        const gh = res(h), gb = res(b);
-        const klar = !!m.finished && gh !== null && gb !== null && !isNaN(+gh) && !isNaN(+gb);
+        const rad = id => (m.result || []).find(x => x.team_id === id) || {};
+        const siffra = r => (r.result !== null && r.result !== undefined && r.result !== "" && !isNaN(+r.result)) ? +r.result : null;
+        const rh = rad(h), rb = rad(b), gh = siffra(rh), gb = siffra(rb);
+        // walk over: laget som inte kom får 0, det andra laget får sitt resultat (som Korpens egen tabell)
+        const wo = r => !!(r.invalid || /walk\s*over/i.test(r.title || ""));
+        let mal = null;
+        if (m.finished && gh !== null && gb !== null) mal = [gh, gb];
+        else if (m.finished && gh !== null && gb === null && wo(rb)) mal = [gh, 0];
+        else if (m.finished && gb !== null && gh === null && wo(rh)) mal = [0, gb];
         return { id: m.id, datum: m.startTime.slice(0, 10), tid: m.startTime.slice(11, 16), plats: m.location || "",
-                 hemma: namnAv(h), borta: namnAv(b), mal: klar ? [+gh, +gb] : null, oklart: !!m.finished && !klar };
+                 hemma: namnAv(h), borta: namnAv(b), mal, wo: wo(rh) || wo(rb), oklart: !!m.finished && !mal };
       })
     };
   }

@@ -85,6 +85,12 @@
     .mrad .d b { display: block; font: 700 20px/1 'Cormorant Garamond', serif; }
     .mrad .d span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; }
     .mrad img { width: 30px; height: 30px; object-fit: contain; }
+    .mrad .lbyt { position: relative; width: 32px; height: 32px; padding: 0; border: 1px dashed transparent; background: none; cursor: pointer; display: grid; place-items: center; }
+    .mrad .lbyt:hover { border-color: var(--gold); }
+    .mrad .lbyt.std::after { content: "+"; position: absolute; right: -6px; bottom: -6px; width: 15px; height: 15px; border-radius: 50%; background: var(--gold); color: #fff; font: 700 12px/15px sans-serif; text-align: center; }
+    .loggaval { display: flex; gap: 12px; align-items: center; margin-top: 8px; }
+    .loggaval .lprev { width: 48px; height: 48px; flex: none; background: #fff center/contain no-repeat; border: 1px solid #dfe2e6; }
+    .loggaval label.knapp { margin: 0; padding: 9px 13px; font-size: 12px; }
     .mrad .n { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mrad .r { font-size: 12px; color: #6b7480; }
     .mrad input.res { width: 64px; text-align: center; border: 1px solid #cfd3d8; padding: 8px 4px; font: 700 17px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
@@ -200,7 +206,9 @@
     <div class="falt"><label for="n-datum">Datum</label><input id="n-datum" type="date" /></div>
     <div class="falt"><label for="n-tid">Avspark</label><input id="n-tid" type="time" value="20:30" /></div>
   </div>
-  <div class="falt"><label for="n-mot">Motståndare</label><input id="n-mot" list="lagslista" placeholder="Skriv eller välj" /><div class="hjalp" id="n-logga-info">Kända lag får sin logga automatiskt.</div></div>
+  <div class="falt"><label for="n-mot">Motståndare</label><input id="n-mot" list="lagslista" placeholder="Skriv eller välj" /><div class="hjalp" id="n-logga-info">Kända lag får sin logga automatiskt.</div>
+    <div class="loggaval"><div class="lprev" id="n-lprev"></div><label class="knapp sek">Välj logga<input type="file" id="n-logga" accept="image/*" hidden /></label><span class="hjalp" style="margin:0">PNG med genomskinlig bakgrund blir snyggast.</span></div></div>
+  <input type="file" id="byt-logga" accept="image/*" hidden />
   <datalist id="lagslista"></datalist>
   <div class="grid2">
     <div class="falt"><label for="n-hemma">Hemma/borta</label><select id="n-hemma"><option value="1">Hemma</option><option value="0">Borta</option></select></div>
@@ -312,7 +320,7 @@ async function sparaFil(fil, innehallB64, sha, meddelande) {
 
 /* ================== DATA ================== */
 let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null, REF_AR = null;
-let KANDA_LAG = {};
+let KANDA_LAG = {}, NYA_LOGGOR = {}, N_LOGGA = null;
 let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, FILTER = "alla";
 
 async function laddaAllt() {
@@ -404,6 +412,21 @@ async function forminskaBild(fil) {
   return c.toDataURL("image/jpeg", 0.82);
 }
 
+async function gorLogga(fil) {
+  // max 256 px, behåller genomskinlighet
+  const img = await createImageBitmap(fil);
+  const s = Math.min(1, 256 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/png");
+}
+const slug = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "lag";
+function sattLogga(lag, url) {
+  NYA_LOGGOR[lag] = url; KANDA_LAG[lag] = url;
+  DATA.matcher.forEach(m => { if (m.motstandare.trim() === lag) m.logga = url; });
+  markeraAndrat(); ritaMatcher();
+}
+
 /* ================== MATCHER ================== */
 const arAv = m => m.datum.slice(0, 4);
 function markeraAndrat() { ANDRAT = true; $("m-osparat").textContent = "Osparade ändringar"; $("m-osparat").style.color = "var(--gold-d)"; }
@@ -426,7 +449,7 @@ function ritaMatcher() {
     const d = new Date(m.datum);
     return `<li class="mrad${m._ny ? " ny" : ""}">
       <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
-      <img src="${m.logga || "./assets/icons/fiumelago.png"}" alt="">
+      <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt=""></button>
       <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div></div>
       <input class="res" data-i="${i}" inputmode="numeric" placeholder="–" value="${m.spelad ? esc(m.resultat.replace("-", "–")) : ""}" aria-label="Resultat, Fiumelagos mål först">
       <button class="x" data-i="${i}" aria-label="Ta bort matchen">&times;</button>
@@ -453,20 +476,41 @@ $("m-lista").addEventListener("change", e => {
   if (v && !/^\d+-\d+$/.test(v)) { toast("Skriv resultatet som 3-1 (Fiumelagos mål först)", "err"); e.target.value = m.spelad ? m.resultat : ""; return; }
   m.resultat = v || ""; m.spelad = !!v; e.target.value = v.replace("-", "–"); markeraAndrat();
 });
+let BYT_LAG = null;
 $("m-lista").addEventListener("click", e => {
+  const lb = e.target.closest(".lbyt");
+  if (lb) { BYT_LAG = lb.dataset.lag; $("byt-logga").value = ""; $("byt-logga").click(); return; }
   const b = e.target.closest(".x"); if (!b) return;
   const m = DATA.matcher[+b.dataset.i];
   if (REFERAT[m.id]) return toast("Matchen har ett referat – ta bort referatet först", "err");
   if (!confirm(`Ta bort matchen mot ${m.motstandare} ${m.datum}?`)) return;
   DATA.matcher.splice(+b.dataset.i, 1); markeraAndrat(); ritaMatcher();
 });
+$("byt-logga").onchange = async e => {
+  const f = e.target.files[0]; if (!f || !BYT_LAG) return;
+  try { sattLogga(BYT_LAG, await gorLogga(f)); toast(`Ny logga för ${BYT_LAG} – tryck Spara matcher`); }
+  catch { toast("Kunde inte läsa bilden", "err"); }
+};
+$("n-logga").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { N_LOGGA = await gorLogga(f); $("n-lprev").style.backgroundImage = `url(${N_LOGGA})`; $("n-logga-info").textContent = "Egen logga vald ✓"; }
+  catch { toast("Kunde inte läsa bilden", "err"); }
+};
 $("n-datum").onfocus = () => { if (!$("n-datum").value && VALT_AR) $("n-datum").value = `${VALT_AR}-05-01`; };
-$("n-mot").oninput = () => { const l = KANDA_LAG[$("n-mot").value.trim()]; $("n-logga-info").textContent = l ? "Loggan hittades ✓" : "Nytt lag – får en standardlogga tills en egen läggs till."; };
+$("n-mot").oninput = () => {
+  if (N_LOGGA) return;
+  const l = KANDA_LAG[$("n-mot").value.trim()];
+  $("n-lprev").style.backgroundImage = l ? `url(${l})` : "";
+  $("n-logga-info").textContent = l ? "Loggan hittades ✓" : "Nytt lag – välj en logga, annars visas Fiumelagos.";
+};
 $("n-lagg-till").onclick = () => {
   const datum = $("n-datum").value, mot = $("n-mot").value.trim();
   if (!datum || !mot) return toast("Fyll i datum och motståndare", "err");
   let id = "m" + datum.replace(/-/g, ""), n = 2; while (DATA.matcher.some(x => x.id === id)) id = "m" + datum.replace(/-/g, "") + "_" + n++;
   DATA.matcher.push({ id, datum, tid: $("n-tid").value || "20:30", motstandare: mot, hemma: $("n-hemma").value === "1", resultat: "", referat: "", spelad: false, arena: $("n-arena").value.trim() || "Kvickentorps BP", logga: KANDA_LAG[mot] || "./assets/icons/fiumelago.png", _ny: true });
+  if (N_LOGGA) sattLogga(mot, N_LOGGA);
+  if (!$("lagslista").querySelector(`option[value="${CSS.escape(mot)}"]`)) $("lagslista").insertAdjacentHTML("beforeend", `<option value="${esc(mot)}">`);
+  N_LOGGA = null; $("n-logga").value = ""; $("n-lprev").style.backgroundImage = ""; $("n-logga-info").textContent = "Kända lag får sin logga automatiskt.";
   VALT_AR = datum.slice(0, 4);
   DATA.sasonger = [...new Set([...(DATA.sasonger || []).map(String), VALT_AR])].sort();
   markeraAndrat(); ritaMatcher();
@@ -476,6 +520,12 @@ $("m-spara").onclick = async () => {
   if (!ANDRAT) return toast("Inget att spara");
   const k = $("m-spara"); k.disabled = true; k.textContent = "Sparar …";
   try {
+    for (const [lag, url] of Object.entries(NYA_LOGGOR)) {
+      const fil = `assets/icons/lag/${slug(lag)}-${Date.now()}.png`;
+      await sparaFil(fil, url.split(",")[1], null, `Logga ${lag}`);
+      DATA.matcher.forEach(m => { if (m.logga === url) m.logga = "./" + fil; });
+      KANDA_LAG[lag] = "./" + fil; delete NYA_LOGGOR[lag];
+    }
     const ut = { ...DATA, matcher: DATA.matcher.map(({ _ny, ...m }) => m).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid)) };
     const svar = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(ut, null, 2)), DATA_SHA, "Uppdatera matcher och resultat");
     DATA_SHA = svar.content.sha; DATA = ut; ANDRAT = false;

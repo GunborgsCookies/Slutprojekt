@@ -85,7 +85,10 @@
       "hallnaNollor": null,
       "aretsSpelare": [],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "gulaKort": null,
+      "rodaKort": null,
+      "slutat": true
     },
     {
       "id": "johan-bartoli",

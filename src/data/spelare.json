@@ -221,8 +221,10 @@
       "assist": null,
       "hallnaNollor": null,
       "aretsSpelare": [],
-      "citat": "hefasd ad asd",
-      "sasonger": []
+      "citat": "",
+      "sasonger": [],
+      "gulaKort": null,
+      "rodaKort": null
     }
   ]
 }

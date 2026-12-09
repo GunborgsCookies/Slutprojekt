@@ -360,6 +360,7 @@
     <div class="falt"><label for="sp-sedan">I laget sedan</label><input id="sp-sedan" inputmode="numeric" placeholder="2008" /></div>
     <div class="falt"><label for="sp-pos">Position</label><select id="sp-pos"><option value="">–</option><option>Målvakt</option><option>Försvarare</option><option>Mittfältare</option><option>Anfallare</option></select></div>
     <div class="falt"><label for="sp-roll">Roll</label><select id="sp-roll"><option value="">–</option><option>Kapten</option><option>Assisterande kapten</option></select></div>
+    <div class="falt"><label for="sp-trojtyp">Tröja</label><select id="sp-trojtyp"><option value="">Utespelare (blå)</option><option value="./assets/troja-mv.webp">Målvakt (svart)</option></select></div>
   </div>
   <div class="hjalp" style="margin:-6px 0 8px">Tröjan på profilsidan får efternamn och nummer härifrån.</div>
 
@@ -963,7 +964,7 @@ function oppnaSpelare(id) {
   $("sp-rubrik").textContent = x.namn || "Ny spelare";
   $("sp-sedan-txt").textContent = x.id ? `${x.position}${x.sedan ? " · i laget sedan " + x.sedan : ""}` : "Fyll i och tryck Spara";
   $("sp-namn").value = x.namn; $("sp-nummer").value = x.nummer ?? ""; $("sp-sedan").value = x.sedan ?? "";
-  $("sp-pos").value = x.position; $("sp-roll").value = x.roll || "";
+  $("sp-pos").value = x.position; $("sp-roll").value = x.roll || ""; $("sp-trojtyp").value = x.trojaBild || "";
   $("sp-matcher").value = x.matcher ?? ""; $("sp-mal").value = x.mal ?? ""; $("sp-assist").value = x.assist ?? "";
   $("sp-mv").value = x.matcherSomMalvakt ?? ""; $("sp-nollor").value = x.hallnaNollor ?? "";
   $("sp-gula").value = x.gulaKort ?? ""; $("sp-roda").value = x.rodaKort ?? "";
@@ -978,16 +979,18 @@ function oppnaSpelare(id) {
 }
 $("vy-spelarkort").addEventListener("input", () => { $("sp-osparat").textContent = "Osparade ändringar"; $("sp-osparat").style.color = "var(--gold-d)"; });
 let TR_N = 0;
-function troja(namn, nummer) {   // samma tröja som profilsidan och karusellen: efternamn och nummer trycks på
+function troja(namn, nummer, tex) {   // samma tröja som profilsidan och karusellen: efternamn och nummer trycks på
   const u = "a" + (TR_N++), efternamn = esc((namn.trim().split(" ").pop() || "").toUpperCase()), nr = nummer ? String(nummer) : "";
   const fs = efternamn.length > 9 ? 52 : 62;
   return `<svg viewBox="-60 -40 1319 1392" role="img" aria-label="${efternamn} ${nr}" style="background:#13233a"><defs><mask id="${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="1199" height="1312"><rect width="1199" height="1312" fill="#000"/>
     <g fill="#fff" font-family="'Oswald', Arial, sans-serif" text-anchor="middle"><text x="606" y="340" font-weight="500" font-size="${fs}" letter-spacing="10">${efternamn}</text>${nr ? `<text x="606" y="830" font-weight="600" font-size="420">${nr}</text>` : ""}</g></mask></defs>
-    <image href="./assets/troja.webp" width="1199" height="1312"/><g mask="url(#${u})"><rect width="1199" height="1312" fill="#fff" opacity=".96"/><image href="./assets/troja-skugga.webp" width="1199" height="1312" style="mix-blend-mode:multiply"/></g></svg>`;
+    <image href="${tex || "./assets/troja.webp"}" width="1199" height="1312"/><g mask="url(#${u})"><rect width="1199" height="1312" fill="#fff" opacity=".96"/><image href="${tex ? tex.replace(/\.webp$/, "-skugga.webp") : "./assets/troja-skugga.webp"}" width="1199" height="1312" style="mix-blend-mode:multiply"/></g></svg>`;
 }
 $("sp-status").addEventListener("change", () => { const ja = $("sp-status").value === "slutat"; $("sp-till-falt").hidden = !ja; if (ja && !$("sp-till").value) $("sp-till").value = DATA.aktivSasong || new Date().getFullYear(); });
-const ritaTroja = () => { $("sp-troja").innerHTML = troja($("sp-namn").value || "", num($("sp-nummer").value)); };
-$("sp-namn").addEventListener("input", ritaTroja); $("sp-nummer").addEventListener("input", ritaTroja);
+const ritaTroja = () => { $("sp-troja").innerHTML = troja($("sp-namn").value || "", num($("sp-nummer").value), $("sp-trojtyp").value); };
+$("sp-namn").addEventListener("input", ritaTroja); $("sp-trojtyp").addEventListener("change", ritaTroja);
+// byter man position till/från målvakt följer tröjan med (går att ändra själv efteråt)
+$("sp-pos").addEventListener("change", () => { $("sp-trojtyp").value = $("sp-pos").value === "Målvakt" ? "./assets/troja-mv.webp" : ""; ritaTroja(); }); $("sp-nummer").addEventListener("input", ritaTroja);
 const slugNamn = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 $("sp-spara").onclick = async () => {
   const namn = $("sp-namn").value.trim(); if (!namn) return toast("Skriv ett namn", "err");
@@ -998,6 +1001,7 @@ $("sp-spara").onclick = async () => {
       matcher: num($("sp-matcher").value), mal: num($("sp-mal").value), assist: num($("sp-assist").value), matcherSomMalvakt: num($("sp-mv").value),
       hallnaNollor: num($("sp-nollor").value), gulaKort: num($("sp-gula").value), rodaKort: num($("sp-roda").value), citat: $("sp-citat").value.trim(),
       sasonger: x.sasonger.filter(r => r.ar).sort((a, b) => b.ar - a.ar) });
+    if ($("sp-trojtyp").value) x.trojaBild = $("sp-trojtyp").value; else delete x.trojaBild;
     if ($("sp-status").value === "slutat") { x.slutat = true; const t = num($("sp-till").value); if (t) x.till = t; else delete x.till; } else { delete x.slutat; delete x.till; }
     if (!x.id) { let id = slugNamn(namn) || "spelare", n = 2; while (SP_DATA.spelare.some(s => s.id === id)) id = slugNamn(namn) + "-" + n++; x.id = id; }
     const senaste = await hamtaFil(SPEL_FIL);                       // senaste versionen, så att inget skrivs över

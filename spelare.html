@@ -384,7 +384,8 @@
     // Matchtröjan bakifrån – namn och nummer trycks på automatiskt (samma tröja som i karusellen)
     const TROJA = './assets/troja.webp';
     const TROJASKUGGA = './assets/troja-skugga.webp';
-    function ryggfoto(namn, nummer) {
+    function ryggfoto(namn, nummer, trojaBild) {
+      const tex = trojaBild || TROJA, skugga = trojaBild ? trojaBild.replace(/\.webp$/, '-skugga.webp') : TROJASKUGGA;
       const u = 'r' + (trojaNr++);
       const efternamn = (namn.trim().split(' ').pop() || '').toUpperCase();
       const nr = nummer ? String(nummer) : '';
@@ -401,11 +402,11 @@
               </g>
             </mask>
           </defs>
-          <image href="${TROJA}" width="1199" height="1312" style="filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))"/>
+          <image href="${tex}" width="1199" height="1312" style="filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))"/>
           <!-- tryck: vit färg + tröjans egna veck och skuggor ovanpå -->
           <g class="tryck" mask="url(#${u}tryck)">
             <rect width="1199" height="1312" fill="#ffffff" opacity=".96"/>
-            <image href="${TROJASKUGGA}" width="1199" height="1312" style="mix-blend-mode:multiply"/>
+            <image href="${skugga}" width="1199" height="1312" style="mix-blend-mode:multiply"/>
           </g>
         </svg>
         </div>`;
@@ -534,7 +535,7 @@
               <div class="p-tags">${taggar}</div>
             </div>
             <div class="p-photo reveal">
-              ${s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer)}
+              ${s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer, s.trojaBild)}
             </div>
           </div>
         </section>
@@ -552,17 +553,16 @@
       const band = `
         <nav class="band" aria-label="Bläddra bland spelare">
           <div class="band__in">
-            <a class="tillbaka" href="./index.html${s.slutat ? '#hof' : '#laget'}">${s.slutat ? 'Pensionerade' : 'Laget'}</a>
             <div class="band__rad">${lista.map(x => `<a href="?id=${x.id}" data-id="${x.id}"${x.id === s.id ? ' class="vald" aria-current="page"' : ''}>${x.nummer != null ? `<b>${x.nummer}</b>` : ''}${efter(x.namn)}</a>`).join('')}</div>
           </div>
         </nav>`;
+      const tillbaka = s.slutat ? `<div class="tb"><a class="tillbaka" href="./index.html#hof">Pensionerade spelare</a></div>` : `<div class="tb mork"><a class="tillbaka" href="./index.html#laget">Laget</a></div>`;
       const pilar = `
         <button class="p-pil v" data-id="${prev.id}" aria-label="Föregående: ${prev.namn}">&larr;<span>${prev.namn}</span></button>
         <button class="p-pil h" data-id="${next.id}" aria-label="Nästa: ${next.namn}">&rarr;<span>${next.namn}</span></button>`;
 
       const html = `
-        ${band}
-        ${topp.replace(/(<section class="(?:minne|p-hero)">)/, '$1' + pilar)}
+        ${topp.replace(/(<section class="(?:minne|p-hero)">)/, '$1' + tillbaka + pilar).replace('</section>', '</section>' + band)}
 
         <main class="p-main">
           ${s.citat ? `<blockquote class="p-quote reveal" style="margin-bottom:64px;">"${s.citat}"</blockquote>` : ''}

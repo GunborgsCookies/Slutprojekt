@@ -219,6 +219,36 @@
       .sasong-vi { background: #1E3A6E !important; color: #fff; }
       .sasong-vi td { font-weight: 600; }
       .sasong-tom { display: inline-block; width: 20px; height: 20px; }
+      /* skytteliga / assistliga */
+      .lf-flikar { display: flex; gap: 28px; border-bottom: 1px solid #cfccc4; margin: -20px 0 24px; }
+      .lf-flikar[hidden] { display: none; }
+      .lf-flikar button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0 0 12px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a929b; cursor: pointer; }
+      .lf-flikar button:hover { color: #0A121A; }
+      .lf-flikar button.vald { color: #0A121A; border-bottom-color: #A68F55; }
+      .lf-panel { display: none; }
+      .lf-panel.vald { display: block; }
+      .lf-lista { list-style: none; margin: 0; padding: 0; }
+      .lf-rad { display: grid; grid-template-columns: 28px 36px 1fr minmax(80px, 260px) 48px; align-items: center; gap: 14px; background: #fff; padding: 12px 18px; margin-bottom: 4px; text-decoration: none; color: #0A121A; transition: background .15s; }
+      .lf-rad:hover { background: #faf8f3; }
+      .lf-plats { font: 600 15px/1 'Source Sans Pro', sans-serif; color: #8a929b; text-align: center; }
+      .lf-nr { width: 36px; height: 36px; border-radius: 50%; background: #0A121A; color: #A68F55; display: grid; place-items: center; font: 600 15px/1 'Oswald', sans-serif; }
+      .lf-namn { font: 600 15px/1.2 'Source Sans Pro', sans-serif; }
+      .lf-namn small { display: block; font-weight: 400; font-size: 12px; color: #8a929b; margin-top: 2px; }
+      .lf-stapel { height: 6px; background: #ecebe7; position: relative; overflow: hidden; }
+      .lf-stapel i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #c9b27a, #A68F55); transform-origin: left; animation: lfIn .9s cubic-bezier(.2,.8,.2,1) both; }
+      @keyframes lfIn { from { transform: scaleX(0); } }
+      .lf-tal { font: 700 26px/1 'Cormorant Garamond', serif; text-align: right; font-variant-numeric: lining-nums; }
+      .lf-rad.etta { background: #0A121A; color: #fff; }
+      .lf-rad.etta:hover { background: #111A26; }
+      .lf-rad.etta .lf-plats { color: #A68F55; }
+      .lf-rad.etta .lf-nr { background: #A68F55; color: #0A121A; }
+      .lf-rad.etta .lf-namn small { color: rgba(255,255,255,.55); }
+      .lf-rad.etta .lf-stapel { background: rgba(255,255,255,.12); }
+      .lf-rad.etta .lf-tal { color: #A68F55; font-size: 30px; }
+      .lf-boll { display: inline-block; width: 14px; height: 14px; margin-left: 8px; vertical-align: -1px; }
+      .lf-fot, .lf-tom { margin: 10px 2px 0; font: 13px 'Source Sans Pro', sans-serif; color: #5b6570; }
+      .lf-tom { background: #fff; padding: 22px; text-align: center; }
+      @media (max-width: 640px) { .lf-rad { grid-template-columns: 22px 32px 1fr 40px; gap: 10px; padding: 10px 12px; } .lf-stapel { display: none; } .lf-nr { width: 32px; height: 32px; } .lf-flikar { gap: 18px; } }
     </style>
     <div class="sasong-topp">
       <h2 class="text-[40px] uppercase font-semibold text-[#A68F55] font-cormorant" style="margin:0">
@@ -230,6 +260,14 @@
       </div>
     </div>
 
+    <!-- Flikar: Tabell · Skytteliga · Assistliga (ligorna räknas från matchprotokollen, src/js/ligor.js) -->
+    <div class="lf-flikar" id="lf-flikar" hidden>
+      <button type="button" class="vald" data-p="tabell">Tabell</button>
+      <button type="button" data-p="mal">Skytteliga</button>
+      <button type="button" data-p="ass">Assistliga</button>
+    </div>
+
+    <div class="lf-panel vald" data-p="tabell">
     <!-- Scroll-wrapper -->
     <div id="table-scroll-wrapper" class="overflow-x-auto">
       <table class="min-w-[800px] w-full text-left border-collapse">
@@ -379,8 +417,12 @@
       </table>
     </div>
     <p class="sasong-info" id="sasong-info"></p>
+    </div>
+    <div class="lf-panel" data-p="mal" id="lf-mal"></div>
+    <div class="lf-panel" data-p="ass" id="lf-ass"></div>
     <script src="./src/js/korpen.js" defer></script>
     <script src="./src/js/sasonger.js" defer></script>
+    <script src="./src/js/ligor.js" defer></script>
   </div>
 </section>
 

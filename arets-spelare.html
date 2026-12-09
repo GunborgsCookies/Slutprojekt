@@ -159,16 +159,15 @@
 
   <script>
     // Alla vinnare – samma lista som i Trophy Room på startsidan
-    const VINNARE = [
-      { ar: 2020, namn: 'Joakim Folstad', id: 'joakim-folstad', bild: './assets/ar2020folstad.jpg', text: 'Oumbärlig försvarsklippa med hjärta i varje tackling.' },
-      { ar: 2021, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/ar2021eidehall.jpg', text: 'Teknisk begåvning som styrde mittfältet.' },
-      { ar: 2022, namn: 'Rickard Hansson', id: 'richard-hansson', bild: './assets/ar2022Hansson.jpg', text: 'Fintar, mål och ledarskap i ett och samma paket.' },
-      { ar: 2023, namn: 'Viktor Kopcke', id: 'viktor-kopcke', bild: './assets/ar2023kopcke.jpg', text: 'Stabil, taktisk och med enorm arbetskapacitet.' },
-      { ar: 2024, namn: 'Filip Jäätmaa', id: 'filip-jaatmaa', bild: './assets/ar2024Filip.jpg', text: 'Ledarfigur och bolltrygg. En självklar vinnare.' },
-      { ar: 2025, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/eidehall2025.jpg', text: 'Dominant, spelskicklig och med en blick för avgörande ögonblick.' },
-      { ar: 2026, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/arr2026matte.jpg', text: 'Årets spelare igen, grattis! Lika självklar som förra året.', nyhet: './arets-spelare-2026.html' }
-    ];
-    (function () {
+    // Alla vinnare hämtas från src/data/spelare.json (åren + bild och motivering läggs in under Spelare i admin)
+    fetch('./src/data/spelare.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+      const VINNARE = [];
+      (d.spelare || []).forEach(x => (x.aretsSpelare || []).forEach(ar => {
+        const info = (x.aretsInfo || {})[ar] || {};
+        VINNARE.push({ ar: Number(ar), namn: x.namn, id: x.id, bild: info.bild || './assets/aretsspelare.png', text: info.text || '', nyhet: info.nyhet || '' });
+      }));
+      VINNARE.sort((a, b) => a.ar - b.ar);
+      if (!VINNARE.length) return;
       const sista = VINNARE[VINNARE.length - 1];
       const ggr = VINNARE.filter(v => v.namn === sista.namn);
       const ordtal = ['', 'Första', 'Andra', 'Tredje', 'Fjärde', 'Femte'];
@@ -190,7 +189,7 @@
           <div class="as-bild"><img src="${v.bild}" alt="${v.namn}" loading="lazy"><b>${v.ar}</b></div>
           <h4>${v.namn}</h4><p>${v.text}</p></${tagg}>`;
       }).join('');
-    })();
+    }).catch(() => {});
 
     // Hamburgermeny
     (function () {

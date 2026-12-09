@@ -198,7 +198,12 @@
     .sas-tab .x { background: none; border: 0; color: #9aa1a9; font-size: 20px; cursor: pointer; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .chip { background: var(--gold); color: var(--navy); font-weight: 700; padding: 6px 10px; font-size: 14px; border: 0; cursor: pointer; }
-    .chip::after { content: " ×"; opacity: .6; }
+    .chip::after { content: ""; }
+    .chip.vald { background: var(--navy); color: #fff; }
+    .ap-ruta { margin-top: 14px; background: #fff; border-left: 3px solid var(--gold); padding: 16px 16px 18px; }
+    .ap-topp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .ap-topp b { font: 700 24px/1 'Cormorant Garamond', serif; color: var(--navy); }
+    .ap-tumme { width: 72px !important; height: 90px !important; background-position: center 20% !important; }
     .chips input { width: 90px; border: 1px solid #cfd3d8; padding: 7px; font-size: 14px; }
     .korpen-ruta { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; margin: 12px 0 10px; }
     .korpen-ruta .knapp { padding: 13px 16px; font-size: 12px; }
@@ -382,6 +387,20 @@
 
   <h2 class="sektion">Årets spelare</h2>
   <div class="chips" id="sp-arets"></div>
+  <div class="hjalp" style="margin-top:8px">Skriv året och tryck Enter. Tryck på ett år för att lägga till bild och motivering – det visas i Trophy Room och på sidan Årets spelare.</div>
+  <div class="ap-ruta" id="ap-ruta" hidden>
+    <div class="ap-topp"><b id="ap-ar">2026</b><button type="button" class="knapp fara" id="ap-ta-bort" style="padding:0">Ta bort året</button></div>
+    <div class="falt">
+      <label>Bild från utdelningen</label>
+      <div class="bildval">
+        <div class="tumme ap-tumme" id="ap-tumme"></div>
+        <label class="knapp sek">Välj bild<input type="file" id="ap-bild" accept="image/*" hidden /></label>
+      </div>
+      <div class="hjalp">Stående bild funkar bäst.</div>
+    </div>
+    <div class="falt"><label for="ap-text">Motivering</label><textarea id="ap-text" style="min-height:70px" placeholder="T.ex. Dominant, spelskicklig och med en blick för avgörande ögonblick."></textarea></div>
+    <div class="falt" style="margin-bottom:0"><label for="ap-nyhet">Länk till nyhet <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label><input id="ap-nyhet" placeholder="T.ex. ./nyhet.html?id=…" /></div>
+  </div>
 
   <h2 class="sektion">Citat</h2>
   <div class="falt"><textarea id="sp-citat" style="min-height:90px" placeholder="Valfritt – visas på profilsidan"></textarea></div>
@@ -941,12 +960,36 @@ function ritaSasonger(rader) {
     <td><button class="x" data-i="${i}" aria-label="Ta bort säsongen">&times;</button></td></tr>`).join("")
     || `<tr><td colspan="5" class="hjalp" style="padding:12px 8px">Inga säsonger ifyllda än.</td></tr>`;
 }
+let AP_VALT = null, AP_NYA = {};     // valt år i "Årets spelare" och nya bilder som laddas upp när man sparar
 function ritaArets(ar) {
-  $("sp-arets").innerHTML = ar.slice().sort().map(a => `<button class="chip" data-a="${a}" title="Ta bort">${a}</button>`).join("") + `<input id="sp-arets-ny" inputmode="numeric" placeholder="+ År">`;
-  $("sp-arets-ny").onkeydown = e => { if (e.key === "Enter") { const v = num(e.target.value); if (v > 2000 && !SP_AKTIV.aretsSpelare.includes(v)) { SP_AKTIV.aretsSpelare.push(v); ritaArets(SP_AKTIV.aretsSpelare); } } };
-  $("sp-arets-ny").onblur = e => { const v = num(e.target.value); if (v > 2000 && !SP_AKTIV.aretsSpelare.includes(v)) { SP_AKTIV.aretsSpelare.push(v); ritaArets(SP_AKTIV.aretsSpelare); } };
+  $("sp-arets").innerHTML = ar.slice().sort().map(a => `<button type="button" class="chip${String(a) === String(AP_VALT) ? " vald" : ""}" data-a="${a}">${a}${(SP_AKTIV.aretsInfo || {})[a] && SP_AKTIV.aretsInfo[a].bild || AP_NYA[a] ? " 📷" : ""}</button>`).join("") + `<input id="sp-arets-ny" inputmode="numeric" placeholder="+ År">`;
+  const lagg = e => { const v = num(e.target.value); if (v > 2000 && !SP_AKTIV.aretsSpelare.includes(v)) { SP_AKTIV.aretsSpelare.push(v); valjAr(v); } };
+  $("sp-arets-ny").onkeydown = e => { if (e.key === "Enter") lagg(e); };
+  $("sp-arets-ny").onblur = lagg;
 }
-$("sp-arets").onclick = e => { const c = e.target.closest(".chip"); if (c) { SP_AKTIV.aretsSpelare = SP_AKTIV.aretsSpelare.filter(a => String(a) !== c.dataset.a); ritaArets(SP_AKTIV.aretsSpelare); } };
+function apInfo(a) { SP_AKTIV.aretsInfo = SP_AKTIV.aretsInfo || {}; return SP_AKTIV.aretsInfo[a] = SP_AKTIV.aretsInfo[a] || {}; }
+function valjAr(a) {
+  AP_VALT = a; ritaArets(SP_AKTIV.aretsSpelare);
+  if (a == null) { $("ap-ruta").hidden = true; return; }
+  const info = (SP_AKTIV.aretsInfo || {})[a] || {};
+  $("ap-ruta").hidden = false; $("ap-ar").textContent = a;
+  $("ap-text").value = info.text || ""; $("ap-nyhet").value = info.nyhet || "";
+  const b = AP_NYA[a] || info.bild; $("ap-tumme").style.backgroundImage = b ? `url(${b})` : "";
+}
+$("sp-arets").onclick = e => { const c = e.target.closest(".chip"); if (c) valjAr(String(AP_VALT) === c.dataset.a ? null : Number(c.dataset.a)); };
+$("ap-text").oninput = () => { if (AP_VALT != null) apInfo(AP_VALT).text = $("ap-text").value.trim(); };
+$("ap-nyhet").oninput = () => { if (AP_VALT != null) apInfo(AP_VALT).nyhet = $("ap-nyhet").value.trim(); };
+$("ap-bild").onchange = async e => {
+  const f = e.target.files[0]; if (!f || AP_VALT == null) return;
+  try { AP_NYA[AP_VALT] = await forminskaBild(f, 1400); valjAr(AP_VALT); $("sp-osparat").textContent = "Osparade ändringar"; } catch { toast("Kunde inte läsa bilden", "err"); }
+  e.target.value = "";
+};
+$("ap-ta-bort").onclick = () => {
+  if (AP_VALT == null || !confirm(`Ta bort årets spelare ${AP_VALT} från ${SP_AKTIV.namn || "spelaren"}?`)) return;
+  SP_AKTIV.aretsSpelare = SP_AKTIV.aretsSpelare.filter(a => String(a) !== String(AP_VALT));
+  if (SP_AKTIV.aretsInfo) delete SP_AKTIV.aretsInfo[AP_VALT];
+  delete AP_NYA[AP_VALT]; valjAr(null);
+};
 $("sp-sas").oninput = e => { const t = e.target; if (t.dataset.k) SP_AKTIV.sasonger[+t.dataset.i][t.dataset.k] = num(t.value); };
 $("sp-sas").onclick = e => { const b = e.target.closest(".x"); if (b) { SP_AKTIV.sasonger.splice(+b.dataset.i, 1); ritaSasonger(SP_AKTIV.sasonger); } };
 $("sp-ny-sas").onclick = () => { const finns = SP_AKTIV.sasonger.map(r => r.ar); const ar = Math.max(Number(DATA.aktivSasong) || new Date().getFullYear(), ...finns.filter(Boolean).map(a => a + 1)); SP_AKTIV.sasonger.unshift({ ar: finns.includes(Number(DATA.aktivSasong)) ? ar : Number(DATA.aktivSasong) || ar, matcher: null, mal: null, assist: null }); ritaSasonger(SP_AKTIV.sasonger); };
@@ -973,7 +1016,7 @@ function oppnaSpelare(id) {
   ritaTroja();
   const ps = x.id ? protokollSumma(x.id) : null;
   $("sp-bas-info").innerHTML = ps && ps.matcher ? `Siffrorna nedan är historiken före protokollen. Protokollen lägger till <b>${ps.matcher} matcher, ${ps.mal} mål, ${ps.assist} assist</b> – på sajten visas summan: <b>${(num($("sp-matcher").value) || 0) + ps.matcher} matcher, ${(num($("sp-mal").value) || 0) + ps.mal} mål</b>.` : "Siffrorna nedan är historiken före protokollen. Matcher med protokoll räknas in automatiskt ovanpå.";
-  ritaSasonger(SP_AKTIV.sasonger); ritaArets(SP_AKTIV.aretsSpelare);
+  AP_NYA = {}; ritaSasonger(SP_AKTIV.sasonger); valjAr(null);
   $("sp-osparat").textContent = "";
   visaVy("vy-spelarkort");
 }
@@ -1002,6 +1045,13 @@ $("sp-spara").onclick = async () => {
       hallnaNollor: num($("sp-nollor").value), gulaKort: num($("sp-gula").value), rodaKort: num($("sp-roda").value), citat: $("sp-citat").value.trim(),
       sasonger: x.sasonger.filter(r => r.ar).sort((a, b) => b.ar - a.ar) });
     if ($("sp-trojtyp").value) x.trojaBild = $("sp-trojtyp").value; else delete x.trojaBild;
+    for (const [ar, url] of Object.entries(AP_NYA)) {          // nya bilder till årets spelare
+      const fil = `assets/aretsspelare/${slugNamn(namn) || "spelare"}-${ar}-${Date.now()}.jpg`;
+      await sparaFil(fil, url.split(",")[1], null, `Bild årets spelare ${ar}: ${namn}`);
+      x.aretsInfo = x.aretsInfo || {}; x.aretsInfo[ar] = { ...(x.aretsInfo[ar] || {}), bild: "./" + fil };
+    }
+    AP_NYA = {};
+    if (x.aretsInfo) { for (const ar of Object.keys(x.aretsInfo)) { const v = x.aretsInfo[ar]; Object.keys(v).forEach(k => { if (!v[k]) delete v[k]; }); if (!x.aretsSpelare.map(String).includes(ar) || !Object.keys(v).length) delete x.aretsInfo[ar]; } if (!Object.keys(x.aretsInfo).length) delete x.aretsInfo; }
     if ($("sp-status").value === "slutat") { x.slutat = true; const t = num($("sp-till").value); if (t) x.till = t; else delete x.till; } else { delete x.slutat; delete x.till; }
     if (!x.id) { let id = slugNamn(namn) || "spelare", n = 2; while (SP_DATA.spelare.some(s => s.id === id)) id = slugNamn(namn) + "-" + n++; x.id = id; }
     const senaste = await hamtaFil(SPEL_FIL);                       // senaste versionen, så att inget skrivs över

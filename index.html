@@ -833,11 +833,11 @@
       <p class="font-source font-semibold mb-2 text-[15px] text-[#0A121A]">
         Statistik genom åren (2008–2023)
       </p>
-      <ul class="font-source list-disc list-inside space-y-2 leading-snug text-sm text-[#0A121A]">
-        <li>Flest mål: A. Sundin (95)</li>
-        <li>Flest assist: A. Sundin (69)</li>
-        <li>Flest gula kort: Mattsson + Folstad (5)</li>
-        <li>Flest röda kort: Haanpää (2)</li>
+      <ul class="kn-lista font-source space-y-2 leading-snug text-sm text-[#0A121A]">
+        <li><span class="kn">95</span><span>Mål – A. Sundin</span></li>
+        <li><span class="kn">69</span><span>Assist – A. Sundin</span></li>
+        <li><span class="kn">5</span><span>Gula kort – Mattsson + Folstad</span></li>
+        <li><span class="kn">2</span><span>Röda kort – Haanpää</span></li>
       </ul>
     </div>
 
@@ -1140,11 +1140,12 @@
         Trophy Room
       </h2>
 
-      <div class="flex flex-col lg:flex-row gap-y-12 lg:gap-x-20">
+      <div>
 
         <!-- Meriter -->
-        <div class="w-full lg:w-1/2 space-y-8">
+        <div class="tm-rad">
           <div>
+            <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
             <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Division 3-mästare – Korpen Stockholm
             </h3>
@@ -1153,6 +1154,7 @@
             </p>
           </div>
           <div>
+            <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
             <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Hozer Cup – Turneringsvinst 2014
             </h3>
@@ -1171,6 +1173,7 @@
 </a>
           </div>
           <div>
+            <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2015</span></div>
             <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Sportfixaren Cup – Segrare 10 oktober 2015
             </h3>
@@ -1180,49 +1183,59 @@
           </div>
         </div>
 
-        <!-- Årets Spelare -->
-        <div class="w-full lg:w-1/2">
-          <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-4">
-            Årets spelare <span id="playerYear">2025</span>
-          </h3>
-
-          <!-- Spelarbild (utan rundade hörn) -->
-          <div class="w-full aspect-[3/4] max-h-[360px] overflow-hidden">
-            <img id="playerImage" src="./assets/eidehall2025.jpg" alt="Spelare" class="w-full h-full object-cover" />
+        <!-- Årets Spelare (bilder och texter i src/js/aretsspelare.js) -->
+        <div class="as-del">
+          <div class="as-rubrik">
+            <h3 class="font-cormorant text-[24px] uppercase text-[#A68F55]">Årets spelare</h3>
+            <a href="./arets-spelare.html" class="as-alla">Se alla vinnare →</a>
           </div>
-
-          <!-- Namn -->
-          <h4 id="playerName" class="font-cormorant text-[20px] text-[#A68F55] mt-3 mb-1">
-            Mathias Eidehall
-          </h4>
-
-          <!-- Beskrivning -->
-          <p id="playerText" class="font-source text-sm text-[#0A121A] min-h-[3rem]">
-           Dominant, spelskicklig och med en blick för avgörande ögonblick.
-          </p>
-
-          <!-- Navigation + Pokal -->
-          <div class="flex items-center justify-center gap-10 mt-6">
-            <!-- Vänsterpil -->
-            <button id="prevPlayer" class="text-[#A68F55] cursor-pointer hover:text-[#8C773F] text-3xl hover:scale-110 transition">
-              &lt;
-            </button>
-
-            <!-- Pokal -->
-            <div class="text-center">
-              <img src="./assets/aretsspelare.png" alt="Pokal" class="w-24 sm:w-28 lg:w-32 mx-auto drop-shadow-md" />
+          <div class="as-grid">
+            <img id="playerImage" src="./assets/arr2026matte.jpg" alt="Årets spelare" />
+            <div class="as-info">
+              <div class="as-ar">Vinnare <span id="playerYear">2026</span></div>
+              <h4 id="playerName">Mathias Eidehall</h4>
+              <p id="playerText">Årets spelare igen, grattis! Lika självklar som förra året.</p>
+              <div class="as-nav">
+                <button id="prevPlayer" aria-label="Föregående år">&lt;</button>
+                <img src="./assets/aretsspelare.png" alt="Pokal" class="as-pokal" />
+                <button id="nextPlayer" aria-label="Nästa år">&gt;</button>
+              </div>
             </div>
-
-            <!-- Högerpil -->
-            <button id="nextPlayer" class="text-[#A68F55]  cursor-pointer hover:text-[#8C773F] text-3xl hover:scale-110 transition">
-              &gt;
-            </button>
           </div>
         </div>
 
       </div>
     </div>
   </div>
+  <style>
+    .tm-rad { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    .tm-topp { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; color: #A68F55; }
+    .tm-topp svg { width: 30px; height: 30px; }
+    .tm-topp span { font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; color: #0A121A; opacity: .6; }
+    .as-del { margin-top: 80px; padding-top: 56px; border-top: 1px solid #C2B59B; }
+    .as-rubrik { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+    .as-rubrik h3 { line-height: 1.5; margin: 0; }
+    .as-alla { font: 600 14px 'Source Sans Pro', sans-serif; color: #A68F55; text-decoration: none; white-space: nowrap; }
+    .as-alla:hover { color: #8C773F; }
+    .as-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    .as-grid #playerImage { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .as-ar { font: 700 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; color: #A68F55; margin-bottom: 12px; text-transform: uppercase; }
+    .as-info #playerName { font: 600 30px/1.1 'Cormorant Garamond', serif; color: #0A121A; margin: 0 0 14px; }
+    .as-info #playerText { font: 400 17px/1.6 'Source Sans Pro', sans-serif; color: #0A121A; max-width: 420px; margin: 0; }
+    .as-nav { display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 32px; }
+    .as-nav button { background: none; border: 0; color: #A68F55; font-size: 30px; cursor: pointer; transition: transform .2s, color .2s; }
+    .as-nav button:hover { color: #8C773F; transform: scale(1.1); }
+    .as-pokal { width: 96px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
+    .kn-lista li { display: flex; align-items: baseline; gap: 6px; }
+    .kn { display: inline-block; min-width: 44px; font: 700 26px/1 'Cormorant Garamond', serif; color: #A68F55; font-variant-numeric: lining-nums; }
+    @media (min-width: 768px) {
+      .tm-rad { grid-template-columns: repeat(3, 1fr); }
+      .as-grid { grid-template-columns: minmax(0, 420px) 1fr; gap: 56px; }
+      .as-info #playerName { font-size: 36px; }
+      .as-nav { justify-content: flex-start; }
+      .as-pokal { width: 112px; }
+    }
+  </style>
 </section>
 
 

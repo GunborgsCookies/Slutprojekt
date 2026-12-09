@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Årets spelare – Fiumelago</title>
+  <meta name="description" content="Alla som korats till årets spelare i Fiumelago." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+
+    :root { --navy: #0A121A; --navy2: #111A26; --blue1: #0B1C2C; --blue2: #1F2E47; --gold: #A68F55; --gold-l: #C9B27A; --grey: #E4E4E4; --ink: #0A121A; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--grey); color: var(--ink); font-family: 'Source Sans Pro', sans-serif; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* ---------- Sidhuvud ---------- */
+    .s-header { height: 100px; position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .s-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; }
+    .s-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-family: 'Cormorant Garamond', serif; }
+    .s-brand img { height: 60px; width: auto; }
+    .s-brand h1 { margin: 0; font-size: 32px; font-weight: 500; text-transform: uppercase; line-height: 1.1; text-align: center; }
+    .s-brand p { margin: 0; font-size: 10px; font-weight: 500; text-align: center; }
+    .s-nav { display: none; gap: 20px; font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .s-nav a, .s-mnav a { color: #fff; text-decoration: none; }
+    .s-nav a:hover, .s-mnav a:hover { color: var(--gold); }
+    .s-burger { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; }
+    .s-burger svg { width: 28px; height: 28px; }
+    .s-mnav { position: fixed; top: 100px; left: 0; width: 100%; height: calc(100vh - 100px); background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; text-transform: uppercase; z-index: 60; }
+
+    .a-footer { background: #070d13; color: #c9ccd1; padding: 40px 16px; text-align: center; font-size: 14px; }
+    .a-footer a { color: var(--gold); text-decoration: none; }
+
+    /* ---------- Årets spelare ---------- */
+    .as-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
+    .as-hero__bg { position: absolute; inset: 0; background: url('./assets/hero_background.png') center/cover no-repeat; opacity: .3; }
+    .as-hero__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,26,.5), rgba(10,18,26,.9) 70%, var(--navy)); }
+    .as-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 64px 16px 170px; text-align: center; }
+    .as-hero img { width: 64px; display: block; margin: 0 auto 18px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
+    .as-kicker { margin: 0 0 14px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
+    .as-hero h2 { margin: 0 0 16px; font: 600 44px/1.05 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold); }
+    .as-hero p.lead { margin: 0 auto; max-width: 520px; font: 400 17px/1.6 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.75); }
+
+    .as-wrap { max-width: 960px; margin: 0 auto; padding: 0 16px 80px; }
+    .as-topp { position: relative; margin-top: -120px; display: grid; grid-template-columns: 1fr; background: #fff; box-shadow: 0 24px 50px rgba(10,18,26,.18); }
+    .as-topp img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
+    .as-topp__text { padding: 28px 24px 32px; }
+    .as-ar { font: 700 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+    .as-topp h3 { margin: 10px 0 12px; font: 600 40px/1.05 'Cormorant Garamond', serif; color: var(--ink); }
+    .as-topp blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--gold); font: italic 400 22px/1.35 'Cormorant Garamond', serif; color: #2b3540; }
+    .as-antal { display: flex; align-items: center; gap: 10px; margin-top: 22px; font: 600 14px 'Source Sans Pro', sans-serif; color: var(--ink); }
+    .as-antal span { display: inline-flex; gap: 4px; }
+    .as-antal i { width: 22px; height: 22px; background: url('./assets/aretsspelare.png') center/contain no-repeat; }
+    .as-knappar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .as-knapp { display: inline-block; padding: 11px 20px; border: 1px solid var(--ink); color: var(--ink); text-decoration: none; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .12em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+    .as-knapp:hover { background: var(--gold); border-color: var(--gold); }
+    .as-knapp.fylld { background: var(--ink); color: #fff; }
+    .as-knapp.fylld:hover { background: var(--gold); color: var(--ink); }
+
+    .as-h { margin: 72px 0 24px; font: 400 24px/1.5 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold); }
+    .as-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .as-kort { color: inherit; text-decoration: none; display: block; }
+    .as-bild { position: relative; aspect-ratio: 4/5; overflow: hidden; background: #cfd3d8; }
+    .as-bild img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1); transition: filter .5s, transform .6s; }
+    .as-kort:hover .as-bild img { filter: none; transform: scale(1.04); }
+    .as-bild b { position: absolute; left: 0; bottom: 0; background: var(--navy); color: var(--gold); font: 700 22px/1 'Cormorant Garamond', serif; padding: 9px 14px 8px; font-variant-numeric: lining-nums; }
+    .as-kort h4 { margin: 14px 0 4px; font: 600 22px/1.15 'Cormorant Garamond', serif; color: var(--ink); }
+    .as-kort:hover h4 { color: var(--gold); }
+    .as-kort p { margin: 0; font: 400 14px/1.5 'Source Sans Pro', sans-serif; color: #4a525c; }
+    .as-tillbaka { display: inline-block; margin-top: 56px; color: #555; text-decoration: none; font: 14px 'Source Sans Pro', sans-serif; }
+    .as-tillbaka:hover { color: var(--gold); }
+
+    @media (min-width: 768px) {
+      .s-header__in { padding: 0 128px; }
+      .s-brand h1 { font-size: 48px; }
+      .s-brand p { font-size: 12px; }
+      .s-nav { display: flex; }
+      .s-burger { display: none; }
+      .as-hero h2 { font-size: 64px; }
+      .as-topp { grid-template-columns: 400px 1fr; align-items: center; }
+      .as-topp__text { padding: 40px 48px; }
+      .as-topp h3 { font-size: 52px; }
+      .as-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="s-header">
+    <div class="s-header__in">
+      <a href="./index.html" class="s-brand">
+        <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago klubbmärke" />
+        <div>
+          <h1>Fiumelago</h1>
+          <p>Glädje, passion &amp; hybris sedan 2008</p>
+        </div>
+      </a>
+      <nav aria-label="Huvudmeny" class="s-nav">
+        <a href="./index.html#nyheter">Nyheter</a>
+        <a href="./index.html#laget">Laget</a>
+        <a href="./index.html#historia">Historia</a>
+        <a href="./index.html#trophy-room">Trophy Room</a>
+        <a href="./index.html#kontakt">Kontakt</a>
+      </nav>
+      <button id="menu-toggle" class="s-burger" aria-label="Meny" aria-controls="mobile-menu" aria-expanded="false">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="close-icon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" aria-label="Mobilmeny" class="s-mnav hidden">
+    <a href="./index.html">Hem</a>
+    <a href="./index.html#nyheter">Nyheter</a>
+    <a href="./index.html#laget">Laget</a>
+    <a href="./index.html#historia">Historia</a>
+    <a href="./index.html#trophy-room">Trophy Room</a>
+    <a href="./index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <section class="as-hero">
+    <div class="as-hero__bg"></div><div class="as-hero__fade"></div>
+    <div class="as-hero__in">
+      <img src="./assets/aretsspelare.png" alt="" />
+      <p class="as-kicker">Trophy Room</p>
+      <h2>Årets spelare</h2>
+      <p class="lead">Alla som korats till årets spelare i Fiumelago.</p>
+    </div>
+  </section>
+
+  <div class="as-wrap">
+    <div class="as-topp" id="as-topp"></div>
+    <h3 class="as-h">Alla vinnare</h3>
+    <div class="as-grid" id="as-grid"></div>
+    <a class="as-tillbaka" href="./index.html#trophy-room">‹ Tillbaka till Trophy Room</a>
+  </div>
+
+  <footer class="a-footer">
+    Glädje, passion &amp; hybris sedan 2008 · <a href="./index.html">fiumelago.se</a> · <a href="./integritet.html">Integritet</a>
+  </footer>
+
+  <script>
+    // Alla vinnare – samma lista som i Trophy Room på startsidan
+    const VINNARE = [
+      { ar: 2020, namn: 'Joakim Folstad', id: 'joakim-folstad', bild: './assets/ar2020folstad.jpg', text: 'Oumbärlig försvarsklippa med hjärta i varje tackling.' },
+      { ar: 2021, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/ar2021eidehall.jpg', text: 'Teknisk begåvning som styrde mittfältet.' },
+      { ar: 2022, namn: 'Rickard Hansson', id: 'richard-hansson', bild: './assets/ar2022Hansson.jpg', text: 'Fintar, mål och ledarskap i ett och samma paket.' },
+      { ar: 2023, namn: 'Viktor Kopcke', bild: './assets/ar2023kopcke.jpg', text: 'Stabil, taktisk och med enorm arbetskapacitet.' },
+      { ar: 2024, namn: 'Filip Jäätmaa', id: 'filip-jaatmaa', bild: './assets/ar2024Filip.jpg', text: 'Ledarfigur och bolltrygg. En självklar vinnare.' },
+      { ar: 2025, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/eidehall2025.jpg', text: 'Dominant, spelskicklig och med en blick för avgörande ögonblick.' },
+      { ar: 2026, namn: 'Mathias Eidehall', id: 'mathias-eidehall', bild: './assets/arr2026matte.jpg', text: 'Årets spelare igen, grattis! Lika självklar som förra året.', nyhet: './arets-spelare-2026.html' }
+    ];
+    (function () {
+      const sista = VINNARE[VINNARE.length - 1];
+      const ggr = VINNARE.filter(v => v.namn === sista.namn);
+      const ordtal = ['', 'Första', 'Andra', 'Tredje', 'Fjärde', 'Femte'];
+      document.getElementById('as-topp').innerHTML = `
+        <img src="${sista.bild}" alt="${sista.namn}">
+        <div class="as-topp__text">
+          <div class="as-ar">Årets spelare ${sista.ar}</div>
+          <h3>${sista.namn}</h3>
+          <blockquote>${sista.text}</blockquote>
+          ${ggr.length > 1 ? `<div class="as-antal"><span>${ggr.map(() => '<i></i>').join('')}</span>${ordtal[ggr.length] || ggr.length + ':e'} gången – ${ggr.map(v => v.ar).join(', ')}</div>` : ''}
+          <div class="as-knappar">
+            ${sista.nyhet ? `<a class="as-knapp fylld" href="${sista.nyhet}">Läs nyheten</a>` : ''}
+            ${sista.id ? `<a class="as-knapp" href="./spelare.html?id=${sista.id}">Se profil</a>` : ''}
+          </div>
+        </div>`;
+      document.getElementById('as-grid').innerHTML = VINNARE.slice().reverse().map(v => {
+        const tagg = v.id ? 'a' : 'div';
+        return `<${tagg} class="as-kort"${v.id ? ` href="./spelare.html?id=${v.id}"` : ''}>
+          <div class="as-bild"><img src="${v.bild}" alt="${v.namn}" loading="lazy"><b>${v.ar}</b></div>
+          <h4>${v.namn}</h4><p>${v.text}</p></${tagg}>`;
+      }).join('');
+    })();
+
+    // Hamburgermeny
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden'); ham.classList.toggle('hidden'); cls.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+      });
+    })();
+  </script>
+</body>
+</html>

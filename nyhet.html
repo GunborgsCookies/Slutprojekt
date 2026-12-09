@@ -48,6 +48,8 @@
     .n-bild { width: 100%; max-height: 460px; object-fit: cover; display: block; margin: 0 0 28px; }
     .n-ingress { margin: 0 0 20px; font-size: 19px; line-height: 1.6; font-weight: 600; }
     .n-text p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; }
+    .n-text a { color: #8C773F; text-decoration: underline; text-underline-offset: 3px; }
+    .n-text a:hover { color: var(--ink); }
     .n-fler { border-top: 1px solid #cfcfcf; margin-top: 48px; padding-top: 28px; }
     .n-fler h2 { margin: 0 0 18px; font: 600 24px/1.2 'Cormorant Garamond', serif; }
     .n-fler a { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-decoration: none; padding: 10px 0; }
@@ -119,6 +121,8 @@
   <script>
     // Nyhetssidan läser nyheten från src/data/nyheter.json (?id=…). Redigeras i admin under Nyheter.
     (function () {
+      // gör webbadresser i texten klickbara
+      const lankar = t => t.replace(/https?:\/\/[^\s<]+[^\s<.,)]/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>`);
       const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const el = document.getElementById('artikel');
       const id = new URLSearchParams(location.search).get('id');
@@ -134,7 +138,7 @@
           <h1 class="n-rubrik">${esc(n.rubrik)}</h1>
           ${n.bild ? `<img class="n-bild" src="${esc(n.bild)}" alt="" style="object-position:${esc(n.bildPos || 'center')}">` : ''}
           ${n.ingress ? `<p class="n-ingress">${esc(n.ingress)}</p>` : ''}
-          <div class="n-text">${stycken.map(s => `<p>${esc(s).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+          <div class="n-text">${stycken.map(s => `<p>${lankar(esc(s)).replace(/\n/g, '<br>')}</p>`).join('')}</div>
           ${fler.length ? `<div class="n-fler"><h2>Fler nyheter</h2>${fler.map(f => `
             <a href="${esc(f.lank || './nyhet.html?id=' + encodeURIComponent(f.id))}">${f.bild ? `<img src="${esc(f.bild)}" alt="" style="object-position:${esc(f.bildPos || 'center')}">` : '<i></i>'}<span>${esc(f.rubrik)}</span></a>`).join('')}</div>` : ''}`;
       }).catch(() => { el.innerHTML = '<div class="n-fel">Kunde inte läsa in nyheten.</div>'; });

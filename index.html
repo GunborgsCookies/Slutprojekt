@@ -584,11 +584,9 @@
     <h2 class="text-[40px] uppercase font-semibold text-[#A68F55] font-cormorant mb-12">Laget</h2>
 
     <!-- UNDERRUBRIK -->
-    <h3 class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Prima Squadra 2025</h3>
+    <h3 class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Prima Squadra 2026</h3>
    <p class="text-sm text-gray-700 font-source leading-relaxed max-w-[680px] mb-10">
-  Här hittar du hela Fiumelagos lag – både årets uppställning och spelare som varit med genom åren.  
-  <br class="hidden md:block" />
-  Vi har samlat lagbilder, statistik från matcher och en översikt över alla som burit tröjan sedan starten 2008. Ett sätt att minnas, hylla och följa utvecklingen – från premiärmatchen till dagens matcher.
+  Här hittar du hela Fiumelagos lag – årets trupp i karusellen ovanför och på varje spelares profil, lagbilder genom åren och spelarna som har hängt upp skorna.
 </p>
 
     <!-- BILDER PÅ RAD -->
@@ -607,124 +605,33 @@
       </figure>
     </div>
 
-    <!-- DESKTOP-VERSION -->
-    <div class="hidden lg:block">
-      <!-- RUBRIKER -->
-      <div class="grid grid-cols-5 gap-6 text-sm text-gray-600 font-source place-items-start mb-4">
-        <div><h4 class="text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">Målvakt</h4></div>
-        <div><h4 class="text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">Försvarare</h4></div>
-        <div><h4 class="text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">Mittfältare</h4></div>
-        <div><h4 class="text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">Anfallare</h4></div>
-        <div><h4 class="text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">Pensionerade</h4></div>
+    <!-- PENSIONERADE SPELARE: tröjorna rör sig som tyg i en pust (src/js/hof.js) -->
+    <div class="hof" id="hof">
+      <style>
+        .hof { position: relative; margin: 8px 0 10px; }
+        .hof-bg { position: absolute; left: 50%; top: 60%; transform: translate(-50%, -50%); font: 600 clamp(90px, 20vw, 210px)/1 'Cormorant Garamond', serif; letter-spacing: .06em; color: #0A121A; opacity: .045; white-space: nowrap; pointer-events: none; user-select: none; }
+        .hof-topp, .hof-rad { position: relative; }
+        .hof-topp { margin-bottom: 22px; }
+        .hof-topp h3 { font: 400 24px/1.1 'Cormorant Garamond', serif; text-transform: uppercase; color: #A68F55; margin: 0 0 12px; }
+        .hof-topp p { font: 400 14px/1.6 'Source Sans Pro', sans-serif; color: #4b5563; margin: 0; max-width: 620px; }
+        .hof-rad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; min-height: 260px; }
+        .hof-kort { margin: 0; display: flex; flex-direction: column; text-align: center; outline: none; cursor: default; -webkit-tap-highlight-color: transparent; }
+        .hof-tyg { display: block; width: 100%; aspect-ratio: 928 / 1038; filter: drop-shadow(0 14px 16px rgba(10,18,26,.22)); }
+        .hof-kort figcaption { margin-top: auto; padding-top: 12px; }
+        .hof-tack { display: block; font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #A68F55; margin-bottom: 7px; }
+        .hof-namn { display: block; font: 600 20px/1.1 'Cormorant Garamond', serif; color: #0A121A; }
+        .hof-ar { display: block; margin-top: 5px; font: 400 12px/1.3 'Source Sans Pro', sans-serif; letter-spacing: .08em; color: #6b7480; text-transform: uppercase; }
+        @media (max-width: 767px) { .hof-rad { grid-template-columns: repeat(2, 1fr); gap: 22px 18px; } .hof-kort:last-child:nth-child(odd) { grid-column: 1 / -1; width: 50%; justify-self: center; } }
+      </style>
+      <div class="hof-bg" aria-hidden="true">GRAZIE</div>
+      <div class="hof-topp">
+        <h3>Pensionerade spelare</h3>
+        <p>Skorna står nu på hyllan, men tröjorna hänger kvar. Tack för allt ni gett Fiumelago.</p>
       </div>
-
-      <!-- SPELARE I KOLUMNER -->
-      <div class="grid grid-cols-5 gap-6 text-sm text-gray-600 font-source place-items-start">
-        <!-- Målvakt -->
-        <div class="space-y-4 text-left">
-          <p><span class="font-semibold">V. Mattsson</span><br>2008, 185 matcher<br><span class="text-xs text-gray-400">(96 som målvakt)</span></p>
-        </div>
-
-        <!-- Försvarare -->
-        <div class="space-y-4 text-left">
-          <p><span class="font-semibold">2. P. Kenney</span><br>2011, 119 matcher<br><span class="text-xs text-gray-400">(6 som målvakt)</span></p>
-          <p><span class="font-semibold">5. J. Kenney</span><br>2008, 116 matcher</p>
-          <p><span class="font-semibold">8. F. Jäätmaa (A)</span><br>2008, 201 matcher</p>
-        </div>
-
-        <!-- Mittfältare -->
-        <div class="space-y-4 text-left">
-          <p><span class="font-semibold">7. A. Sundin</span><br>2008, 164 matcher</p>
-          <p><span class="font-semibold">11. J. Bartoli (C)</span><br>2008, 73 matcher</p>
-          <p><span class="font-semibold">12. J. Folstad</span><br>2008, 73 matcher</p>
-          <p><span class="font-semibold">15. M. Eidehall</span><br>2008, 184 matcher</p>
-          <p><span class="font-semibold">23. V. Sundin</span><br>2008, 185 matcher<br><span class="text-xs text-gray-400">(104 som målvakt)</span></p>
-        </div>
-
-        <!-- Anfallare -->
-        <div class="space-y-4 text-left">
-          <p><span class="font-semibold">14. R. Hansson</span><br>2011, 137 matcher<br><span class="text-xs text-gray-400">(4 som målvakt)</span></p>
-          <p><span class="font-semibold">21. V. Köpcke</span><br>2008, 148 matcher</p>
-          <p><span class="font-semibold">22. A. Haanpää</span><br>2008, 171 matcher</p>
-        </div>
-
-        <!-- Pensionerade -->
-        <div class="space-y-4 text-left">
-          <p><span class="font-semibold">J. Agnepil</span><br>2008–2014, 56 matcher</p>
-          <p><span class="font-semibold">N. Lindström</span><br>2008–2010, 31 matcher</p>
-          <p><span class="font-semibold">M. Nygren</span><br>2008, 4 matcher</p>
-          <p><span class="font-semibold">M. Roupe</span><br>2011–2016, 44 matcher</p>
-          <p><span class="font-semibold">10. S. Söder</span><br>2011, 126 matcher</p>
-        </div>
-      </div>
+      <div class="hof-rad"></div>
+      <script src="./src/js/hof.js?v=1" defer></script>
     </div>
 
-      <!-- MOBIL-VERSION -->
-    <!-- MOBILVERSION MED FÄLLBARA LISTOR -->
-  <div class="block lg:hidden space-y-6 text-sm text-gray-700 font-source" x-data="{ open: null }">
-
-    <!-- Målvakt -->
-    <div>
-      <button @click="open === 1 ? open = null : open = 1" class="w-full text-left text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">
-        Målvakt
-      </button>
-      <div x-show="open === 1" x-collapse>
-        <p class="mb-4"><span class="font-semibold">V. Mattsson</span><br>2008, 185 matcher<br><span class="text-xs text-gray-400">(96 som målvakt)</span></p>
-      </div>
-    </div>
-
-    <!-- Försvarare -->
-    <div>
-      <button @click="open === 2 ? open = null : open = 2" class="w-full text-left text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">
-        Försvarare
-      </button>
-      <div x-show="open === 2" x-collapse>
-        <p class="mb-2"><span class="font-semibold">2. P. Kenney</span><br>2011, 119 matcher<br><span class="text-xs text-gray-400">(6 som målvakt)</span></p>
-        <p class="mb-2"><span class="font-semibold">5. J. Kenney</span><br>2008, 116 matcher</p>
-        <p class="mb-2"><span class="font-semibold">8. F. Jäätmaa (A)</span><br>2008, 201 matcher</p>
-      </div>
-    </div>
-
-    <!-- Mittfältare -->
-    <div>
-      <button @click="open === 3 ? open = null : open = 3" class="w-full text-left text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">
-        Mittfältare
-      </button>
-      <div x-show="open === 3" x-collapse>
-        <p class="mb-2"><span class="font-semibold">7. A. Sundin</span><br>2008, 164 matcher</p>
-        <p class="mb-2"><span class="font-semibold">11. J. Bartoli (C)</span><br>2008, 73 matcher</p>
-        <p class="mb-2"><span class="font-semibold">12. J. Folstad</span><br>2008, 73 matcher</p>
-        <p class="mb-2"><span class="font-semibold">15. M. Eidehall</span><br>2008, 184 matcher</p>
-        <p class="mb-2"><span class="font-semibold">23. V. Sundin</span><br>2008, 185 matcher<br><span class="text-xs text-gray-400">(104 som målvakt)</span></p>
-      </div>
-    </div>
-
-    <!-- Anfallare -->
-    <div>
-      <button @click="open === 4 ? open = null : open = 4" class="w-full text-left text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">
-        Anfallare
-      </button>
-      <div x-show="open === 4" x-collapse>
-        <p class="mb-2"><span class="font-semibold">14. R. Hansson</span><br>2011, 137 matcher<br><span class="text-xs text-gray-400">(4 som målvakt)</span></p>
-        <p class="mb-2"><span class="font-semibold">21. V. Köpcke</span><br>2008, 148 matcher</p>
-        <p class="mb-2"><span class="font-semibold">22. A. Haanpää</span><br>2008, 171 matcher</p>
-      </div>
-    </div>
-
-    <!-- Pensionerade -->
-    <div>
-      <button @click="open === 5 ? open = null : open = 5" class="w-full text-left text-[18px] uppercase font-cormorant text-[#A68F55] mb-2">
-        Pensionerade
-      </button>
-      <div x-show="open === 5" x-collapse>
-        <p class="mb-2"><span class="font-semibold">J. Agnepil</span><br>2008–2014, 56 matcher</p>
-        <p class="mb-2"><span class="font-semibold">N. Lindström</span><br>2008–2010, 31 matcher</p>
-        <p class="mb-2"><span class="font-semibold">M. Nygren</span><br>2008, 4 matcher</p>
-        <p class="mb-2"><span class="font-semibold">M. Roupe</span><br>2011–2016, 44 matcher</p>
-        <p class="mb-2"><span class="font-semibold">10. S. Söder</span><br>2011, 126 matcher</p>
-      </div>
-    </div>
-  </div>
       <!-- UNDRE LINJE -->
     <div class="mt-[60px]">
       <hr class="border-t border-[#C2B59B]" />

@@ -590,12 +590,12 @@
       <style>
         .lb { margin: 0 0 56px; }
         .lb-rad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-        .lb-kort { margin: 0; cursor: zoom-in; outline: none; }
+        .lb-kort { margin: 0; cursor: pointer; outline: none; }
         .lb-ram { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #cfcfcf; box-shadow: 0 10px 24px rgba(10,18,26,.16); }
         .lb-ram img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
         .lb-kort:hover .lb-ram img, .lb-kort:focus-visible .lb-ram img { transform: scale(1.06); }
         .lb-fot { margin-top: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .2em; color: #8a8170; text-align: center; }
-        .lb-stor { position: fixed; inset: 0; z-index: 9999; background: rgba(6,12,20,.92); display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .35s; cursor: zoom-out; }
+        .lb-stor { position: fixed; inset: 0; z-index: 9999; background: rgba(6,12,20,.92); display: flex; align-items: center; justify-content: center; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity .35s; cursor: pointer; }
         .lb-stor.oppen { opacity: 1; pointer-events: auto; }
         .lb-stor img { max-width: min(92vw, 1200px); max-height: 80vh; filter: grayscale(1) contrast(1.05); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
         .lb-stor span { margin-top: 14px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .24em; color: #cbb67c; }

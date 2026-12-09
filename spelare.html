@@ -66,6 +66,24 @@
     @keyframes jerseyIn { from { opacity: 0; transform: translateY(40px) rotateY(-6deg) rotateZ(-1deg); } to { opacity: 1; transform: rotateY(-6deg) rotateZ(-1deg); } }
 
     /* Nummerband */
+    /* pensionerad spelare: ljus minnessida */
+    .minne { position: relative; overflow: hidden; background: linear-gradient(180deg, #F6F3EC 0%, #ECE8DF 60%, var(--grey) 100%); color: var(--ink); text-align: center; border-bottom: 1px solid rgba(166,143,85,.35); }
+    .minne__bg { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); font: 600 clamp(110px, 24vw, 300px)/1 'Cormorant Garamond', serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); opacity: .04; white-space: nowrap; pointer-events: none; user-select: none; }
+    .minne__in { position: relative; max-width: 760px; margin: 0 auto; padding: 44px 20px 56px; }
+    .minne__back { display: inline-block; margin-bottom: 28px; color: var(--gold); }
+    .minne__kicker { margin: 0 0 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
+    .minne__namn { margin: 0; font: 600 clamp(40px, 7vw, 64px)/1.05 'Cormorant Garamond', serif; color: var(--ink); }
+    .minne__fakta { margin: 12px 0 0; font: 600 13px/1.4 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #6b7480; }
+    .minne__fakta b { color: var(--gold); }
+    .minne__troja { width: min(300px, 72vw); margin: 34px auto 0; transform-origin: 50% 2%; animation: minneSvaj 9s ease-in-out infinite; }
+    .minne__troja svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 22px 26px rgba(10,18,26,.22)); }
+    @keyframes minneSvaj { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1deg); } }
+    @media (prefers-reduced-motion: reduce) { .minne__troja { animation: none; } }
+    .minne__text { max-width: 520px; margin: 30px auto 0; font: italic 400 21px/1.5 'Cormorant Garamond', serif; color: #3d4652; }
+    .minne__kpi { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 620px; margin: 36px auto 0; border-top: 1px solid rgba(166,143,85,.4); }
+    .minne__kpi div { padding: 18px 6px 0; }
+    .minne__kpi b { display: block; font: 600 34px/1 'Cormorant Garamond', serif; color: var(--ink); }
+    .minne__kpi span { display: block; margin-top: 6px; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
     .p-strip { background: var(--navy); color: #fff; border-top: 1px solid rgba(166,143,85,.25); }
     .p-strip__in { max-width: 960px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: repeat(2, 1fr); }
     .p-kpi { padding: 24px 8px; text-align: center; border-right: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); }
@@ -357,6 +375,15 @@
         </div>`;
     }
 
+    // platt tröja (samma som bland pensionerade spelare på startsidan)
+    function plattTroja(namn, nummer) {
+      const u = 'pt' + (trojaNr++), efter = (namn.trim().split(' ').pop() || '').toUpperCase(), nr = nummer ? String(nummer) : '';
+      const fs = efter.length > 9 ? 50 : 60;
+      return `<svg viewBox="0 0 928 979" role="img" aria-label="${namn}${nr ? ', nummer ' + nr : ''}"><defs><mask id="${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="928" height="979"><rect width="928" height="979" fill="#000"/>
+        <g fill="#fff" font-family="'Oswald', 'Source Sans Pro', Arial, sans-serif" text-anchor="middle"><text x="464" y="268" font-weight="500" font-size="${fs}" letter-spacing="8">${efter}</text>${nr ? `<text x="464" y="640" font-weight="600" font-size="330">${nr}</text>` : ''}</g></mask></defs>
+        <image href="./assets/troja-platt.webp" width="928" height="979"/><g mask="url(#${u})"><rect width="928" height="979" fill="#fff" opacity=".96"/><image href="./assets/troja-platt-skugga.webp" width="928" height="979" style="mix-blend-mode:multiply"/></g></svg>`;
+    }
+
     function stapel(label, varde, max, enhet = '') {
       if (!harVarde(varde)) {
         return `
@@ -400,7 +427,8 @@
       const maxAssist = Math.max(1, ...lista.map(x => x.assist || 0));
       const maxMv = Math.max(1, ...lista.map(x => x.matcherSomMalvakt || 0));
       const totalSasonger = AKTUELL_SASONG - FORSTA_SASONG + 1;
-      const sasonger = s.sedan ? (AKTUELL_SASONG - s.sedan + 1) : null;
+      const slut = s.slutat ? (s.till || s.sedan) : AKTUELL_SASONG;            // pensionerad: räkna till sista säsongen
+      const sasonger = s.sedan ? Math.max(1, slut - s.sedan + 1) : null;
       const andel = maxMatcher ? Math.round((s.matcher / maxMatcher) * 100) : 0;
       const { f, e } = delaNamn(s.namn);
 
@@ -409,7 +437,8 @@
       const taggar = [
         s.nummer ? `<span class="p-tag fill">#${s.nummer}</span>` : '',
         s.roll ? `<span class="p-tag">${s.roll}</span>` : '',
-        s.sedan ? `<span class="p-tag">I klubben sedan ${s.sedan}</span>` : '',
+        s.slutat ? `<span class="p-tag">Pensionerad${s.sedan ? ' · ' + (s.till && s.till !== s.sedan ? s.sedan + '–' + s.till : s.sedan) : ''}</span>`
+                 : (s.sedan ? `<span class="p-tag">I klubben sedan ${s.sedan}</span>` : ''),
         (s.aretsSpelare || []).length ? `<span class="p-tag">Årets spelare ×${s.aretsSpelare.length}</span>` : ''
       ].join('');
 
@@ -442,14 +471,31 @@
 
       const arMalvakt = s.position === 'Målvakt' || (s.matcherSomMalvakt || 0) > 0;
 
-      const html = `
+      const topp = s.slutat ? `
+        <section class="minne">
+          <div class="minne__bg" aria-hidden="true">Grazie</div>
+          <div class="minne__in reveal">
+            <a href="./index.html#hof" class="p-back minne__back">&larr; Pensionerade spelare</a>
+            <p class="minne__kicker">Grazie</p>
+            <h2 class="minne__namn">${s.namn}</h2>
+            <p class="minne__fakta">${s.nummer ? `<b>#${s.nummer}</b> · ` : ''}${(s.till && s.till !== s.sedan ? s.sedan + '–' + s.till : (s.sedan || ''))}${s.position ? ' · ' + s.position : ''}</p>
+            <div class="minne__troja">${plattTroja(s.namn, s.nummer)}</div>
+            <p class="minne__text">Skorna står nu på hyllan, men tröjan hänger kvar. Tack för alla matcher i blått.</p>
+            <div class="minne__kpi">
+              <div><b>${visa(s.matcher)}</b><span>Matcher</span></div>
+              <div><b>${visa(s.mal)}</b><span>Mål</span></div>
+              <div><b>${visa(s.assist)}</b><span>Assist</span></div>
+              <div><b>${visa(sasonger)}</b><span>Säsonger</span></div>
+            </div>
+          </div>
+        </section>` : `
         <section class="p-hero">
           ${s.nummer ? `<div class="p-hero__num">${s.nummer}</div>` : ''}
-          <div class="p-hero__watermark">Forza Fiume</div>
+          <div class="p-hero__watermark">${s.slutat ? 'Grazie' : 'Forza Fiume'}</div>
           <div class="p-hero__in">
             <div class="reveal" style="padding-bottom:48px;">
-              <a href="./index.html#laget" class="p-back">&larr; Laget</a>
-              <p class="p-pos">${s.position}</p>
+              <a href="./index.html${s.slutat ? '#hof' : '#laget'}" class="p-back">&larr; ${s.slutat ? 'Pensionerade spelare' : 'Laget'}</a>
+              <p class="p-pos">${s.slutat ? 'Grazie' + (s.position ? ' · ' + s.position : '') : s.position}</p>
               <h2 class="p-name">${f}<span>${e}</span></h2>
               <div class="p-tags">${taggar}</div>
             </div>
@@ -466,7 +512,10 @@
             <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.assist) ? `<span class="count" data-to="${s.assist}">0</span>` : '–'}</div><div class="p-kpi__l">Assist</div></div>
             <div class="p-kpi"><div class="p-kpi__v">${harVarde(sasonger) ? `<span class="count" data-to="${sasonger}">0</span>` : '–'}</div><div class="p-kpi__l">Säsonger</div></div>
           </div>
-        </section>
+        </section>`;
+
+      const html = `
+        ${topp}
 
         <main class="p-main">
           ${s.citat ? `<blockquote class="p-quote reveal" style="margin-bottom:64px;">"${s.citat}"</blockquote>` : ''}
@@ -505,7 +554,7 @@
         <section class="p-more">
           <div class="p-more__in">
             <a href="?id=${prev.id}"><small>&larr; Föregående</small><strong>${prev.namn}</strong></a>
-            <a href="./index.html#laget" class="all">Hela laget</a>
+            <a href="./index.html${s.slutat ? '#hof' : '#laget'}" class="all">${s.slutat ? 'Alla pensionerade' : 'Hela laget'}</a>
             <a href="?id=${next.id}" class="next"><small>Nästa &rarr;</small><strong>${next.namn}</strong></a>
           </div>
         </section>`;
@@ -626,7 +675,8 @@
         const alla = slaIhop(data.spelare || [], matchdata.matcher || []);
         const id = new URLSearchParams(location.search).get('id');
         const valt = alla.find(x => x.id === id);
-        const lista = alla.filter(x => !x.slutat || x === valt);   // slutade spelare nås via länk men bläddras inte till
+        // bläddra bland truppen – eller bland de pensionerade om man tittar på en pensionerad spelare
+        const lista = valt && valt.slutat ? alla.filter(x => x.slutat).sort((a, b) => (b.matcher || 0) - (a.matcher || 0)) : alla.filter(x => !x.slutat);
         const s = valt || (id ? null : lista[0]);
         if (!s) return fel('Kontrollera länken eller välj en spelare från laget.');
         render(lista, s);

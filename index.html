@@ -633,9 +633,10 @@
         .hof-topp h3 { font: 400 24px/1.5 'Cormorant Garamond', serif; text-transform: uppercase; color: #A68F55; margin: 0 0 24px; }
         .hof-topp p { font: 400 14px/1.6 'Source Sans Pro', sans-serif; color: #4b5563; margin: 0; max-width: 620px; }
         .hof-rad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; min-height: 260px; }
-        .hof-kort { margin: 0; display: flex; flex-direction: column; text-align: center; outline: none; cursor: default; -webkit-tap-highlight-color: transparent; }
+        .hof-kort { margin: 0; display: flex; flex-direction: column; text-align: center; outline: none; cursor: pointer; text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
         .hof-tyg { display: block; width: 100%; aspect-ratio: 928 / 1038; filter: drop-shadow(0 14px 16px rgba(10,18,26,.22)); }
-        .hof-kort figcaption { margin-top: auto; padding-top: 12px; }
+        .hof-fot { display: block; margin-top: auto; padding-top: 12px; }
+        .hof-kort:hover .hof-namn, .hof-kort:focus-visible .hof-namn { text-decoration: underline; text-decoration-color: #A68F55; text-underline-offset: 4px; }
         .hof-tack { display: block; font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #A68F55; margin-bottom: 7px; }
         .hof-namn { display: block; font: 600 20px/1.1 'Cormorant Garamond', serif; color: #0A121A; }
         .hof-ar { display: block; margin-top: 5px; font: 400 12px/1.3 'Source Sans Pro', sans-serif; letter-spacing: .08em; color: #6b7480; text-transform: uppercase; }
@@ -647,7 +648,7 @@
         <p>Skorna står nu på hyllan, men tröjorna hänger kvar. Tack för allt ni gett Fiumelago.</p>
       </div>
       <div class="hof-rad"></div>
-      <script src="./src/js/hof.js?v=1" defer></script>
+      <script src="./src/js/hof.js?v=2" defer></script>
     </div>
 
       <!-- UNDRE LINJE -->

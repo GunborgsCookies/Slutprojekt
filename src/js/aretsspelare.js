@@ -1,67 +1,25 @@
-const players = [
-  {
-    img: './assets/ar2020folstad.jpg',
-    name: 'Joakim Folstad',
-    year: '2020',
-    text: 'Oumbärlig försvarsklippa med hjärta i varje tackling.'
-  },
-  {
-    img: './assets/ar2021eidehall.jpg',
-    name: 'Mathias Eidehall',
-    year: '2021',
-    text: 'Teknisk begåvning som styrde mittfältet.'
-  },
-  {
-    img: './assets/ar2022Hansson.jpg',
-    name: 'Rickard Hansson',
-    year: '2022',
-    text: 'Fintar, mål och ledarskap i ett och samma paket.'
-  },
-  {
-    img: './assets/ar2023kopcke.jpg',
-    name: 'Viktor Kopcke',
-    year: '2023',
-    text: 'Stabil, taktisk och med enorm arbetskapacitet.'
-  },
-  {
-    img: './assets/ar2024Filip.jpg',
-    name: 'Filip Jäätmaa',
-    year: '2024',
-    text: 'Ledarfigur och bolltrygg. En självklar vinnare.'
-  },
-  {
-    img: './assets/eidehall2025.jpg',
-    name: 'Mathias Eidehall',
-    year: '2025',
-    text: 'Dominant, spelskicklig och med en blick för avgörande ögonblick.'
-  },
-  {
-    img: './assets/arr2026matte.jpg',
-    name: 'Mathias Eidehall',
-    year: '2026',
-    text: 'Årets spelare igen, grattis! Lika självklar som förra året.'
-  }
-];
-
-let currentIndex = players.length - 1;
-
-function updatePlayer(index) {
-  const p = players[index];
-  document.getElementById('playerImage').src = p.img;
-  document.getElementById('playerName').textContent = p.name;
-  document.getElementById('playerText').textContent = p.text;
-  document.getElementById('playerYear').textContent = p.year;
-  currentIndex = index;
-}
-
-document.getElementById('prevPlayer').addEventListener('click', () => {
-  const newIndex = (currentIndex - 1 + players.length) % players.length;
-  updatePlayer(newIndex);
-});
-
-document.getElementById('nextPlayer').addEventListener('click', () => {
-  const newIndex = (currentIndex + 1) % players.length;
-  updatePlayer(newIndex);
-});
-
-updatePlayer(currentIndex);
+// Årets spelare i Trophy Room. Hämtas från src/data/spelare.json:
+// spelarens "aretsSpelare" (åren) och "aretsInfo" (bild och motivering per år) – fylls i under Spelare i admin.
+(function () {
+  const bild = document.getElementById('playerImage');
+  if (!bild) return;
+  let lista = [], i = 0;
+  const visa = n => {
+    const p = lista[n]; if (!p) return; i = n;
+    bild.src = p.bild || './assets/aretsspelare.png';
+    bild.style.objectFit = p.bild ? '' : 'contain';
+    document.getElementById('playerName').textContent = p.namn;
+    document.getElementById('playerText').textContent = p.text || '';
+    document.getElementById('playerYear').textContent = p.ar;
+  };
+  document.getElementById('prevPlayer').addEventListener('click', () => visa((i - 1 + lista.length) % lista.length));
+  document.getElementById('nextPlayer').addEventListener('click', () => visa((i + 1) % lista.length));
+  fetch('./src/data/spelare.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+    (d.spelare || []).forEach(s => (s.aretsSpelare || []).forEach(ar => {
+      const info = (s.aretsInfo || {})[ar] || {};
+      lista.push({ ar: Number(ar), namn: s.namn, id: s.id, bild: info.bild, text: info.text });
+    }));
+    lista.sort((a, b) => a.ar - b.ar);
+    visa(lista.length - 1);
+  }).catch(() => {});
+})();

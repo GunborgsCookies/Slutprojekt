@@ -69,7 +69,13 @@
         2024
       ],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "aretsInfo": {
+        "2024": {
+          "bild": "./assets/ar2024Filip.jpg",
+          "text": "Ledarfigur och bolltrygg. En självklar vinnare."
+        }
+      }
     },
     {
       "id": "a-sundin",
@@ -124,7 +130,13 @@
         2020
       ],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "aretsInfo": {
+        "2020": {
+          "bild": "./assets/ar2020folstad.jpg",
+          "text": "Oumbärlig försvarsklippa med hjärta i varje tackling."
+        }
+      }
     },
     {
       "id": "mathias-eidehall",
@@ -152,7 +164,22 @@
           "mal": null,
           "assist": null
         }
-      ]
+      ],
+      "aretsInfo": {
+        "2021": {
+          "bild": "./assets/ar2021eidehall.jpg",
+          "text": "Teknisk begåvning som styrde mittfältet."
+        },
+        "2025": {
+          "bild": "./assets/eidehall2025.jpg",
+          "text": "Dominant, spelskicklig och med en blick för avgörande ögonblick."
+        },
+        "2026": {
+          "bild": "./assets/arr2026matte.jpg",
+          "text": "Årets spelare igen, grattis! Lika självklar som förra året.",
+          "nyhet": "./arets-spelare-2026.html"
+        }
+      }
     },
     {
       "id": "viktor-sundin",
@@ -189,7 +216,13 @@
         2022
       ],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "aretsInfo": {
+        "2022": {
+          "bild": "./assets/ar2022Hansson.jpg",
+          "text": "Fintar, mål och ledarskap i ett och samma paket."
+        }
+      }
     },
     {
       "id": "viktor-kopcke",
@@ -208,7 +241,13 @@
         2023
       ],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "aretsInfo": {
+        "2023": {
+          "bild": "./assets/ar2023kopcke.jpg",
+          "text": "Stabil, taktisk och med enorm arbetskapacitet."
+        }
+      }
     },
     {
       "id": "alexander-haanpaa",

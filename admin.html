@@ -94,8 +94,11 @@
     .loggaval label.knapp { margin: 0; padding: 9px 13px; font-size: 12px; }
     .mrad .n { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mrad .r { font-size: 12px; color: #6b7480; }
-    .mrad input.res { width: 64px; text-align: center; border: 1px solid #cfd3d8; padding: 8px 4px; font: 700 17px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
-    .mrad input.res:focus { outline: none; border-color: var(--gold); }
+    .mrad .resbox { display: grid; grid-template-columns: 40px 40px; gap: 2px 6px; text-align: center; }
+    .mrad .resbox .rl { font-size: 9px; letter-spacing: .12em; text-transform: uppercase; color: #9aa1a9; }
+    .mrad input.mal { width: 40px; height: 40px; text-align: center; border: 1px solid #cfd3d8; padding: 0; font: 700 19px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; -moz-appearance: textfield; }
+    .mrad input.mal:focus { outline: none; border-color: var(--gold); }
+    .mrad .resbox.halv input.mal { border-color: #e0b44c; background: #fff8e6; }
     .mrad .x { background: none; border: 0; color: #9aa1a9; font-size: 22px; line-height: 1; cursor: pointer; padding: 4px; }
     .mrad .x:hover { color: var(--bad); }
     .mrad.ny { box-shadow: inset 3px 0 0 var(--gold); }
@@ -637,7 +640,9 @@ function ritaMatcher() {
       <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt="">${((DATA.lagLoggor || {})[m.motstandare.trim()] || {}).egen ? '<span class="las" title="Egen logga – Korpen skriver inte över den">🔒</span>' : ""}</button>
       <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div>
         ${m.spelad ? `<button class="prot-knapp${m.protokoll ? " klar" : ""}" data-p="${m.id}">${m.protokoll ? "✓ Protokoll" : "+ Protokoll"}</button>` : ""}</div>
-      <input class="res" data-i="${i}" inputmode="numeric" placeholder="–" value="${m.spelad ? esc(m.resultat.replace("-", "–")) : ""}" aria-label="Resultat, Fiumelagos mål först">
+      <div class="resbox"><span class="rl">Vi</span><span class="rl">Dom</span>
+        <input class="mal" data-i="${i}" data-s="0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${m.spelad ? esc(m.resultat.split("-")[0]) : ""}" aria-label="Fiumelagos mål">
+        <input class="mal" data-i="${i}" data-s="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${m.spelad ? esc(m.resultat.split("-")[1]) : ""}" aria-label="Motståndarens mål"></div>
       <button class="x" data-i="${i}" aria-label="Ta bort matchen">&times;</button>
     </li>`;
   }).join("") || `<li class="under">Inga matcher för ${VALT_AR} än. Lägg till nedan.</li>`;
@@ -696,12 +701,17 @@ $("korpen-hamta").onclick = async () => {
   finally { k.disabled = false; k.textContent = "Hämta från Korpen"; }
 };
 $("f-division").oninput = () => { DATA.divisioner = { ...(DATA.divisioner || {}), [VALT_AR]: $("f-division").value.trim() }; markeraAndrat(); };
-$("m-lista").addEventListener("change", e => {
-  if (!e.target.matches("input.res")) return;
-  const m = DATA.matcher[+e.target.dataset.i], v = e.target.value.trim().replace(/\s/g, "").replace(/[–—:]/g, "-");
-  if (v && !/^\d+-\d+$/.test(v)) { toast("Skriv resultatet som 3-1 (Fiumelagos mål först)", "err"); e.target.value = m.spelad ? m.resultat : ""; return; }
-  m.resultat = v || ""; m.spelad = !!v; e.target.value = v.replace("-", "–"); markeraAndrat();
+// resultat: två fält (vi / dom) – bara siffror, så det funkar med mobilens sifferknappsats
+$("m-lista").addEventListener("input", e => {
+  if (!e.target.matches("input.mal")) return;
+  e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2);
+  const box = e.target.closest(".resbox"), [a, b] = box.querySelectorAll("input.mal"), m = DATA.matcher[+e.target.dataset.i];
+  box.classList.toggle("halv", (a.value === "") !== (b.value === ""));
+  if (a.value !== "" && b.value !== "") { m.resultat = `${+a.value}-${+b.value}`; m.spelad = true; markeraAndrat(); }
+  else if (a.value === "" && b.value === "" && m.spelad) { m.resultat = ""; m.spelad = false; markeraAndrat(); }
+  if (e.target === a && a.value.length >= 1 && e.inputType !== "deleteContentBackward" && b.value === "") b.focus();
 });
+$("m-lista").addEventListener("focusin", e => { if (e.target.matches("input.mal")) setTimeout(() => e.target.select(), 0); });
 let BYT_LAG = null;
 $("m-lista").addEventListener("click", e => { const pk = e.target.closest(".prot-knapp"); if (pk) { oppnaProtokoll(pk.dataset.p); return; } });
 $("m-lista").addEventListener("click", e => {

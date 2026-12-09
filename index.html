@@ -542,11 +542,20 @@
 </div>
 <style>
   .laget-swiper .karusell-slide { display: flex; justify-content: center; align-items: flex-end; height: 300px; }
-  .laget-swiper .player-img { display: block; width: 92%; height: auto; max-height: 300px; cursor: pointer; transition: filter .3s; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
-  .laget-swiper .karusell-foto { width: auto; max-width: none; height: 200px; max-height: none; }
+  .laget-swiper .player-img { display: block; cursor: pointer; transition: filter .3s; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+  /* tröjorna svävar mitt i fältet, målvaktsfotot står på kanten */
+  .laget-swiper .karusell-troja { width: 92%; height: auto; max-height: 210px; margin-bottom: 46px; }
+  .laget-swiper .karusell-foto { width: auto; max-width: none; height: 200px; }
   .laget-swiper .swiper-slide:not(.swiper-slide-active) .player-img { filter: brightness(.72) saturate(.85) drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
-  @media (min-width: 640px) and (max-width: 1023px) { .laget-swiper .player-img { max-height: 240px; width: auto; max-width: 92%; } .laget-swiper .karusell-troja { height: 240px; } .laget-swiper .karusell-foto { height: 250px; max-height: none; max-width: none; } }
-  @media (max-width: 639px) { .laget-swiper .player-img { width: auto; height: 300px; max-width: 86%; } .laget-swiper .karusell-foto { height: 270px; max-width: none; } }
+  /* dator: bredare karusell och större tröjor; målvakten står på listen med huvudet i höjd med tröjorna */
+  @media (min-width: 1024px) {
+    .laget-swiper.swiper { max-width: 1180px; }
+    .laget-swiper .karusell-slide { height: 310px; }
+    .laget-swiper .karusell-troja { width: auto; height: 236px; max-width: 94%; max-height: none; margin-bottom: 38px; }
+    .laget-swiper .karusell-foto { height: 278px; margin-bottom: 0; }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) { .laget-swiper .karusell-troja { width: auto; max-width: 92%; height: 230px; max-height: none; margin-bottom: 32px; } .laget-swiper .karusell-foto { height: 250px; } }
+  @media (max-width: 639px) { .laget-swiper .karusell-troja { width: auto; max-width: 86%; height: 240px; max-height: none; margin-bottom: 30px; } .laget-swiper .karusell-foto { height: 270px; } }
 </style>
 
 

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <link rel="icon" type="image/png" href="./assets/fiumelago_logotyp.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nyhet – Fiumelago</title>
+  <meta name="description" content="Nyheter från Fiumelago." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root { --navy: #0A121A; --navy2: #111A26; --blue1: #0B1C2C; --blue2: #1F2E47; --gold: #A68F55; --gold-l: #C9B27A; --grey: #E4E4E4; --ink: #0A121A; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { background: var(--grey); color: var(--ink); font-family: 'Source Sans Pro', sans-serif; }
+    a { color: inherit; }
+    .hidden { display: none !important; }
+    .serif { font-family: 'Cormorant Garamond', serif; }
+
+    /* ---------- Sidhuvud ---------- */
+    .s-header { height: 100px; position: sticky; top: 0; z-index: 50; background: var(--navy); color: #fff; }
+    .s-header__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; }
+    .s-brand { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-family: 'Cormorant Garamond', serif; }
+    .s-brand img { height: 60px; width: auto; }
+    .s-brand h1 { margin: 0; font-size: 32px; font-weight: 500; text-transform: uppercase; line-height: 1.1; text-align: center; }
+    .s-brand p { margin: 0; font-size: 10px; font-weight: 500; text-align: center; }
+    .s-nav { display: none; gap: 20px; font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+    .s-nav a, .s-mnav a { color: #fff; text-decoration: none; }
+    .s-nav a:hover, .s-mnav a:hover { color: var(--gold); }
+    .s-burger { display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; background: none; border: 0; color: #fff; padding: 0; cursor: pointer; }
+    .s-burger svg { width: 28px; height: 28px; }
+    .s-mnav { position: fixed; top: 100px; left: 0; width: 100%; height: calc(100vh - 100px); background: var(--navy); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 600; text-transform: uppercase; z-index: 60; }
+
+    .a-footer { background: #070d13; color: #c9ccd1; padding: 40px 16px; text-align: center; font-size: 14px; }
+    .a-footer a { color: var(--gold); text-decoration: none; }
+
+    /* ---------- Artikel ---------- */
+    .n-wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 72px; }
+    .n-tillbaka { display: inline-block; margin-bottom: 28px; font-size: 14px; text-decoration: none; color: #555; }
+    .n-tillbaka:hover { color: var(--gold); }
+    .n-kat { margin: 0 0 12px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a8170; }
+    .n-rubrik { margin: 0 0 24px; font: 600 34px/1.15 'Cormorant Garamond', serif; color: var(--ink); }
+    .n-bild { width: 100%; max-height: 460px; object-fit: cover; display: block; margin: 0 0 28px; }
+    .n-ingress { margin: 0 0 20px; font-size: 19px; line-height: 1.6; font-weight: 600; }
+    .n-text p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; }
+    .n-fler { border-top: 1px solid #cfcfcf; margin-top: 48px; padding-top: 28px; }
+    .n-fler h2 { margin: 0 0 18px; font: 600 24px/1.2 'Cormorant Garamond', serif; }
+    .n-fler a { display: grid; grid-template-columns: 96px 1fr; gap: 14px; align-items: center; text-decoration: none; padding: 10px 0; }
+    .n-fler img { width: 96px; height: 64px; object-fit: cover; }
+    .n-fler span { font: 600 18px/1.25 'Cormorant Garamond', serif; color: var(--gold); }
+    .n-fler a:hover span { text-decoration: underline; }
+    .n-fel { text-align: center; padding: 100px 16px; }
+
+    @media (min-width: 768px) {
+      .s-header__in { padding: 0 128px; }
+      .s-brand h1 { font-size: 48px; }
+      .s-brand p { font-size: 12px; }
+      .s-nav { display: flex; }
+      .s-burger { display: none; }
+      .n-wrap { padding-top: 64px; }
+      .n-rubrik { font-size: 46px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="s-header">
+    <div class="s-header__in">
+      <a href="./index.html" class="s-brand">
+        <img src="./assets/fiumelago_logotyp.png" alt="Fiumelago klubbmärke" />
+        <div>
+          <h1>Fiumelago</h1>
+          <p>Glädje, passion &amp; hybris sedan 2008</p>
+        </div>
+      </a>
+      <nav aria-label="Huvudmeny" class="s-nav">
+        <a href="./index.html#nyheter">Nyheter</a>
+        <a href="./index.html#laget">Laget</a>
+        <a href="./index.html#historia">Historia</a>
+        <a href="./index.html#trophy-room">Trophy Room</a>
+        <a href="./index.html#kontakt">Kontakt</a>
+      </nav>
+      <button id="menu-toggle" class="s-burger" aria-label="Meny" aria-controls="mobile-menu" aria-expanded="false">
+        <svg id="hamburger-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="close-icon" class="hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav id="mobile-menu" aria-label="Mobilmeny" class="s-mnav hidden">
+    <a href="./index.html">Hem</a>
+    <a href="./index.html#nyheter">Nyheter</a>
+    <a href="./index.html#laget">Laget</a>
+    <a href="./index.html#historia">Historia</a>
+    <a href="./index.html#trophy-room">Trophy Room</a>
+    <a href="./index.html#kontakt">Kontakt</a>
+  </nav>
+
+  <main class="n-wrap" id="artikel"></main>
+
+  <footer class="a-footer">
+    Glädje, passion &amp; hybris sedan 2008 · <a href="./index.html">fiumelago.se</a> · <a href="./integritet.html">Integritet</a>
+  </footer>
+
+  <script>
+    // Nyhetssidan läser nyheten från src/data/nyheter.json (?id=…). Redigeras i admin under Nyheter.
+    (function () {
+      const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const el = document.getElementById('artikel');
+      const id = new URLSearchParams(location.search).get('id');
+      fetch('./src/data/nyheter.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
+        const alla = (d.nyheter || []).filter(n => !n.dold);
+        const n = alla.find(x => x.id === id);
+        if (!n) { el.innerHTML = '<div class="n-fel"><h2 class="serif">Nyheten finns inte längre</h2><p><a href="./index.html#nyheter">Till alla nyheter</a></p></div>'; return; }
+        document.title = n.rubrik + ' – Fiumelago';
+        const stycken = (n.text || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+        const fler = alla.filter(x => x.id !== n.id).slice(0, 3);
+        el.innerHTML = `
+          <a class="n-tillbaka" href="./index.html#nyheter">‹ Alla nyheter</a>
+          ${n.kategori ? `<p class="n-kat">${esc(n.kategori)}</p>` : ''}
+          <h1 class="n-rubrik">${esc(n.rubrik)}</h1>
+          ${n.bild ? `<img class="n-bild" src="${esc(n.bild)}" alt="" style="object-position:${esc(n.bildPos || 'center')}">` : ''}
+          ${n.ingress ? `<p class="n-ingress">${esc(n.ingress)}</p>` : ''}
+          <div class="n-text">${stycken.map(s => `<p>${esc(s).replace(/\n/g, '<br>')}</p>`).join('')}</div>
+          ${fler.length ? `<div class="n-fler"><h2>Fler nyheter</h2>${fler.map(f => `
+            <a href="${esc(f.lank || './nyhet.html?id=' + encodeURIComponent(f.id))}">${f.bild ? `<img src="${esc(f.bild)}" alt="" style="object-position:${esc(f.bildPos || 'center')}">` : '<i></i>'}<span>${esc(f.rubrik)}</span></a>`).join('')}</div>` : ''}`;
+      }).catch(() => { el.innerHTML = '<div class="n-fel">Kunde inte läsa in nyheten.</div>'; });
+    })();
+
+    // Hamburgermeny
+    (function () {
+      const btn = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-menu');
+      const ham = document.getElementById('hamburger-icon');
+      const cls = document.getElementById('close-icon');
+      btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden'); ham.classList.toggle('hidden'); cls.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', !menu.classList.contains('hidden'));
+      });
+    })();
+  </script>
+</body>
+</html>

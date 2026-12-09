@@ -52,7 +52,7 @@
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-element-bundle.min.js"></script>
   <script src="./src/js/weather.js" defer></script>
   <script src="./src/js/tabellscroll.js" defer></script>
-  <script src="./src/js/nyheter.js" defer></script>
+  <script src="./src/js/nyheter.js?v=2" defer></script>
   <script src="./src/js/karusell.js?v=4" defer></script>
   <script src="./src/js/spelare.js?v=3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
@@ -454,58 +454,12 @@
 
       <div class="swiper nyhets-swiper h-[572px]">
         <div class="swiper-wrapper relative">
-
-          <div class="swiper-slide h-[572px] bg-[#f2f2f2] p-5 flex flex-col text-black">
-            <img src="./assets/arr2026matte.jpg" alt="Mathias Eidehall – årets spelare 2026" class="w-full h-[248px] object-cover object-top mb-5" />
-            <div class="flex flex-col justify-between flex-1 overflow-hidden">
-              <h3 class="text-lg font-cormorant text-[#A68F55] font-semibold leading-tight line-clamp-2 mb-2">
-                  Mathias Eidehall är årets spelare 2026 – igen!
-              </h3>
-              <p class="text-sm font-source leading-relaxed line-clamp-3 mb-4">
-                För andra året i rad står Matte överst när årets spelare koras. Stabil, spelskicklig
-                och alltid i centrum när det avgörs. Stort grattis!
-              </p>
-              <a href="./arets-spelare-2026.html" class="text-sm font-source  hover:text-[#A68F55]">Läs mer ></a>
-            </div>
-          </div>
-
-          <div class="swiper-slide h-[500px] bg-[#f2f2f2] p-5 flex flex-col text-black">
-            <img src="./assets/nyhet2.jpg" class="w-full h-[248px] object-cover mb-5" />
-            <div class="flex flex-col justify-between flex-1 overflow-hidden">
-              <h3 class="text-lg font-cormorant text-[#A68F55] font-semibold leading-tight line-clamp-2 mb-2">
-                Officiellt: Simon Davidsson klar för Fiumelago           </h3>
-              <p class="text-sm font-source leading-relaxed line-clamp-3 mb-4">
-                Efter år av spontana inhopp, sena sms och “kan du spela i kväll?”-förfrågningar har vi nu gjort det officiellt: Simon Davidsson är klar för Fiumelago.
-              </p>
-              <a href="#" class="text-sm font-source hover:text-[#A68F55]">Läs mer ></a>
-            </div>
-          </div>
-
-          <div class="swiper-slide h-[500px] bg-[#f2f2f2] p-5 flex flex-col text-black">
-            <img src="./assets/blur.jpg" class="w-full h-[248px] object-cover mb-5" />
-            <div class="flex flex-col justify-between flex-1 overflow-hidden">
-              <h3 class="text-lg font-cormorant text-[#A68F55] font-semibold leading-tight line-clamp-2 mb-2">
-                Modernisering på gång – en ny logotyp växer fram för klubben           </h3>
-              <p class="text-sm font-source leading-relaxed line-clamp-3 mb-4">
-                En uppdaterad logotyp håller på att tas fram för att spegla klubbens framtid – modern men trogen traditionen.
-                Designen närmar sig nu målbilden, med premiär senare i vår.
-              </p>
-              <a href="#" class="text-sm font-source  hover:text-[#A68F55]">Läs mer ></a>
-            </div>
-          </div>
-
-          <div class="swiper-slide h-[500px] bg-[#f2f2f2] p-5 flex flex-col text-black">
-            <img src="./assets/Kuriosa.jpg" class="w-full h-[248px] object-cover mb-5" />
-            <div class="flex flex-col justify-between flex-1 overflow-hidden">
-              <h3 class="text-lg font-cormorant text-[#A68F55] font-semibold leading-tight line-clamp-2 mb-2">
-                Steffe gör efterlängtad comeback i sommar – redo att snöra på sig skorna igen           </h3>
-              <p class="text-sm font-source leading-relaxed line-clamp-3 mb-4">
-                Damma av matchstället och värm upp skorna – Steffe är tillbaka på planen i sommar.
-              </p>
-              <a href="#" class="text-sm mb-3 font-source hover:text-[#A68F55]">Läs mer ></a>
-            </div>
-          </div>
+          <!-- korten byggs från src/data/nyheter.json av src/js/nyheter.js -->
         </div>
+        <style>
+          .nyhets-swiper .nyhet-kort { height: 500px; }
+          .nyhet-kat { margin: 0 0 8px; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a8170; }
+        </style>
         <div class="swiper-pagination nyheter-pagination sm:hidden absolute bottom-2 left-0 right-0 flex justify-center z-10"></div>
       </div>
 

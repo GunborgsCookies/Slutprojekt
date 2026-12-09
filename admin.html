@@ -123,6 +123,27 @@
     .sp-stat b { display: block; font: 700 19px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; }
     .sp-stat span { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: #8a929b; }
     .sp-rad.slutat { opacity: .55; }
+    /* nyheter */
+    .ny-rad { display: grid; grid-template-columns: 72px 1fr auto; align-items: center; gap: 12px; background: #fff; padding: 10px 10px 10px 14px; }
+    .ny-rad.dold-ny { opacity: .5; }
+    .ny-tumme { width: 72px; height: 48px; background: #dfe2e6 center/cover; }
+    .ny-oppna { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; min-width: 0; font: inherit; }
+    .ny-oppna .k { display: block; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #8a8170; margin-bottom: 3px; }
+    .ny-oppna .n { font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .ny-oppna:hover .n { color: var(--gold-d); }
+    .ny-dold-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .1em; background: #d9d6cf; color: #4a525c; padding: 2px 5px; margin-left: 6px; vertical-align: 1px; }
+    .ny-flytt { display: flex; flex-direction: column; gap: 2px; }
+    .ny-flytt button { width: 32px; height: 24px; background: #f1efe9; border: 0; cursor: pointer; color: var(--navy); font-size: 12px; }
+    .ny-flytt button:hover:not(:disabled) { background: var(--gold); }
+    .ny-flytt button:disabled { opacity: .3; cursor: default; }
+    .ny-kort { background: #f2f2f2; padding: 16px; width: 100%; max-width: 320px; margin: 0 auto 6px; color: #000; border: 1px solid #e2e0da; }
+    .ny-kort .b { height: 170px; background: #dfe2e6 center/cover; margin-bottom: 14px; }
+    .ny-kort .k { margin: 0 0 6px; font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a8170; }
+    .ny-kort h3 { margin: 0 0 6px; font: 600 18px/1.2 'Cormorant Garamond', serif; color: #A68F55; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .ny-kort p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+    .ny-kort span { font-size: 13px; }
+    .forhand-etikett { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; text-align: center; margin: 0 0 8px; }
+    @media (max-width: 420px) { .flikar button { padding: 14px 4px; letter-spacing: .06em; font-size: 12px; } }
     .sp-topp { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
     .sp-foto { width: 84px; height: 84px; border-radius: 50%; background: #dfe2e6 center 20%/cover; flex: none; display: grid; place-items: center; font: 700 30px/1 'Cormorant Garamond', serif; color: #8a929b; }
     .sp-topp h1 { margin: 0; }
@@ -260,6 +281,7 @@
   <button data-v="vy-lista" class="vald">Referat</button>
   <button data-v="vy-matcher">Matcher</button>
   <button data-v="vy-spelare">Spelare</button>
+  <button data-v="vy-nyheter">Nyheter</button>
 </nav>
 
 <!-- 2. MATCHLISTA -->
@@ -285,6 +307,45 @@
   </div>
   <ul class="lista" id="sp-lista"></ul>
   <button class="knapp sek hel" id="sp-ny" style="margin-top:16px">+ Ny spelare</button>
+</main>
+
+<!-- 2e. NYHETER -->
+<main class="sida dold" id="vy-nyheter">
+  <h1>Nyheter</h1>
+  <p class="under">Korten på startsidan, i samma ordning. Tryck på en nyhet för att ändra den. Pilarna flyttar den.</p>
+  <ul class="lista" id="ny-lista"></ul>
+  <button class="knapp sek hel" id="ny-ny" style="margin-top:16px">+ Ny nyhet</button>
+</main>
+
+<!-- 2f. EN NYHET -->
+<main class="sida dold" id="vy-nyhet">
+  <button class="tillbaka" id="ny-tillbaka">&larr; Alla nyheter</button>
+  <h1 id="ny-rubrik-h">Nyhet</h1>
+  <p class="forhand-etikett">Så här ser kortet ut på startsidan</p>
+  <div class="ny-kort" id="ny-kort"></div>
+
+  <h2 class="sektion">Innehåll</h2>
+  <div class="falt"><label for="ny-kat">Kategori</label><input id="ny-kat" list="ny-katlista" placeholder="T.ex. Truppen, Klubben, Matchen" /><datalist id="ny-katlista"></datalist>
+    <div class="hjalp">Den lilla texten ovanför rubriken.</div></div>
+  <div class="falt"><label for="ny-rubrik">Rubrik</label><input id="ny-rubrik" /></div>
+  <div class="falt">
+    <label>Bild</label>
+    <div class="bildval">
+      <div class="tumme" id="ny-tumme"></div>
+      <label class="knapp sek">Välj bild<input type="file" id="ny-bild" accept="image/*" hidden /></label>
+      <button type="button" class="knapp fara" id="ny-ta-bort-bild">Ta bort</button>
+    </div>
+  </div>
+  <div class="falt"><label for="ny-pos">Bildens fokus</label><select id="ny-pos"><option value="center">Mitten</option><option value="top">Överkant (bra för porträtt)</option><option value="bottom">Nederkant</option></select></div>
+  <div class="falt"><label for="ny-ingress">Ingress</label><textarea id="ny-ingress" style="min-height:96px" placeholder="Två–tre meningar. Syns på kortet och överst i artikeln."></textarea></div>
+  <div class="falt"><label for="ny-text">Text <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label><textarea id="ny-text" placeholder="Hela nyheten. Tom rad = nytt stycke."></textarea>
+    <div class="hjalp">Visas på nyhetens egen sida när man trycker Läs mer.</div></div>
+
+  <h2 class="sektion">Övrigt</h2>
+  <div class="falt"><label for="ny-lank">Läs mer går till <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label><input id="ny-lank" placeholder="Tomt = nyhetens egen sida" />
+    <div class="hjalp">Fyll bara i om nyheten ska gå till en annan sida, t.ex. ./arets-spelare-2026.html</div></div>
+  <label class="kryss"><input type="checkbox" id="ny-dold" /> Dölj på startsidan (ligger kvar här)</label>
+  <button type="button" class="knapp fara" id="ny-radera">Ta bort nyheten helt</button>
 </main>
 
 <!-- 2d. SPELARKORT -->
@@ -433,6 +494,10 @@
 
 <div class="fot dold" id="fot-spelare"><div class="in"><span class="spar" id="sp-osparat"></span><button class="knapp" id="sp-spara" style="flex:0 0 auto">Spara spelare</button></div></div>
 
+<div class="fot dold" id="fot-nyhet"><div class="in"><span class="spar" id="ny-osparat"></span><button class="knapp" id="ny-spara" style="flex:0 0 auto">Spara nyhet</button></div></div>
+
+<div class="fot dold" id="fot-nyheter"><div class="in"><span class="spar">Ny ordning – inte sparad</span><button class="knapp" id="ny-spara-ordning" style="flex:0 0 auto">Spara ordning</button></div></div>
+
 <div class="fot dold" id="fot-protokoll"><div class="in"><span class="spar" id="p-osparat"></span><button class="knapp" id="p-spara" style="flex:0 0 auto">Spara protokoll</button></div></div>
 
 <div class="fot dold" id="fot">
@@ -449,7 +514,7 @@
 <script>
 /* ================== INSTÄLLNINGAR ================== */
 const REPO = "GunborgsCookies/Slutprojekt", GREN = "main";
-const REF_FIL = "src/data/referat.json", MATCH_FIL = "src/data/data.json", SPEL_FIL = "src/data/spelare.json";
+const REF_FIL = "src/data/referat.json", MATCH_FIL = "src/data/data.json", SPEL_FIL = "src/data/spelare.json", NY_FIL = "src/data/nyheter.json";
 const STANDARD_AV = "Filip Jäätmaa, assisterande kapten";
 const NYCKEL_KEY = "fiume-admin-nyckel", UTKAST_KEY = "fiume-admin-utkast-";
 const DEMO = new URLSearchParams(location.search).has("demo");   // ?demo = visa utan inloggning, sparar inget
@@ -506,12 +571,14 @@ async function laddaAllt() {
 
 /* ================== VYER ================== */
 function visaVy(v) {
-  ["vy-login", "vy-lista", "vy-matcher", "vy-editor", "vy-spelare", "vy-spelarkort", "vy-protokoll"].forEach(id => $(id).classList.toggle("dold", id !== v));
+  ["vy-login", "vy-lista", "vy-matcher", "vy-editor", "vy-spelare", "vy-spelarkort", "vy-protokoll", "vy-nyheter", "vy-nyhet"].forEach(id => $(id).classList.toggle("dold", id !== v));
   $("fot-spelare").classList.toggle("dold", v !== "vy-spelarkort");
   $("fot-protokoll").classList.toggle("dold", v !== "vy-protokoll");
   $("fot").classList.toggle("dold", v !== "vy-editor");
   $("fot-matcher").classList.toggle("dold", v !== "vy-matcher");
-  $("flikar").classList.toggle("dold", !["vy-lista", "vy-matcher", "vy-spelare"].includes(v));
+  $("fot-nyhet").classList.toggle("dold", v !== "vy-nyhet");
+  $("fot-nyheter").classList.toggle("dold", v !== "vy-nyheter" || !NY_ORDNING_ANDRAD);
+  $("flikar").classList.toggle("dold", !["vy-lista", "vy-matcher", "vy-spelare", "vy-nyheter"].includes(v));
   [...$("flikar").children].forEach(b => b.classList.toggle("vald", b.dataset.v === v));
   $("logga-ut").classList.toggle("dold", v === "vy-login");
   scrollTo(0, 0);
@@ -779,7 +846,7 @@ $("m-spara").onclick = async () => {
   } catch (e) { toast(e.status === 409 ? "Filen ändrades av någon annan – ladda om sidan" : "Det gick inte att spara", "err"); }
   finally { k.disabled = false; k.textContent = "Spara matcher"; }
 };
-$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else ritaLista(); visaVy(b.dataset.v); };
+$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else if (b.dataset.v === "vy-nyheter") { visaVy("vy-nyheter"); return ritaNyheter(); } else ritaLista(); visaVy(b.dataset.v); };
 
 /* ================== MATCHPROTOKOLL ================== */
 let P_MATCH = null, P = null;
@@ -943,6 +1010,105 @@ $("sp-spara").onclick = async () => {
     ritaSpelare(); visaVy("vy-spelare");
   } catch (e) { toast(e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att spara", "err"); }
   finally { k.disabled = false; k.textContent = "Spara spelare"; }
+};
+/* ================== NYHETER ================== */
+// src/data/nyheter.json – korten på startsidan (src/js/nyheter.js) och nyhet.html?id=…
+let NY_DATA = null, NY_AKTIV = null, NY_NY_BILD = null, NY_ORDNING_ANDRAD = false;
+async function ritaNyheter(ladda) {
+  if (!NY_DATA || ladda) {
+    $("ny-lista").innerHTML = `<li class="under">Hämtar nyheter …</li>`;
+    try { const f = await hamtaFil(NY_FIL); NY_DATA = f.data && f.data.nyheter ? f.data : { nyheter: [] }; NY_ORDNING_ANDRAD = false; }
+    catch (e) { NY_DATA = { nyheter: [] }; if (e.status !== 404) toast("Kunde inte hämta nyheterna", "err"); }
+  }
+  const l = NY_DATA.nyheter;
+  $("ny-lista").innerHTML = l.map((n, i) => `
+    <li class="ny-rad${n.dold ? " dold-ny" : ""}">
+      <span class="ny-tumme" style="${n.bild ? `background-image:url('${esc(n.bild)}');background-position:${esc(n.bildPos || "center")}` : ""}"></span>
+      <button class="ny-oppna" data-id="${esc(n.id)}"><span class="k">${esc(n.kategori || "Nyhet")}${n.dold ? `<span class="ny-dold-tag">DOLD</span>` : ""}</span><span class="n">${esc(n.rubrik)}</span></button>
+      <span class="ny-flytt"><button data-upp="${i}" ${i === 0 ? "disabled" : ""} aria-label="Flytta upp">▲</button><button data-ner="${i}" ${i === l.length - 1 ? "disabled" : ""} aria-label="Flytta ner">▼</button></span>
+    </li>`).join("") || `<li class="under">Inga nyheter ännu.</li>`;
+  $("fot-nyheter").classList.toggle("dold", !NY_ORDNING_ANDRAD || $("vy-nyheter").classList.contains("dold"));
+}
+$("ny-lista").onclick = e => {
+  const o = e.target.closest(".ny-oppna"); if (o) return oppnaNyhet(o.dataset.id);
+  const b = e.target.closest("[data-upp],[data-ner]"); if (!b || b.disabled) return;
+  const i = +(b.dataset.upp ?? b.dataset.ner), j = b.dataset.upp != null ? i - 1 : i + 1, l = NY_DATA.nyheter;
+  [l[i], l[j]] = [l[j], l[i]]; NY_ORDNING_ANDRAD = true; ritaNyheter();
+};
+$("ny-spara-ordning").onclick = async () => {
+  const k = $("ny-spara-ordning"); k.disabled = true; k.textContent = "Sparar …";
+  try {
+    const senaste = await hamtaFil(NY_FIL), lista = (senaste.data && senaste.data.nyheter) || [];   // senaste versionen, så att inget skrivs över
+    const ordning = NY_DATA.nyheter.map(n => n.id);
+    lista.sort((a, b) => (ordning.indexOf(a.id) + 1 || 999) - (ordning.indexOf(b.id) + 1 || 999));
+    const data = { ...senaste.data, nyheter: lista };
+    await sparaFil(NY_FIL, b64enc(JSON.stringify(data, null, 2)), senaste.sha, "Ny ordning på nyheterna");
+    NY_DATA = data; NY_ORDNING_ANDRAD = false; ritaNyheter();
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut.");
+  } catch (e) { toast(e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att spara", "err"); }
+  finally { k.disabled = false; k.textContent = "Spara ordning"; }
+};
+function ritaNyKort() {
+  const bild = NY_NY_BILD || $("ny-bild").dataset.befintlig || "";
+  $("ny-tumme").style.backgroundImage = bild ? `url(${bild})` : "";
+  $("ny-kort").innerHTML = `${bild ? `<div class="b" style="background-image:url('${bild}');background-position:${$("ny-pos").value}"></div>` : ""}
+    ${$("ny-kat").value.trim() ? `<p class="k">${esc($("ny-kat").value.trim())}</p>` : ""}
+    <h3>${esc($("ny-rubrik").value.trim() || "Rubrik")}</h3><p>${esc($("ny-ingress").value.trim() || "Ingress …")}</p><span>Läs mer &gt;</span>`;
+}
+function oppnaNyhet(id) {
+  const n = id ? NY_DATA.nyheter.find(x => x.id === id) : null;
+  NY_AKTIV = n ? { ...n } : { id: null }; NY_NY_BILD = null;
+  $("ny-rubrik-h").textContent = n ? "Ändra nyhet" : "Ny nyhet";
+  $("ny-kat").value = n?.kategori || ""; $("ny-rubrik").value = n?.rubrik || "";
+  $("ny-ingress").value = n?.ingress || ""; $("ny-text").value = n?.text || ""; $("ny-lank").value = n?.lank || "";
+  $("ny-pos").value = n?.bildPos || "center"; $("ny-dold").checked = !!n?.dold;
+  $("ny-bild").value = ""; $("ny-bild").dataset.befintlig = n?.bild || "";
+  $("ny-katlista").innerHTML = [...new Set(NY_DATA.nyheter.map(x => x.kategori).filter(Boolean))].map(k => `<option value="${esc(k)}">`).join("");
+  $("ny-radera").hidden = !n; $("ny-osparat").textContent = n?.dold ? "Dold på startsidan" : "";
+  ritaNyKort(); visaVy("vy-nyhet");
+}
+["ny-kat", "ny-rubrik", "ny-ingress", "ny-pos"].forEach(i => $(i).addEventListener("input", ritaNyKort));
+$("ny-bild").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { NY_NY_BILD = await forminskaBild(f, 1600); ritaNyKort(); } catch { toast("Kunde inte läsa bilden", "err"); }
+};
+$("ny-ta-bort-bild").onclick = () => { NY_NY_BILD = null; $("ny-bild").dataset.befintlig = ""; $("ny-bild").value = ""; ritaNyKort(); };
+$("ny-tillbaka").onclick = () => { visaVy("vy-nyheter"); ritaNyheter(); };
+$("ny-ny").onclick = () => oppnaNyhet(null);
+$("ny-spara").onclick = async () => {
+  const rubrik = $("ny-rubrik").value.trim(); if (!rubrik) return toast("Skriv en rubrik", "err");
+  const k = $("ny-spara"); k.disabled = true; k.textContent = "Sparar …";
+  try {
+    const x = NY_AKTIV;
+    if (!x.id) { const bas = slugNamn(rubrik).slice(0, 48).replace(/-$/, "") || "nyhet"; let id = bas, n = 2; while (NY_DATA.nyheter.some(s => s.id === id)) id = bas + "-" + n++; x.id = id; }
+    let bild = $("ny-bild").dataset.befintlig || "";
+    if (NY_NY_BILD) {
+      const fil = `assets/nyheter/${x.id}-${Date.now()}.jpg`;
+      await sparaFil(fil, NY_NY_BILD.split(",")[1], null, `Bild till nyhet: ${rubrik}`);
+      bild = "./" + fil;
+    }
+    Object.assign(x, { kategori: $("ny-kat").value.trim(), rubrik, bild, bildPos: $("ny-pos").value, ingress: $("ny-ingress").value.trim(), text: $("ny-text").value.trim(), lank: $("ny-lank").value.trim() });
+    if ($("ny-dold").checked) x.dold = true; else delete x.dold;
+    const senaste = await hamtaFil(NY_FIL).catch(e => { if (e.status === 404) return { data: { nyheter: [] }, sha: null }; throw e; });
+    const data = senaste.data && senaste.data.nyheter ? senaste.data : { nyheter: [] };
+    const i = data.nyheter.findIndex(s => s.id === x.id);
+    if (i >= 0) data.nyheter[i] = x; else data.nyheter.unshift(x);          // nya nyheter hamnar först
+    await sparaFil(NY_FIL, b64enc(JSON.stringify(data, null, 2)), senaste.sha, `${i >= 0 ? "Uppdatera" : "Ny"} nyhet: ${rubrik}`);
+    NY_DATA = data; NY_ORDNING_ANDRAD = false;
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut.");
+    visaVy("vy-nyheter"); ritaNyheter();
+  } catch (e) { toast(e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att spara", "err"); }
+  finally { k.disabled = false; k.textContent = "Spara nyhet"; }
+};
+$("ny-radera").onclick = async () => {
+  const x = NY_AKTIV; if (!x?.id || !confirm(`Ta bort "${x.rubrik}" från sajten?`)) return;
+  try {
+    const senaste = await hamtaFil(NY_FIL);
+    const data = { ...senaste.data, nyheter: (senaste.data.nyheter || []).filter(s => s.id !== x.id) };
+    await sparaFil(NY_FIL, b64enc(JSON.stringify(data, null, 2)), senaste.sha, `Ta bort nyhet: ${x.rubrik}`);
+    NY_DATA = data; toast(DEMO ? "Demo – inget sparades" : "Borttagen. Försvinner från sajten om någon minut.");
+    visaVy("vy-nyheter"); ritaNyheter();
+  } catch (e) { toast(e.status === 401 ? "Inloggningen har gått ut – logga in igen" : "Det gick inte att ta bort", "err"); }
 };
 addEventListener("beforeunload", e => { if (ANDRAT) { e.preventDefault(); e.returnValue = ""; } });
 

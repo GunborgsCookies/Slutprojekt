@@ -40,7 +40,7 @@
     .a-footer a { color: var(--gold); text-decoration: none; }
 
     /* ---------- Artikel ---------- */
-    .n-wrap { max-width: 760px; margin: 0 auto; padding: 48px 16px 72px; }
+    .n-wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 72px; }
     .n-tillbaka { display: inline-block; margin-bottom: 28px; font-size: 14px; text-decoration: none; color: #555; }
     .n-tillbaka:hover { color: var(--gold); }
     .n-kat { margin: 0 0 12px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #8a8170; }
@@ -62,9 +62,17 @@
       .s-brand p { font-size: 12px; }
       .s-nav { display: flex; }
       .s-burger { display: none; }
-      .n-wrap { padding-top: 64px; }
       .n-rubrik { font-size: 46px; }
     }
+
+    /* Tillbaka-länk – samma på alla sidor: överst till vänster, direkt under menyn */
+    .tb { position: relative; z-index: 3; max-width: 960px; margin: 0 auto; padding: 28px 16px 0; text-align: left; }
+    .tillbaka { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #8C773F; transition: color .2s; }
+    .tillbaka::before { content: "\2190"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
+    .tillbaka:hover { color: #0A121A; }
+    .tillbaka:hover::before { transform: translateX(-4px); }
+    .tb.mork .tillbaka { color: #A68F55; }
+    .tb.mork .tillbaka:hover { color: #fff; }
   </style>
 </head>
 
@@ -101,6 +109,7 @@
     <a href="./index.html#kontakt">Kontakt</a>
   </nav>
 
+  <div class="tb"><a class="tillbaka" href="./index.html#nyheter">Nyheter</a></div>
   <main class="n-wrap" id="artikel"></main>
 
   <footer class="a-footer">
@@ -121,7 +130,6 @@
         const stycken = (n.text || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
         const fler = alla.filter(x => x.id !== n.id).slice(0, 3);
         el.innerHTML = `
-          <a class="n-tillbaka" href="./index.html#nyheter">‹ Alla nyheter</a>
           ${n.kategori ? `<p class="n-kat">${esc(n.kategori)}</p>` : ''}
           <h1 class="n-rubrik">${esc(n.rubrik)}</h1>
           ${n.bild ? `<img class="n-bild" src="${esc(n.bild)}" alt="" style="object-position:${esc(n.bildPos || 'center')}">` : ''}

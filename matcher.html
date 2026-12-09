@@ -70,7 +70,7 @@
     .r.syns { display: block; }
     .r-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
     .r-hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .38; }
-    .r-hero .in { position: relative; max-width: 860px; margin: 0 auto; padding: 56px 16px 64px; text-align: center; }
+    .r-hero .in { position: relative; max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; text-align: center; }
     .r-tillbaka { display: inline-block; color: rgba(255,255,255,.7); text-decoration: none; font-family: 'Source Sans Pro', sans-serif; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 26px; }
     .r-tillbaka:hover { color: var(--gold); }
     .r-score { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: center; gap: 18px; max-width: 560px; margin: 0 auto; }
@@ -105,6 +105,15 @@
       .r-body h3 { font-size: 44px; }
       .r-fakta { grid-template-columns: repeat(4, 1fr); }
     }
+
+    /* Tillbaka-länk – samma på alla sidor: överst till vänster, direkt under menyn */
+    .tb { position: relative; z-index: 3; max-width: 960px; margin: 0 auto; padding: 28px 16px 0; text-align: left; }
+    .tillbaka { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #8C773F; transition: color .2s; }
+    .tillbaka::before { content: "\2190"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
+    .tillbaka:hover { color: #0A121A; }
+    .tillbaka:hover::before { transform: translateX(-4px); }
+    .tb.mork .tillbaka { color: #A68F55; }
+    .tb.mork .tillbaka:hover { color: #fff; }
   </style>
 </head>
 <body>
@@ -162,8 +171,8 @@
   <article class="r" id="referat">
     <div class="r-hero">
       <img class="bg" id="r-bild" alt="" />
+      <div class="tb mork"><a class="tillbaka" href="#">Alla matcher</a></div>
       <div class="in">
-        <a class="r-tillbaka" href="#">&larr; Alla matcher</a>
         <div class="r-score">
           <div class="r-lag"><img src="./assets/fiumelago_logotyp.png" alt="" /><span>Fiumelago</span></div>
           <div class="r-siffror" id="r-res"></div>

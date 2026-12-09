@@ -44,7 +44,7 @@
     .as-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
     .as-hero__bg { position: absolute; inset: 0; background: url('./assets/hero_background.png') center/cover no-repeat; opacity: .3; }
     .as-hero__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,26,.5), rgba(10,18,26,.9) 70%, var(--navy)); }
-    .as-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 64px 16px 170px; text-align: center; }
+    .as-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 32px 16px 170px; text-align: center; }
     .as-hero img { width: 64px; display: block; margin: 0 auto 18px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.5)); }
     .as-kicker { margin: 0 0 14px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); }
     .as-hero h2 { margin: 0 0 16px; font: 600 44px/1.05 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold); }
@@ -91,6 +91,15 @@
       .as-topp h3 { font-size: 52px; }
       .as-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
     }
+
+    /* Tillbaka-länk – samma på alla sidor: överst till vänster, direkt under menyn */
+    .tb { position: relative; z-index: 3; max-width: 960px; margin: 0 auto; padding: 28px 16px 0; text-align: left; }
+    .tillbaka { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #8C773F; transition: color .2s; }
+    .tillbaka::before { content: "\2190"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
+    .tillbaka:hover { color: #0A121A; }
+    .tillbaka:hover::before { transform: translateX(-4px); }
+    .tb.mork .tillbaka { color: #A68F55; }
+    .tb.mork .tillbaka:hover { color: #fff; }
   </style>
 </head>
 
@@ -129,6 +138,7 @@
 
   <section class="as-hero">
     <div class="as-hero__bg"></div><div class="as-hero__fade"></div>
+    <div class="tb mork"><a class="tillbaka" href="./index.html#trophy-room">Trophy Room</a></div>
     <div class="as-hero__in">
       <img src="./assets/aretsspelare.png" alt="" />
       <p class="as-kicker">Trophy Room</p>
@@ -141,7 +151,6 @@
     <div class="as-topp" id="as-topp"></div>
     <h3 class="as-h">Alla vinnare</h3>
     <div class="as-grid" id="as-grid"></div>
-    <a class="as-tillbaka" href="./index.html#trophy-room">‹ Tillbaka till Trophy Room</a>
   </div>
 
   <footer class="a-footer">

@@ -40,7 +40,7 @@
     .p-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, var(--blue1) 0%, var(--blue2) 50%, var(--navy) 100%); }
     .p-hero__num { position: absolute; right: -2vw; bottom: -6vw; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 62vw; line-height: .8; color: rgba(255,255,255,.05); pointer-events: none; user-select: none; }
     .p-hero__watermark { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; font-size: 15vw; line-height: .9; color: rgba(255,255,255,.035); white-space: nowrap; pointer-events: none; }
-    .p-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 48px 16px 0; display: grid; grid-template-columns: 1fr; align-items: end; gap: 8px; }
+    .p-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 16px 16px 0; display: grid; grid-template-columns: 1fr; align-items: end; gap: 8px; }
     .p-back { display: inline-flex; gap: 8px; align-items: center; font-family: 'Cormorant Garamond', serif; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); text-decoration: none; margin-bottom: 28px; }
     .p-back:hover { color: var(--gold-l); }
     .p-pos { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; letter-spacing: .3em; font-size: 14px; margin: 0 0 10px; }
@@ -69,7 +69,7 @@
     /* pensionerad spelare: ljus minnessida */
     .minne { position: relative; overflow: hidden; background: linear-gradient(180deg, #F6F3EC 0%, #ECE8DF 60%, var(--grey) 100%); color: var(--ink); text-align: center; border-bottom: 1px solid rgba(166,143,85,.35); }
     .minne__bg { position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); font: 600 clamp(110px, 24vw, 300px)/1 'Cormorant Garamond', serif; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); opacity: .04; white-space: nowrap; pointer-events: none; user-select: none; }
-    .minne__in { position: relative; max-width: 760px; margin: 0 auto; padding: 44px 20px 56px; }
+    .minne__in { position: relative; max-width: 760px; margin: 0 auto; padding: 20px 20px 56px; }
     .minne__back { display: inline-block; margin-bottom: 28px; color: var(--gold); }
     .minne__kicker { margin: 0 0 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); }
     .minne__namn { margin: 0; font: 600 clamp(40px, 7vw, 64px)/1.05 'Cormorant Garamond', serif; color: var(--ink); }
@@ -167,7 +167,7 @@
       .s-nav { display: flex; }
       .s-burger { display: none; }
 
-      .p-hero__in { grid-template-columns: 1.2fr 1fr; padding-top: 70px; }
+      .p-hero__in { grid-template-columns: 1.2fr 1fr; padding-top: 32px; }
       .p-hero__num { font-size: 520px; right: 2%; bottom: -90px; }
       .p-hero__watermark { font-size: 150px; }
       .p-name { font-size: 84px; }
@@ -198,6 +198,42 @@
     .mkort + .mkort { margin-left: -5px; }
     .mkort.gul { background: #F4C430; } .mkort.rod { background: #D3262E; }
     .mkort.noll { opacity: .25; box-shadow: none; }
+
+    /* Tillbaka-länk – samma på alla sidor: överst till vänster, direkt under menyn */
+    .tb { position: relative; z-index: 3; max-width: 960px; margin: 0 auto; padding: 28px 16px 0; text-align: left; }
+    .tillbaka { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #8C773F; transition: color .2s; }
+    .tillbaka::before { content: "\2190"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
+    .tillbaka:hover { color: #0A121A; }
+    .tillbaka:hover::before { transform: translateX(-4px); }
+    .tb.mork .tillbaka { color: #A68F55; }
+    .tb.mork .tillbaka:hover { color: #fff; }
+
+    /* ---------- Spelarbandet + pilar: bläddra mellan profiler högst upp ---------- */
+    .band { background: #070d13; border-bottom: 1px solid rgba(255,255,255,.06); }
+    .band__in { max-width: 960px; margin: 0 auto; padding: 0 16px; height: 56px; display: flex; align-items: center; gap: 20px; }
+    .band .tillbaka { color: #A68F55; flex: none; }
+    .band .tillbaka:hover { color: #fff; }
+    .band__rad { flex: 1; min-width: 0; display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); padding: 0 24px; }
+    .band__rad::-webkit-scrollbar { display: none; }
+    .band__rad a { flex: none; display: inline-flex; align-items: baseline; gap: 6px; padding: 19px 10px 17px; border-bottom: 2px solid transparent; color: rgba(255,255,255,.5); text-decoration: none; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; transition: color .2s, border-color .2s; }
+    .band__rad a b { font: 600 13px/1 'Oswald', sans-serif; color: rgba(166,143,85,.7); letter-spacing: 0; }
+    .band__rad a:hover { color: #fff; }
+    .band__rad a.vald { color: #fff; border-bottom-color: #A68F55; }
+    .band__rad a.vald b { color: #A68F55; }
+    .p-pil { display: none; position: absolute; top: 50%; z-index: 4; width: 56px; height: 56px; margin-top: -28px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); background: rgba(10,18,26,.35); color: #fff; font-size: 22px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .2s; }
+    .p-pil.v { left: max(16px, calc(50% - 600px)); } .p-pil.h { right: max(16px, calc(50% - 600px)); }
+    .p-pil span { position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: inherit; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    .p-pil:hover { background: #A68F55; border-color: #A68F55; color: #0A121A; }
+    .p-pil:hover span { opacity: 1; color: #A68F55; }
+    .p-pil.v:hover { transform: translateX(-3px); } .p-pil.h:hover { transform: translateX(3px); }
+    .minne .p-pil { border-color: rgba(10,18,26,.2); background: rgba(255,255,255,.55); color: #0A121A; }
+    @media (min-width: 1100px) { .p-pil { display: block; } }
+    .ut-v, .ut-h { transition: opacity .17s ease, transform .17s ease; opacity: 0 !important; }
+    .ut-v { transform: translateX(-40px) !important; } .ut-h { transform: translateX(40px) !important; }
+    .in-h { animation: glidIn .45s cubic-bezier(.2,.8,.2,1) both; --fran: 48px; }
+    .in-v { animation: glidIn .45s cubic-bezier(.2,.8,.2,1) both; --fran: -48px; }
+    #profil.snabb .rygg .tryck, #profil.snabb .rygg-wrap, #profil.snabb .jersey { animation-delay: .25s !important; animation-duration: .6s !important; }
+    @keyframes glidIn { from { opacity: 0; transform: translateX(var(--fran)); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 
@@ -475,7 +511,6 @@
         <section class="minne">
           <div class="minne__bg" aria-hidden="true">Grazie</div>
           <div class="minne__in reveal">
-            <a href="./index.html#hof" class="p-back minne__back">&larr; Pensionerade spelare</a>
             <p class="minne__kicker">Grazie</p>
             <h2 class="minne__namn">${s.namn}</h2>
             <p class="minne__fakta">${s.nummer ? `<b>#${s.nummer}</b> · ` : ''}${(s.till && s.till !== s.sedan ? s.sedan + '–' + s.till : (s.sedan || ''))}${s.position ? ' · ' + s.position : ''}</p>
@@ -494,7 +529,6 @@
           <div class="p-hero__watermark">${s.slutat ? 'Grazie' : 'Forza Fiume'}</div>
           <div class="p-hero__in">
             <div class="reveal" style="padding-bottom:48px;">
-              <a href="./index.html${s.slutat ? '#hof' : '#laget'}" class="p-back">&larr; ${s.slutat ? 'Pensionerade spelare' : 'Laget'}</a>
               <p class="p-pos">${s.slutat ? 'Grazie' + (s.position ? ' · ' + s.position : '') : s.position}</p>
               <h2 class="p-name">${f}<span>${e}</span></h2>
               <div class="p-tags">${taggar}</div>
@@ -514,8 +548,21 @@
           </div>
         </section>`;
 
+      const efter = n => (n || '').trim().split(' ').pop();
+      const band = `
+        <nav class="band" aria-label="Bläddra bland spelare">
+          <div class="band__in">
+            <a class="tillbaka" href="./index.html${s.slutat ? '#hof' : '#laget'}">${s.slutat ? 'Pensionerade' : 'Laget'}</a>
+            <div class="band__rad">${lista.map(x => `<a href="?id=${x.id}" data-id="${x.id}"${x.id === s.id ? ' class="vald" aria-current="page"' : ''}>${x.nummer != null ? `<b>${x.nummer}</b>` : ''}${efter(x.namn)}</a>`).join('')}</div>
+          </div>
+        </nav>`;
+      const pilar = `
+        <button class="p-pil v" data-id="${prev.id}" aria-label="Föregående: ${prev.namn}">&larr;<span>${prev.namn}</span></button>
+        <button class="p-pil h" data-id="${next.id}" aria-label="Nästa: ${next.namn}">&rarr;<span>${next.namn}</span></button>`;
+
       const html = `
-        ${topp}
+        ${band}
+        ${topp.replace(/(<section class="(?:minne|p-hero)">)/, '$1' + pilar)}
 
         <main class="p-main">
           ${s.citat ? `<blockquote class="p-quote reveal" style="margin-bottom:64px;">"${s.citat}"</blockquote>` : ''}
@@ -553,17 +600,62 @@
 
         <section class="p-more">
           <div class="p-more__in">
-            <a href="?id=${prev.id}"><small>&larr; Föregående</small><strong>${prev.namn}</strong></a>
+            <a href="?id=${prev.id}" data-id="${prev.id}"><small>&larr; Föregående</small><strong>${prev.namn}</strong></a>
             <a href="./index.html${s.slutat ? '#hof' : '#laget'}" class="all">${s.slutat ? 'Alla pensionerade' : 'Hela laget'}</a>
-            <a href="?id=${next.id}" class="next"><small>Nästa &rarr;</small><strong>${next.namn}</strong></a>
+            <a href="?id=${next.id}" data-id="${next.id}" class="next"><small>Nästa &rarr;</small><strong>${next.namn}</strong></a>
           </div>
         </section>`;
 
       const root = document.getElementById('profil');
+      const gammalRad = root.querySelector('.band__rad'), gammalScroll = gammalRad ? gammalRad.scrollLeft : null;
       root.innerHTML = '';
       root.appendChild(el(html));
+      document.title = s.namn + ' – Fiumelago';
+      // spelarbandet: lägg vald spelare i mitten (glider dit från förra läget)
+      const rad = root.querySelector('.band__rad'), vald = rad.querySelector('.vald');
+      if (vald) {
+        const mal = vald.offsetLeft - rad.clientWidth / 2 + vald.offsetWidth / 2;
+        if (gammalScroll != null) { rad.scrollLeft = gammalScroll; rad.scrollTo({ left: mal, behavior: 'smooth' }); } else rad.scrollLeft = mal;
+      }
       animera();
     }
+
+    /* ---------- Bläddra mellan profiler utan att ladda om sidan ---------- */
+    let LISTA = [];
+    function byt(id, dir, push = true) {
+      const x = LISTA.find(y => y.id === id); if (!x) return;
+      const root = document.getElementById('profil');
+      const inre = root.querySelector('.p-hero__in, .minne__in');
+      if (inre) inre.classList.add(dir < 0 ? 'ut-h' : 'ut-v');
+      setTimeout(() => {
+        if (push) history.pushState({ id }, '', '?id=' + id);
+        root.classList.add('snabb');
+        render(LISTA, x);
+        const ny = root.querySelector('.p-hero__in, .minne__in');
+        if (ny) { ny.classList.add(dir < 0 ? 'in-v' : 'in-h'); ny.querySelectorAll('.reveal').forEach(n => n.classList.add('on')); ny.classList.add('on'); }
+        if (scrollY > 200) scrollTo({ top: 0, behavior: 'smooth' });
+      }, inre ? 170 : 0);
+    }
+    const riktning = id => { const a = LISTA.findIndex(y => y.id === new URLSearchParams(location.search).get('id')), b = LISTA.findIndex(y => y.id === id); return b < a ? -1 : 1; };
+    document.addEventListener('click', e => {
+      const a = e.target.closest('#profil [data-id]'); if (!a || e.metaKey || e.ctrlKey) return;
+      e.preventDefault();
+      const dir = a.classList.contains('v') ? -1 : a.classList.contains('h') ? 1 : riktning(a.dataset.id);
+      byt(a.dataset.id, dir);
+    });
+    addEventListener('popstate', () => { const id = new URLSearchParams(location.search).get('id'); if (id) byt(id, 1, false); });
+    addEventListener('keydown', e => {
+      if (/input|textarea|select/i.test(document.activeElement.tagName)) return;
+      const p = document.querySelector('.p-pil.' + (e.key === 'ArrowLeft' ? 'v' : e.key === 'ArrowRight' ? 'h' : 'x'));
+      if (p) byt(p.dataset.id, e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    // svep åt sidan på mobilen
+    let t0 = null;
+    document.addEventListener('touchstart', e => { const h = e.target.closest('.p-hero, .minne'); t0 = h ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null; }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (!t0) return; const dx = e.changedTouches[0].clientX - t0.x, dy = e.changedTouches[0].clientY - t0.y; t0 = null;
+      if (Math.abs(dx) > 60 && Math.abs(dy) < 50) { const p = document.querySelector('.p-pil.' + (dx > 0 ? 'v' : 'h')); if (p) byt(p.dataset.id, dx > 0 ? -1 : 1); }
+    }, { passive: true });
 
     // Räkna upp siffror
     function raknaUpp(node) {
@@ -637,7 +729,7 @@
         <div class="p-error">
           <h2 class="p-h2">Spelaren hittades inte</h2>
           <p class="p-none">${text}</p>
-          <p style="margin-top:28px;"><a href="./index.html#laget" class="p-back" style="color:#0A121A;">&larr; Tillbaka till laget</a></p>
+          <p style="margin-top:28px;"><a href="./index.html#laget" class="tillbaka">Laget</a></p>
         </div>`;
     }
 
@@ -679,6 +771,8 @@
         const lista = valt && valt.slutat ? alla.filter(x => x.slutat).sort((a, b) => (b.matcher || 0) - (a.matcher || 0)) : alla.filter(x => !x.slutat);
         const s = valt || (id ? null : lista[0]);
         if (!s) return fel('Kontrollera länken eller välj en spelare från laget.');
+        LISTA = lista;
+        if (!history.state) history.replaceState({ id: s.id }, '', '?id=' + s.id);
         render(lista, s);
         window.scrollTo(0, 0);
       })

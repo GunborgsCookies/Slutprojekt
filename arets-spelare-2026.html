@@ -56,7 +56,7 @@
     .a-hero { position: relative; background: var(--navy); color: #fff; overflow: hidden; }
     .a-hero__bg { position: absolute; inset: 0; background: url('./assets/hero_background.png') center/cover no-repeat; opacity: .35; }
     .a-hero__fade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,26,.55) 0%, rgba(10,18,26,.85) 70%, var(--navy) 100%); }
-    .a-hero__inner { position: relative; max-width: 960px; margin: 0 auto; padding: 80px 16px 200px; text-align: center; }
+    .a-hero__inner { position: relative; max-width: 960px; margin: 0 auto; padding: 40px 16px 200px; text-align: center; }
     .a-kicker { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; letter-spacing: .3em; font-size: 14px; margin: 0 0 18px; }
     .a-title { font-family: 'Cormorant Garamond', serif; color: var(--gold); text-transform: uppercase; font-weight: 600; font-size: 38px; line-height: 1.05; margin: 0 auto 22px; max-width: 820px; }
     .a-lead { font-family: 'Cormorant Garamond', serif; font-size: 22px; line-height: 1.35; color: #fff; max-width: 640px; margin: 0 auto; }
@@ -104,6 +104,15 @@
       .a-content { grid-template-columns: 1fr 280px; gap: 56px; padding-top: 64px; }
       .a-body p { font-size: 19px; }
     }
+
+    /* Tillbaka-länk – samma på alla sidor: överst till vänster, direkt under menyn */
+    .tb { position: relative; z-index: 3; max-width: 960px; margin: 0 auto; padding: 28px 16px 0; text-align: left; }
+    .tillbaka { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; color: #8C773F; transition: color .2s; }
+    .tillbaka::before { content: "\2190"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
+    .tillbaka:hover { color: #0A121A; }
+    .tillbaka:hover::before { transform: translateX(-4px); }
+    .tb.mork .tillbaka { color: #A68F55; }
+    .tb.mork .tillbaka:hover { color: #fff; }
   </style>
 </head>
 
@@ -153,6 +162,7 @@
   <section class="a-hero">
     <div class="a-hero__bg"></div>
     <div class="a-hero__fade"></div>
+    <div class="tb mork"><a class="tillbaka" href="./index.html#nyheter">Nyheter</a></div>
     <div class="a-hero__inner">
       <img src="./assets/aretsspelare.png" alt="" class="a-trophy" />
       <p class="a-kicker">Nyheter · December 2026</p>
@@ -192,9 +202,6 @@
 
         <p class="a-sign">/ Fiumelago</p>
 
-        <p style="margin-top: 36px;">
-          <a href="./index.html#nyheter" class="a-btn">&larr; Tillbaka till nyheter</a>
-        </p>
       </article>
 
       <aside class="a-fakta">

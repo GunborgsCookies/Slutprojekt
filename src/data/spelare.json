@@ -15,7 +15,8 @@
       "hallnaNollor": null,
       "aretsSpelare": [],
       "citat": "",
-      "sasonger": []
+      "sasonger": [],
+      "trojaBild": "./assets/troja-mv.webp"
     },
     {
       "id": "patrik-kenney",
@@ -169,7 +170,7 @@
       "aretsSpelare": [],
       "citat": "",
       "sasonger": [],
-      "karusellBild": "./assets/play11-karusell.png"
+      "trojaBild": "./assets/troja-mv.webp"
     },
     {
       "id": "richard-hansson",

@@ -1,16 +1,9 @@
-// Pensionerade spelare: tröjorna ritas som tyg (WebGL) som rör sig lätt i en pust
+// Pensionerade spelare (markerade "slutat" i admin): tröjorna ritas som tyg (WebGL) som rör sig lätt i en pust
 // när man håller musen över dem eller trycker på dem. Utan WebGL visas en stillbild.
 (function () {
   const rad = document.querySelector("#hof .hof-rad");
   if (!rad) return;
 
-  const SLUTAT = [
-    { namn: "S. Söder", nummer: 10, ar: "2011", matcher: 126 },
-    { namn: "J. Agnepil", nummer: 4, ar: "2008–2014", matcher: 56 },
-    { namn: "M. Roupe", nummer: 6, ar: "2011–2016", matcher: 44 },
-    { namn: "N. Lindström", nummer: 9, ar: "2008–2010", matcher: 31 },
-    { namn: "M. Nygren", nummer: 13, ar: "2008", matcher: 4 }
-  ];
   const TROJA = "./assets/troja-platt.webp", SKUGGA = "./assets/troja-platt-skugga.webp";
   const BW = 928, BH = 979;                       // tröjbildens koordinater för trycket
   const stilla = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -103,21 +96,36 @@
     const in_ = () => { inne = true; pust = performance.now(); };
     fig.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") in_(); });
     fig.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") inne = false; });
-    fig.addEventListener("click", () => { in_(); clearTimeout(fig._t); fig._t = setTimeout(() => inne = false, 3500); });
+    fig.addEventListener("click", e => {                   // mobil: första trycket blåser, andra öppnar profilen
+      if (fig._touch && !inne) { e.preventDefault(); in_(); clearTimeout(fig._t); fig._t = setTimeout(() => inne = false, 3500); }
+    });
+    fig.addEventListener("pointerdown", e => { fig._touch = e.pointerType !== "mouse"; });
     fig.addEventListener("focus", in_); fig.addEventListener("blur", () => inne = false);
     // rita bara när tröjorna syns på skärmen
     if ("IntersectionObserver" in window) new IntersectionObserver(e => { synlig = e[0].isIntersecting; if (synlig) starta(); }).observe(fig);
     starta();
   }
 
-  Promise.all([ladda(TROJA), ladda(SKUGGA), document.fonts ? document.fonts.load("600 60px Oswald").catch(() => {}) : 0]).then(([bild, skugga]) => {
+  // pensionerade = spelare som är markerade "slutat" i admin (src/data/spelare.json)
+  const hamta = fetch("./src/data/spelare.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
+    const alla = Array.isArray(d) ? d : (d.spelare || []);
+    return alla.filter(s => s.slutat).map(s => ({
+      id: s.id, namn: s.namn, nummer: s.nummer,
+      ar: s.till && s.till !== s.sedan ? `${s.sedan || ""}–${s.till}` : String(s.sedan || s.till || ""),
+      matcher: s.matcher || 0
+    })).sort((a, b) => b.matcher - a.matcher);
+  });
+
+  Promise.all([hamta, ladda(TROJA), ladda(SKUGGA), document.fonts ? document.fonts.load("600 60px Oswald").catch(() => {}) : 0]).then(([SLUTAT, bild, skugga]) => {
+    const hof = document.getElementById("hof");
+    if (!SLUTAT.length) { hof.style.display = "none"; return; }
     rad.innerHTML = "";
     SLUTAT.forEach((s, i) => {
-      const fig = document.createElement("figure"); fig.className = "hof-kort"; fig.tabIndex = 0;
-      fig.setAttribute("aria-label", `${s.namn}, nummer ${s.nummer}, ${s.ar}, ${s.matcher} matcher`);
+      const fig = document.createElement("a"); fig.className = "hof-kort"; fig.href = "./spelare.html?id=" + encodeURIComponent(s.id);
+      fig.setAttribute("aria-label", `${s.namn}${s.nummer ? ", nummer " + s.nummer : ""}, ${s.ar}, ${s.matcher} matcher`);
       const cv = document.createElement("canvas"); cv.className = "hof-tyg"; cv.width = 384; cv.height = 430;
       fig.appendChild(cv);
-      fig.insertAdjacentHTML("beforeend", `<figcaption><span class="hof-tack">Grazie</span><span class="hof-namn">${s.namn}</span><span class="hof-ar">${s.ar} · ${s.matcher} matcher</span></figcaption>`);
+      fig.insertAdjacentHTML("beforeend", `<span class="hof-fot"><span class="hof-tack">Grazie</span><span class="hof-namn">${s.namn}</span><span class="hof-ar">${s.ar}${s.matcher ? ` · ${s.matcher} matcher` : ""}</span></span>`);
       rad.appendChild(fig);
       tyg(fig, cv, textur(bild, skugga, s), i);
     });

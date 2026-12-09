@@ -1,0 +1,44 @@
+{
+  "nyheter": [
+    {
+      "id": "arets-spelare-2026",
+      "kategori": "Utmärkelse",
+      "rubrik": "Mathias Eidehall är årets spelare 2026 – igen!",
+      "bild": "./assets/arr2026matte.jpg",
+      "bildPos": "top",
+      "ingress": "För andra året i rad står Matte överst när årets spelare koras. Stabil, spelskicklig och alltid i centrum när det avgörs. Stort grattis!",
+      "text": "",
+      "lank": "./arets-spelare-2026.html"
+    },
+    {
+      "id": "simon-davidsson-klar",
+      "kategori": "Truppen",
+      "rubrik": "Officiellt: Simon Davidsson klar för Fiumelago",
+      "bild": "./assets/nyhet2.jpg",
+      "bildPos": "center",
+      "ingress": "Efter år av spontana inhopp, sena sms och “kan du spela i kväll?”-förfrågningar har vi nu gjort det officiellt: Simon Davidsson är klar för Fiumelago.",
+      "text": "",
+      "lank": ""
+    },
+    {
+      "id": "ny-logotyp",
+      "kategori": "Klubben",
+      "rubrik": "Modernisering på gång – en ny logotyp växer fram för klubben",
+      "bild": "./assets/blur.jpg",
+      "bildPos": "center",
+      "ingress": "En uppdaterad logotyp håller på att tas fram för att spegla klubbens framtid – modern men trogen traditionen. Designen närmar sig nu målbilden, med premiär senare i vår.",
+      "text": "",
+      "lank": ""
+    },
+    {
+      "id": "steffe-comeback",
+      "kategori": "Comeback",
+      "rubrik": "Steffe gör efterlängtad comeback i sommar – redo att snöra på sig skorna igen",
+      "bild": "./assets/Kuriosa.jpg",
+      "bildPos": "center",
+      "ingress": "Damma av matchstället och värm upp skorna – Steffe är tillbaka på planen i sommar.",
+      "text": "",
+      "lank": ""
+    }
+  ]
+}

@@ -16,7 +16,9 @@
       "aretsSpelare": [],
       "citat": "",
       "sasonger": [],
-      "trojaBild": "./assets/troja-mv.webp"
+      "trojaBild": "./assets/troja-mv.webp",
+      "gulaKort": 2,
+      "rodaKort": null
     },
     {
       "id": "patrik-kenney",

@@ -8,7 +8,10 @@
   const datum = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
   const utfall = r => { const [a, b] = r.split(/[–-]/).map(Number); return a > b ? "v" : a < b ? "f" : "o"; };
 
-  fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()).then(data => {
+  Promise.all([
+    fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
+    fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({}))
+  ]).then(([data, referat]) => {
     if (data.heroStil !== "ny") return;
     const ar = String(data.aktivSasong || "");
     const sasong = (data.matcher || []).filter(m => m.datum.startsWith(ar)).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid));
@@ -17,6 +20,9 @@
     const nasta = sasong.find(m => !m.spelad && datum(m.datum) >= idag);
     const spelade = sasong.filter(m => m.spelad);
     if (!nasta && spelade.length !== sasong.length) return;
+    // Senast spelade matchen visas som slutresultat i två dagar efter matchdagen, sedan tar nästa match över
+    const senast = spelade[spelade.length - 1];
+    const nyss = senast && (idag - datum(senast.datum)) / 864e5 <= 2 && (!nasta || nasta.datum > senast.datum) ? senast : null;
     const tab = ((data.tabeller || {})[ar] || {}).rader || [];
     const vi = tab.find(t => /fiumelago/i.test(t.lag));
     const division = (data.divisioner || {})[ar] || "";
@@ -31,10 +37,10 @@
       #hero .h2-kick i { width: 8px; height: 8px; border-radius: 50%; background: #A68F55; animation: h2puls 2s infinite; }
       @keyframes h2puls { 0% { box-shadow: 0 0 0 0 rgba(166,143,85,.7); } 70% { box-shadow: 0 0 0 10px rgba(166,143,85,0); } 100% { box-shadow: 0 0 0 0 rgba(166,143,85,0); } }
       #hero .h2-lag { margin: 22px 0 0; display: grid; gap: 6px; }
-      #hero .h2-rad { display: flex; align-items: center; gap: 18px; font: 600 clamp(38px, 6vw, 76px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
-      #hero .h2-rad img { width: clamp(48px, 6vw, 78px); height: clamp(48px, 6vw, 78px); object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
-      #hero .h2-mot { font: italic 500 clamp(22px, 2.4vw, 30px)/1 'Cormorant Garamond', serif; color: #A68F55; padding-left: calc(clamp(48px, 6vw, 78px) + 18px); }
-      #hero .h2-rub { margin: 18px 0 0; font: 600 clamp(48px, 7vw, 92px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
+      #hero .h2-rad { display: flex; align-items: center; gap: 18px; font: 600 clamp(32px, 4.6vw, 58px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
+      #hero .h2-rad img { width: clamp(40px, 4.6vw, 60px); height: clamp(40px, 4.6vw, 60px); object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+      #hero .h2-mot { font: italic 500 clamp(22px, 2.4vw, 30px)/1 'Cormorant Garamond', serif; color: #A68F55; padding-left: calc(clamp(40px, 4.6vw, 60px) + 18px); }
+      #hero .h2-rub { margin: 18px 0 0; font: 600 clamp(42px, 5.6vw, 72px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
       #hero .h2-info { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 18px; line-height: 1.3; color: rgba(255,255,255,.85); }
       #hero .h2-info b { font-weight: 600; color: #fff; }
       #hero .h2-knappar { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -50,6 +56,14 @@
       #hero .h2-plac { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.12); padding: 12px 0 0; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.75); }
       #hero .h2-plac + .h2-plac { border-top: 0; padding-top: 6px; }
       #hero .h2-plac b { font: 600 26px/1 'Cormorant Garamond', serif; color: #fff; font-variant-numeric: lining-nums; }
+      #hero .h2-rad .h2-mal { margin-left: auto; padding-left: 24px; color: #d9c48c; font-variant-numeric: lining-nums; }
+      #hero .h2-rad.forlorare { color: rgba(255,255,255,.6); } #hero .h2-rad.forlorare .h2-mal { color: rgba(255,255,255,.6); }
+      #hero .h2-utf { display: inline-block; padding: 4px 10px; font: 700 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+      #hero .h2-utf.v { background: #2f9e5a; } #hero .h2-utf.f { background: #c0443f; } #hero .h2-utf.o { background: #6b7480; }
+      #hero .h2-nm { margin: 14px 0 16px; }
+      #hero .h2-nm .dt { font: 600 30px/1.05 'Cormorant Garamond', serif; }
+      #hero .h2-nm .mt { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 16px; font-weight: 600; }
+      #hero .h2-nm .mt img { width: 30px; height: 30px; object-fit: contain; }
       #hero .h2-form { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 10px; }
       #hero .h2-form > span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #d9c48c; text-align: center; }
       #hero .h2-m { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 14px; background: rgba(10,18,26,.6); border-top: 3px solid; text-decoration: none; color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
@@ -74,7 +88,26 @@
     const knappar = `<div class="h2-knappar"><a class="h2-knapp fylld" href="#tabellen">Tabellen</a><a class="h2-knapp" href="./matcher.html">Alla matcher</a></div>`;
     const tabRader = vi ? `<div class="h2-plac"><span>I tabellen</span><b>${vi.placering}:a</b></div><div class="h2-plac"><span>Poäng</span><b>${vi.poang}</b></div>` : "";
     let vanster, hoger;
-    if (nasta) {
+    if (nyss) {
+      const d = datum(nyss.datum), u = utfall(nyss.resultat);
+      const [a, b] = nyss.resultat.split(/[–-]/).map(s => s.trim());
+      const dag = d.toLocaleDateString("sv-SE", { weekday: "long" });
+      const ord = { v: "Vinst", f: "Förlust", o: "Oavgjort" }[u];
+      const harRef = !!referat[nyss.id];
+      vanster = `<div class="h2-kick"><i></i>Slutresultat · ${dag[0].toUpperCase() + dag.slice(1)} ${d.getDate()} ${MAN[d.getMonth()]}</div>
+        <div class="h2-lag">
+          <div class="h2-rad${u === "f" ? " forlorare" : ""}"><img src="./assets/fiumelago_logotyp.png" alt="">Fiumelago<span class="h2-mal">${esc(a)}</span></div>
+          <div class="h2-rad${u === "v" ? " forlorare" : ""}">${nyss.logga ? `<img src="${esc(nyss.logga)}" alt="">` : ""}${esc(nyss.motstandare)}<span class="h2-mal">${esc(b)}</span></div>
+        </div>
+        <div class="h2-info"><span class="h2-utf ${u}">${ord}</span>${division ? `<span>${esc(division)}</span>` : ""}</div>
+        <div class="h2-knappar"><a class="h2-knapp fylld" href="./matcher.html#${encodeURIComponent(nyss.id)}">${harRef ? "Läs referatet" : "Till matchen"}</a><a class="h2-knapp" href="#tabellen">Tabellen</a></div>`;
+      if (nasta) {
+        const n = datum(nasta.datum), nd = n.toLocaleDateString("sv-SE", { weekday: "short" }).replace(".", "");
+        hoger = `<small>Nästa match</small><div class="h2-nm"><div class="dt">${nd[0].toUpperCase() + nd.slice(1)} ${n.getDate()} ${MAN[n.getMonth()]} · ${esc(nasta.tid)}</div><div class="mt">${nasta.logga ? `<img src="${esc(nasta.logga)}" alt="">` : ""}${esc(nasta.motstandare)}</div></div>${tabRader}`;
+      } else {
+        hoger = `<small>Säsongen är slut</small><div class="h2-nm"><div class="dt">Tack för ${esc(ar)}</div></div>${tabRader}`;
+      }
+    } else if (nasta) {
       const d = datum(nasta.datum), arIdag = d.getTime() === idag.getTime();
       const dag = d.toLocaleDateString("sv-SE", { weekday: "long" });
       vanster = `<div class="h2-kick"><i></i>${arIdag ? `Matchdag · i kväll ${esc(nasta.tid)}` : `Nästa match · ${dag[0].toUpperCase() + dag.slice(1)} ${d.getDate()} ${MAN[d.getMonth()]}`}</div>
@@ -91,14 +124,14 @@
         <div class="h2-info"><span>${ar ? "Säsong " + (Number(ar) + 1) : "Nästa säsong"} drar igång till våren.</span>${division ? `<span>${esc(division)}</span>` : ""}</div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
-    const form = spelade.slice(-5).map(m => {
+    const form = spelade.slice(-5).reverse().map(m => {
       const [a, b] = m.resultat.split(/[–-]/); const d = datum(m.datum);
       return `<a class="h2-m ${utfall(m.resultat)}" href="./matcher.html#${encodeURIComponent(m.id)}">${m.logga ? `<img src="${esc(m.logga)}" alt="">` : "<span></span>"}<p>${esc(m.motstandare)}<small>${d.getDate()} ${MAN[d.getMonth()]}</small></p><b>${esc(a)}–${esc(b)}</b></a>`;
     }).join("");
 
     hero.insertAdjacentHTML("beforeend", `<div class="h2 h2-ton"></div><div class="h2 h2-in">
       <div class="h2-topp"><div>${vanster}</div><div class="h2-ruta">${hoger}</div></div>
-      ${form ? `<div class="h2-form"><span>Formen</span>${form}</div>` : ""}
+      ${form ? `<div class="h2-form"><span>Senaste</span>${form}</div>` : ""}
     </div>`);
 
     // --- nedräkning ---
@@ -109,7 +142,7 @@
       const p = n => String(n).padStart(2, "0");
       const rita = () => {
         let s = Math.floor((avspark - Date.now()) / 1000);
-        if (s <= 0) { tid.outerHTML = `<div class="h2-nu">Avspark nu – forza Fiume!</div>`; clearInterval(iv); return; }
+        if (s <= 0) { tid.outerHTML = `<div class="h2-nu">${s > -7200 ? "Matchen pågår – forza Fiume!" : "Slutsignal – resultatet kommer snart"}</div>`; clearInterval(iv); return; }
         const d = Math.floor(s / 86400); s %= 86400; const t = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
         tid.innerHTML = `<div><b>${d}</b><span>dagar</span></div><div><b>${p(t)}</b><span>tim</span></div><div><b>${p(m)}</b><span>min</span></div><div><b>${p(s)}</b><span>sek</span></div>`;
       };

@@ -216,7 +216,7 @@ Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
       const dt = new Date(x.datum); const har = REFERAT[x.id];
       return `<li><a class="m-rad${har ? " har-ref" : ""}" href="${spelad ? "#" + x.id : "javascript:void 0"}">
         <div class="m-datum"><b>${dt.getDate()}</b><span>${MAN[dt.getMonth()]}</span></div>
-        <div class="m-mitt"><img src="${x.logga}" alt=""><div><div class="n">${x.hemma ? "" : "@ "}${x.motstandare}</div><div class="s">${x.hemma ? "Hemma" : "Borta"} · ${x.tid}<span class="m-arena"> · ${x.arena}</span></div></div></div>
+        <div class="m-mitt"><img src="${x.logga}" alt=""><div><div class="n">${x.motstandare}</div><div class="s">${x.hemma ? "Hemma" : "Borta"} · ${x.tid}<span class="m-arena"> · ${x.arena}</span></div></div></div>
         <div class="m-hoger">${spelad ? `<span class="m-res">${vi} – ${dom}</span><span class="m-utf ${u}">${u}</span>` : `<span class="m-res" style="font-size:15px;color:#8a929b">${x.tid}</span>`}</div>
         ${har ? `<span class="m-ref">Läs referat</span>` : ""}
       </a></li>`;

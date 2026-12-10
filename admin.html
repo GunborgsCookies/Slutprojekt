@@ -459,6 +459,7 @@
   <div class="sasongrad">
     <div class="filter" id="ar-filter"></div>
     <div class="falt" style="margin:0;min-width:150px"><label for="f-division">Division</label><input id="f-division" placeholder="Division 3" /></div>
+    <div class="falt" style="margin:0;min-width:170px"><label for="f-hero">Startsidans hero</label><select id="f-hero"><option value="">Original</option><option value="ny">Ny (test)</option></select></div>
   </div>
   <div class="korpen-ruta">
     <div class="falt" style="margin:0;flex:1;min-width:200px"><label for="f-korpen">Serien hos Korpen</label><input id="f-korpen" placeholder="Klistra in länken, t.ex. korpenstockholm.zoezi.se/serie/8368" /></div>
@@ -809,6 +810,7 @@ function ritaMatcher() {
     DATA.aktivSasong = VALT_AR; markeraAndrat(); ritaMatcher();
   };
   $("f-division").value = (DATA.divisioner || {})[VALT_AR] || "";
+  $("f-hero").value = DATA.heroStil || "";
   $("f-korpen").value = (DATA.korpen || {})[VALT_AR] || "";
   const lista = DATA.matcher.map((m, i) => ({ m, i })).filter(({ m }) => arAv(m) === VALT_AR).sort((a, b) => (a.m.datum + a.m.tid).localeCompare(b.m.datum + b.m.tid));
   $("m-lista").innerHTML = lista.map(({ m, i }) => {
@@ -838,6 +840,7 @@ $("ar-filter").onclick = e => {
   }
   VALT_AR = b.dataset.ar; ritaMatcher();
 };
+$("f-hero").onchange = () => { if ($("f-hero").value) DATA.heroStil = $("f-hero").value; else delete DATA.heroStil; markeraAndrat(); toast("Tryck Spara matcher – sen byts heron på startsidan"); };
 $("f-korpen").oninput = () => { DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() }; if (!$("f-korpen").value.trim()) delete DATA.korpen[VALT_AR]; markeraAndrat(); };
 $("korpen-hamta").onclick = async () => {
   const id = Korpen.serieId($("f-korpen").value); if (!id) return toast("Klistra in länken till serien först", "err");

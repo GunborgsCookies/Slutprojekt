@@ -88,7 +88,7 @@
     } else {
       const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
       vanster = `<div class="h2-kick"><i></i>Säsongen är slut</div><div class="h2-rub">Tack för ${esc(ar)}</div>
-        <div class="h2-info"><span>Vi ses på planen igen i vår.</span>${division ? `<span>${esc(division)}</span>` : ""}</div>${knappar}`;
+        <div class="h2-info"><span>${ar ? "Säsong " + (Number(ar) + 1) : "Nästa säsong"} drar igång till våren.</span>${division ? `<span>${esc(division)}</span>` : ""}</div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
     const form = spelade.slice(-5).map(m => {

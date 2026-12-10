@@ -179,7 +179,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <span class="ss-res">${sv} – ${sd}</span>
               <span class="ss-lag h"><img src="${sista.logga}" alt=""> ${sista.motstandare}</span>
             </a>
-            <p class="ss-vi">Vi ses på planen igen i vår.</p>
+            <p class="ss-vi">Säsong ${Number(aktuelltAr) + 1} drar igång till våren.</p>
             <div class="ss-knappar">
               <a href="#tabellen" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">Tabellen</a>
               <a href="./matcher.html" class="inline-block w-[168px] text-center py-2 border border-white text-white text-sm uppercase hover:bg-[#A68F55] hover:text-[#0A121A] transition">Alla matcher</a>

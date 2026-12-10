@@ -152,6 +152,24 @@
     .troja svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25)); }
     .sp-topp { align-items: flex-end; }
     .prot-knapp { margin-top: 6px; background: none; border: 1px solid #c9ccd1; padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5b6570; cursor: pointer; }
+    .dela-knapp { margin: 6px 0 0 4px; background: none; border: 1px solid var(--gold); padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-d); cursor: pointer; }
+    .dela-knapp:hover { background: #f8f3e6; }
+    .delark { position: fixed; inset: 0; z-index: 60; background: rgba(10,18,26,.5); display: flex; align-items: flex-end; justify-content: center; }
+    .delark__in { width: 100%; max-width: 520px; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px)); animation: delUpp .25s ease-out; }
+    .delark[hidden] { display: none; }
+    @keyframes delUpp { from { transform: translateY(40px); opacity: 0; } }
+    @media (min-width: 600px) { .delark { align-items: center; } .delark__in { border-radius: 16px; } }
+    .delark__topp { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .delark__topp h3 { margin: 0; font: 600 24px/1 'Cormorant Garamond', serif; }
+    .delark__x { background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: #5b6570; }
+    .delark__vx { display: flex; background: #eee; border-radius: 10px; padding: 3px; margin-bottom: 12px; }
+    .delark__vx button { flex: 1; border: 0; background: none; padding: 9px; font: 700 13px 'Source Sans Pro', sans-serif; border-radius: 8px; color: #6b7480; cursor: pointer; }
+    .delark__vx button.v { background: var(--navy); color: #fff; }
+    .delark__vx button:disabled { opacity: .35; cursor: default; }
+    #dela-bild { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .delark__text { white-space: pre-line; font-size: 13px; color: #3c4652; background: #f4f3ef; padding: 10px 12px; margin: 10px 0 12px; }
+    .delark__rad { display: flex; gap: 8px; margin-top: 8px; }
+    .delark__rad .knapp { flex: 1; text-align: center; text-decoration: none; }
     .prot-knapp.klar { border-color: var(--gold); color: var(--gold-d); background: #f8f3e6; }
     .p-huvud { background: var(--navy); color: #fff; padding: 18px; text-align: center; margin-bottom: 14px; }
     .p-huvud .res { font: 700 40px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; margin: 6px 0; }
@@ -514,6 +532,17 @@
 
 <div class="fot dold" id="fot-spelare"><div class="in"><span class="spar" id="sp-osparat"></span><button class="knapp" id="sp-spara" style="flex:0 0 auto">Spara spelare</button></div></div>
 
+<div class="delark" id="delark" hidden>
+  <div class="delark__in" role="dialog" aria-label="Dela matchen">
+    <div class="delark__topp"><h3>Dela matchen</h3><button type="button" class="delark__x" id="dela-stang" aria-label="Stäng">&times;</button></div>
+    <div class="delark__vx" id="dela-vx"><button type="button" data-l="infor" class="v">Inför match</button><button type="button" data-l="res">Resultat</button></div>
+    <canvas id="dela-bild" width="1200" height="630"></canvas>
+    <p class="delark__text" id="dela-text"></p>
+    <button type="button" class="knapp hel" id="dela-dela">Dela bild och text</button>
+    <div class="delark__rad"><button type="button" class="knapp sek" id="dela-kopiera">Kopiera text</button><a class="knapp sek" id="dela-spara" download="fiumelago-match.png">Spara bild</a></div>
+  </div>
+</div>
+
 <div class="fot dold" id="fot-nyhet"><div class="in"><span class="spar" id="ny-osparat"></span><button class="knapp" id="ny-spara" style="flex:0 0 auto">Spara nyhet</button></div></div>
 
 <div class="fot dold" id="fot-nyheter"><div class="in"><span class="spar">Ny ordning – inte sparad</span><button class="knapp" id="ny-spara-ordning" style="flex:0 0 auto">Spara ordning</button></div></div>
@@ -727,7 +756,7 @@ function ritaMatcher() {
       <div class="d"><b>${d.getDate()}</b><span>${MAN[d.getMonth()]}</span></div>
       <button class="lbyt${!m.logga || /icons\/fiumelago\.png$/.test(m.logga) ? " std" : ""}" data-lag="${esc(m.motstandare)}" title="Byt logga för ${esc(m.motstandare)}"><img src="${m.logga || "./assets/icons/fiumelago.png"}" alt="">${((DATA.lagLoggor || {})[m.motstandare.trim()] || {}).egen ? '<span class="las" title="Egen logga – Korpen skriver inte över den">🔒</span>' : ""}</button>
       <div style="min-width:0"><div class="n">${m.hemma ? "" : "@ "}${esc(m.motstandare)}</div><div class="r">${m.tid} · ${esc(m.arena)}</div>
-        ${m.spelad ? `<button class="prot-knapp${m.protokoll ? " klar" : ""}" data-p="${m.id}">${m.protokoll ? "✓ Protokoll" : "+ Protokoll"}</button>` : ""}</div>
+        ${m.spelad ? `<button class="prot-knapp${m.protokoll ? " klar" : ""}" data-p="${m.id}">${m.protokoll ? "✓ Protokoll" : "+ Protokoll"}</button>` : ""}<button class="dela-knapp" data-dela="${i}">Dela</button></div>
       <div class="resbox"><span class="rl">Vi</span><span class="rl">Dom</span>
         <input class="mal" data-i="${i}" data-s="0" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${m.spelad ? esc(m.resultat.split("-")[0]) : ""}" aria-label="Fiumelagos mål">
         <input class="mal" data-i="${i}" data-s="1" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" value="${m.spelad ? esc(m.resultat.split("-")[1]) : ""}" aria-label="Motståndarens mål"></div>
@@ -802,6 +831,68 @@ $("m-lista").addEventListener("input", e => {
 $("m-lista").addEventListener("focusin", e => { if (e.target.matches("input.mal")) setTimeout(() => e.target.select(), 0); });
 let BYT_LAG = null;
 $("m-lista").addEventListener("click", e => { const pk = e.target.closest(".prot-knapp"); if (pk) { oppnaProtokoll(pk.dataset.p); return; } });
+// Dela en match: en bild med loggorna + färdig text, rakt in i Messenger
+const DAGAR = ["sön", "mån", "tis", "ons", "tors", "fre", "lör"];
+let DELA_M = null, DELA_LAGE = "infor";
+const laddaBild = src => new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+const delaFakta = m => {
+  const d = new Date(m.datum + "T12:00"), dag = DAGAR[d.getDay()];
+  const nar = `${dag[0].toUpperCase() + dag.slice(1)} ${d.getDate()} ${MAN[d.getMonth()]} · ${m.tid}`;
+  const [vi, dom] = (m.resultat || "-").split("-");
+  return { nar, vi, dom };
+};
+function delaText() {
+  const m = DELA_M, f = delaFakta(m), lag = m.hemma ? `Fiumelago – ${m.motstandare}` : `${m.motstandare} – Fiumelago`;
+  if (DELA_LAGE === "res") return { text: `${m.hemma ? `Fiumelago ${f.vi}–${f.dom} ${m.motstandare}` : `${m.motstandare} ${f.dom}–${f.vi} Fiumelago`}\n${f.nar} · ${m.arena}`, url: `https://fiumelago.se/matcher.html#${m.id}` };
+  return { text: `${lag}\n${f.nar} · ${m.arena}\nTumme upp om du spelar!`, url: "https://fiumelago.se/" };
+}
+async function ritaDela() {
+  const m = DELA_M, f = delaFakta(m), c = $("dela-bild"), x = c.getContext("2d"), W = 1200, H = 630;
+  try { await Promise.all(["600 40px 'Cormorant Garamond'", "700 20px 'Source Sans Pro'"].map(t => document.fonts.load(t))); } catch {}
+  const g = x.createRadialGradient(W / 2, -80, 40, W / 2, -80, 900);
+  g.addColorStop(0, "#1F2E47"); g.addColorStop(.6, "#0B1C2C"); g.addColorStop(1, "#0A121A");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(166,143,85,.35)"; x.lineWidth = 2; x.strokeRect(28, 28, W - 56, H - 56);
+  const res = DELA_LAGE === "res";
+  x.textAlign = "center"; x.fillStyle = "#d9c48c"; x.font = "700 22px 'Source Sans Pro', sans-serif";
+  x.letterSpacing = "8px"; x.fillText(res ? "SLUTRESULTAT" : "MATCHDAG", W / 2 + 4, 120); x.letterSpacing = "0px";
+  const [oss, dem] = await Promise.all([laddaBild("./assets/fiumelago_logotyp.png"), laddaBild(m.logga || "./assets/icons/fiumelago.png")]);
+  const logga = (img, cx) => { if (!img) return; const s = Math.min(190 / img.width, 190 / img.height); x.drawImage(img, cx - img.width * s / 2, 300 - img.height * s / 2, img.width * s, img.height * s); };
+  const [vanster, hoger] = m.hemma ? [oss, dem] : [dem, oss];
+  logga(vanster, W / 2 - 300); logga(hoger, W / 2 + 300);
+  x.fillStyle = res ? "#fff" : "#A68F55"; x.font = res ? "700 130px 'Cormorant Garamond', serif" : "600 70px 'Cormorant Garamond', serif";
+  const [a, b] = m.hemma ? [f.vi, f.dom] : [f.dom, f.vi];
+  x.fillText(res ? `${a}–${b}` : "mot", W / 2, res ? 345 : 322);
+  x.fillStyle = "#fff"; x.font = "600 40px 'Cormorant Garamond', serif";
+  x.fillText(m.hemma ? `Fiumelago – ${m.motstandare}` : `${m.motstandare} – Fiumelago`, W / 2, 470, W - 140);
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "400 26px 'Source Sans Pro', sans-serif";
+  x.fillText(`${f.nar} · ${m.arena}`, W / 2, 515, W - 140);
+  x.fillStyle = "rgba(255,255,255,.45)"; x.font = "600 18px 'Cormorant Garamond', serif"; x.letterSpacing = "6px";
+  x.fillText("FIUMELAGO.SE", W / 2 + 3, 572); x.letterSpacing = "0px";
+  const t = delaText(); $("dela-text").textContent = `${t.text}\n${t.url}`;
+  try { $("dela-spara").href = c.toDataURL("image/png"); } catch {}
+}
+$("m-lista").addEventListener("click", e => {
+  const b = e.target.closest(".dela-knapp"); if (!b) return;
+  DELA_M = DATA.matcher[+b.dataset.dela]; if (!DELA_M) return;
+  DELA_LAGE = DELA_M.spelad ? "res" : "infor";
+  $("dela-vx").querySelectorAll("button").forEach(k => { k.classList.toggle("v", k.dataset.l === DELA_LAGE); k.disabled = k.dataset.l === "res" && !DELA_M.spelad; });
+  $("delark").hidden = false; ritaDela();
+});
+$("dela-vx").onclick = e => { const k = e.target.closest("button"); if (!k || k.disabled) return; DELA_LAGE = k.dataset.l; $("dela-vx").querySelectorAll("button").forEach(z => z.classList.toggle("v", z === k)); ritaDela(); };
+$("dela-stang").onclick = () => { $("delark").hidden = true; };
+$("delark").onclick = e => { if (e.target.id === "delark") $("delark").hidden = true; };
+$("dela-kopiera").onclick = async () => { const t = delaText(); try { await navigator.clipboard.writeText(`${t.text}\n${t.url}`); toast("Texten kopierad – klistra in i Messenger"); } catch { toast("Kunde inte kopiera – markera texten ovan", "err"); } };
+$("dela-dela").onclick = async () => {
+  const t = delaText();
+  try {
+    const blob = await new Promise(ok => $("dela-bild").toBlob(ok, "image/png"));
+    const fil = new File([blob], "fiumelago-match.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [fil] })) { await navigator.share({ files: [fil], text: `${t.text}\n${t.url}` }); return; }
+    if (navigator.share) { await navigator.share({ text: t.text, url: t.url }); return; }
+  } catch (err) { if (err && err.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(`${t.text}\n${t.url}`); toast("Texten kopierad – spara bilden och skicka båda i Messenger"); } catch { toast("Spara bilden och kopiera texten ovan", "err"); }
+};
 $("m-lista").addEventListener("click", e => {
   const lb = e.target.closest(".lbyt");
   if (lb) {

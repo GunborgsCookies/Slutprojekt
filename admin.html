@@ -267,6 +267,18 @@
     .lir .mot { font: 400 15px/1.5 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.78); margin: 0; }
 
     .toast { position: fixed; left: 50%; bottom: 96px; transform: translate(-50%, 20px); background: var(--navy); color: #fff; padding: 12px 18px; font-size: 14px; opacity: 0; transition: opacity .25s, transform .25s; z-index: 60; max-width: calc(100% - 32px); }
+    .publ { position: fixed; top: calc(124px + env(safe-area-inset-top, 0px)); left: 50%; transform: translate(-50%, -10px); z-index: 61; display: flex; align-items: center; gap: 10px; background: #fff; color: var(--navy); padding: 10px 16px 10px 12px; border-radius: 999px; box-shadow: 0 8px 24px rgba(10,18,26,.18); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .3s, transform .3s; }
+    .publ.syns { opacity: 1; transform: translate(-50%, 0); }
+    .publ[hidden] { display: none; }
+    .publ__ikon { width: 20px; height: 20px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 12px; color: #fff; }
+    .publ.vantar .publ__ikon { border: 2px solid #e6dcc2; border-top-color: var(--gold); animation: publSnurr .9s linear infinite; }
+    .publ.klar .publ__ikon { background: #2f9e5a; }
+    .publ.klar .publ__ikon::after { content: "✓"; }
+    .publ.lang .publ__ikon { background: #c99a2e; }
+    .publ.lang .publ__ikon::after { content: "!"; font-weight: 700; }
+    .publ small { font-weight: 400; color: #6b7480; }
+    @keyframes publSnurr { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .publ.vantar .publ__ikon { animation: none; } }
     .toast.syns { opacity: 1; transform: translate(-50%, 0); }
     .toast.ok { border-left: 4px solid var(--gold); }
     .toast.err { border-left: 4px solid #e05656; }
@@ -548,6 +560,8 @@
   </div>
 </div>
 
+<div class="publ" id="publ" hidden role="status" aria-live="polite"><span class="publ__ikon"></span><span id="publ-text"></span></div>
+
 <div class="fot dold" id="fot-nyhet"><div class="in"><span class="spar" id="ny-osparat"></span><button class="knapp" id="ny-spara" style="flex:0 0 auto">Spara nyhet</button></div></div>
 
 <div class="fot dold" id="fot-nyheter"><div class="in"><span class="spar">Ny ordning – inte sparad</span><button class="knapp" id="ny-spara-ordning" style="flex:0 0 auto">Spara ordning</button></div></div>
@@ -601,8 +615,50 @@ async function hamtaFil(fil) {
   return { data: JSON.parse(b64dec(j.content)), sha: j.sha };
 }
 async function sparaFil(fil, innehallB64, sha, meddelande) {
-  if (DEMO) { await new Promise(r => setTimeout(r, 600)); return { content: { sha: "demo" } }; }
-  return gh(`/contents/${fil}`, { method: "PUT", body: JSON.stringify({ message: meddelande, content: innehallB64, branch: GREN, ...(sha ? { sha } : {}) }) });
+  if (DEMO) { await new Promise(r => setTimeout(r, 600)); bevaka(fil, innehallB64); return { content: { sha: "demo" } }; }
+  const svar = await gh(`/contents/${fil}`, { method: "PUT", body: JSON.stringify({ message: meddelande, content: innehallB64, branch: GREN, ...(sha ? { sha } : {}) }) });
+  bevaka(fil, innehallB64);
+  return svar;
+}
+
+/* ===== "Syns på sajten nu ✓" – kollar själv när det du sparat har publicerats ===== */
+const PUBL = { vantar: new Map(), timer: null, tick: null, start: 0 };
+function visaPubl(lage, text, liten) {
+  const el = $("publ"); clearTimeout(el._t);
+  el.className = `publ ${lage}`; el.hidden = false;
+  $("publ-text").innerHTML = esc(text) + (liten ? ` <small>${esc(liten)}</small>` : "");
+  requestAnimationFrame(() => el.classList.add("syns"));
+  if (lage === "klar") el._t = setTimeout(() => { el.classList.remove("syns"); setTimeout(() => { el.hidden = true; }, 300); }, 7000);
+}
+$("publ").onclick = () => { $("publ").classList.remove("syns"); setTimeout(() => { $("publ").hidden = true; }, 300); };
+function bevaka(fil, b64) {
+  const text = /\.(json|html|js|css|txt|md)$/i.test(fil) ? b64dec(b64) : null;
+  PUBL.vantar.set(fil, text);
+  if (!PUBL.start) PUBL.start = Date.now();
+  const sek = () => Math.round((Date.now() - PUBL.start) / 1000);
+  clearInterval(PUBL.tick);
+  PUBL.tick = setInterval(() => visaPubl("vantar", "Publiceras …", `${sek()} s · brukar ta en minut`), 1000);
+  visaPubl("vantar", "Publiceras …", "brukar ta en minut");
+  clearTimeout(PUBL.timer);
+  PUBL.timer = setTimeout(kollaPubl, DEMO ? 4000 : 20000);
+}
+async function kollaPubl() {
+  for (const [fil, text] of [...PUBL.vantar]) {
+    if (DEMO) { PUBL.vantar.delete(fil); continue; }
+    try {
+      const r = await fetch(`./${fil}?publ=${Date.now()}`, { cache: "no-store" });
+      if (r.ok && (text == null || (await r.text()).trim() === text.trim())) PUBL.vantar.delete(fil);
+    } catch {}
+  }
+  if (!PUBL.vantar.size) {
+    clearInterval(PUBL.tick); PUBL.start = 0;
+    visaPubl("klar", "Syns på sajten nu");
+  } else if (Date.now() - PUBL.start > 6 * 60 * 1000) {
+    clearInterval(PUBL.tick); PUBL.start = 0; PUBL.vantar.clear();
+    visaPubl("lang", "Tar längre tid än vanligt", "det brukar lösa sig – kolla sajten om en stund");
+  } else {
+    PUBL.timer = setTimeout(kollaPubl, 10000);
+  }
 }
 
 /* ================== DATA ================== */

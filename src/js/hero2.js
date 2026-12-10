@@ -1,0 +1,119 @@
+// Ny hero (testversion). Visas bara om "Startsidans hero" är satt till "Ny" i admin (data.json → heroStil: "ny").
+// Originalheron i hero.js lämnas orörd – byter du tillbaka i admin visas den som vanligt.
+(function () {
+  const hero = document.getElementById("hero");
+  if (!hero) return;
+  const MAN = ["jan", "feb", "mar", "apr", "maj", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+  const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const datum = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
+  const utfall = r => { const [a, b] = r.split(/[–-]/).map(Number); return a > b ? "v" : a < b ? "f" : "o"; };
+
+  fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()).then(data => {
+    if (data.heroStil !== "ny") return;
+    const ar = String(data.aktivSasong || "");
+    const sasong = (data.matcher || []).filter(m => m.datum.startsWith(ar)).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid));
+    if (!sasong.length) return;                                     // inget att visa – originalet får stå kvar
+    const idag = new Date(); idag.setHours(0, 0, 0, 0);
+    const nasta = sasong.find(m => !m.spelad && datum(m.datum) >= idag);
+    const spelade = sasong.filter(m => m.spelad);
+    if (!nasta && spelade.length !== sasong.length) return;
+    const tab = ((data.tabeller || {})[ar] || {}).rader || [];
+    const vi = tab.find(t => /fiumelago/i.test(t.lag));
+    const division = (data.divisioner || {})[ar] || "";
+
+    // --- stil ---
+    document.head.insertAdjacentHTML("beforeend", `<style id="h2-stil">
+      #hero > :not(:first-child):not(.h2) { display: none !important; }
+      #hero .h2-ton { position: absolute; inset: 0; z-index: 5; background: linear-gradient(90deg, rgba(10,18,26,.92) 0%, rgba(10,18,26,.72) 42%, rgba(10,18,26,.25) 100%), linear-gradient(0deg, rgba(10,18,26,.95) 0%, rgba(10,18,26,0) 38%); }
+      #hero .h2-in { position: relative; z-index: 10; max-width: 1180px; margin: 0 auto; padding: clamp(40px, 7vh, 88px) max(5vw, 16px) 40px; min-height: calc(100vh - 100px); display: grid; grid-template-rows: 1fr auto; gap: 40px; font-family: 'Source Sans Pro', sans-serif; }
+      #hero .h2-topp { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 48px; align-items: center; }
+      #hero .h2-kick { display: flex; align-items: center; gap: 12px; font: 600 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .28em; text-transform: uppercase; color: #d9c48c; }
+      #hero .h2-kick i { width: 8px; height: 8px; border-radius: 50%; background: #A68F55; animation: h2puls 2s infinite; }
+      @keyframes h2puls { 0% { box-shadow: 0 0 0 0 rgba(166,143,85,.7); } 70% { box-shadow: 0 0 0 10px rgba(166,143,85,0); } 100% { box-shadow: 0 0 0 0 rgba(166,143,85,0); } }
+      #hero .h2-lag { margin: 22px 0 0; display: grid; gap: 6px; }
+      #hero .h2-rad { display: flex; align-items: center; gap: 18px; font: 600 clamp(38px, 6vw, 76px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
+      #hero .h2-rad img { width: clamp(48px, 6vw, 78px); height: clamp(48px, 6vw, 78px); object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+      #hero .h2-mot { font: italic 500 clamp(22px, 2.4vw, 30px)/1 'Cormorant Garamond', serif; color: #A68F55; padding-left: calc(clamp(48px, 6vw, 78px) + 18px); }
+      #hero .h2-rub { margin: 18px 0 0; font: 600 clamp(48px, 7vw, 92px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
+      #hero .h2-info { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 18px; line-height: 1.3; color: rgba(255,255,255,.85); }
+      #hero .h2-info b { font-weight: 600; color: #fff; }
+      #hero .h2-knappar { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
+      #hero .h2-knapp { display: inline-flex; align-items: center; padding: 14px 22px; font: 700 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; text-decoration: none; border: 1px solid rgba(255,255,255,.55); color: #fff; transition: background .2s, color .2s, border-color .2s; }
+      #hero .h2-knapp.fylld { background: #A68F55; border-color: #A68F55; color: #0A121A; }
+      #hero .h2-knapp:hover { background: #fff; color: #0A121A; border-color: #fff; }
+      #hero .h2-ruta { justify-self: end; width: 100%; max-width: 340px; background: rgba(10,18,26,.55); border: 1px solid rgba(255,255,255,.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); padding: 22px 24px; }
+      #hero .h2-ruta small { display: block; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #d9c48c; }
+      #hero .h2-tid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0 18px; text-align: center; }
+      #hero .h2-tid b { display: block; font: 600 40px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums tabular-nums; }
+      #hero .h2-tid span { font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
+      #hero .h2-nu { margin: 16px 0 18px; font: 600 34px/1 'Cormorant Garamond', serif; color: #d9c48c; }
+      #hero .h2-plac { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.12); padding: 12px 0 0; margin-top: 4px; font-size: 14px; color: rgba(255,255,255,.75); }
+      #hero .h2-plac + .h2-plac { border-top: 0; padding-top: 6px; }
+      #hero .h2-plac b { font: 600 26px/1 'Cormorant Garamond', serif; color: #fff; font-variant-numeric: lining-nums; }
+      #hero .h2-form { display: grid; grid-template-columns: auto repeat(5, minmax(0, 1fr)); gap: 10px; }
+      #hero .h2-form > span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .24em; text-transform: uppercase; color: #d9c48c; text-align: center; }
+      #hero .h2-m { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 12px 14px; background: rgba(10,18,26,.6); border-top: 3px solid; text-decoration: none; color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+      #hero .h2-m:hover { background: rgba(10,18,26,.85); transform: translateY(-3px); }
+      #hero .h2-m.v { border-color: #2f9e5a; } #hero .h2-m.f { border-color: #c0443f; } #hero .h2-m.o { border-color: #9aa3ad; }
+      #hero .h2-m img { width: 32px; height: 32px; object-fit: contain; }
+      #hero .h2-m p { margin: 0; font: 600 13px/1.15 'Source Sans Pro', sans-serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+      #hero .h2-m p small { display: block; font-weight: 400; font-size: 11px; color: rgba(255,255,255,.55); margin-top: 3px; }
+      #hero .h2-m b { font: 600 24px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; white-space: nowrap; }
+      @media (max-width: 900px) {
+        #hero .h2-topp { grid-template-columns: 1fr; gap: 28px; }
+        #hero .h2-ruta { justify-self: stretch; max-width: none; }
+        #hero .h2-form { grid-template-columns: repeat(5, minmax(160px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+        #hero .h2-form > span { display: none; }
+        #hero .h2-m { scroll-snap-align: start; }
+        #hero .h2-ton { background: linear-gradient(0deg, rgba(10,18,26,.96) 0%, rgba(10,18,26,.75) 55%, rgba(10,18,26,.55) 100%); }
+      }
+      @media (prefers-reduced-motion: reduce) { #hero .h2-kick i { animation: none; } }
+    </style>`);
+
+    // --- innehåll ---
+    const knappar = `<div class="h2-knappar"><a class="h2-knapp fylld" href="#tabellen">Tabellen</a><a class="h2-knapp" href="./matcher.html">Alla matcher</a></div>`;
+    const tabRader = vi ? `<div class="h2-plac"><span>I tabellen</span><b>${vi.placering}:a</b></div><div class="h2-plac"><span>Poäng</span><b>${vi.poang}</b></div>` : "";
+    let vanster, hoger;
+    if (nasta) {
+      const d = datum(nasta.datum), arIdag = d.getTime() === idag.getTime();
+      const dag = d.toLocaleDateString("sv-SE", { weekday: "long" });
+      vanster = `<div class="h2-kick"><i></i>${arIdag ? `Matchdag · i kväll ${esc(nasta.tid)}` : `Nästa match · ${dag[0].toUpperCase() + dag.slice(1)} ${d.getDate()} ${MAN[d.getMonth()]}`}</div>
+        <div class="h2-lag">
+          <div class="h2-rad"><img src="./assets/fiumelago_logotyp.png" alt="">Fiumelago</div>
+          <div class="h2-mot">mot</div>
+          <div class="h2-rad">${nasta.logga ? `<img src="${esc(nasta.logga)}" alt="">` : ""}${esc(nasta.motstandare)}</div>
+        </div>
+        <div class="h2-info"><span>Avspark <b>${esc(nasta.tid)}</b></span><span><b>${esc(nasta.arena)}</b></span>${division ? `<span>${esc(division)}</span>` : ""}</div>${knappar}`;
+      hoger = `<small>Avspark om</small><div class="h2-tid" id="h2-tid"></div>${tabRader}`;
+    } else {
+      const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
+      vanster = `<div class="h2-kick"><i></i>Säsongen är slut</div><div class="h2-rub">Tack för ${esc(ar)}</div>
+        <div class="h2-info"><span>Vi ses på planen igen i vår.</span>${division ? `<span>${esc(division)}</span>` : ""}</div>${knappar}`;
+      hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
+    }
+    const form = spelade.slice(-5).map(m => {
+      const [a, b] = m.resultat.split(/[–-]/); const d = datum(m.datum);
+      return `<a class="h2-m ${utfall(m.resultat)}" href="./matcher.html#${encodeURIComponent(m.id)}">${m.logga ? `<img src="${esc(m.logga)}" alt="">` : "<span></span>"}<p>${esc(m.motstandare)}<small>${d.getDate()} ${MAN[d.getMonth()]}</small></p><b>${esc(a)}–${esc(b)}</b></a>`;
+    }).join("");
+
+    hero.insertAdjacentHTML("beforeend", `<div class="h2 h2-ton"></div><div class="h2 h2-in">
+      <div class="h2-topp"><div>${vanster}</div><div class="h2-ruta">${hoger}</div></div>
+      ${form ? `<div class="h2-form"><span>Formen</span>${form}</div>` : ""}
+    </div>`);
+
+    // --- nedräkning ---
+    const tid = document.getElementById("h2-tid");
+    if (tid && nasta) {
+      const [h, mi] = (nasta.tid || "00:00").split(":").map(Number);
+      const avspark = datum(nasta.datum); avspark.setHours(h || 0, mi || 0, 0, 0);
+      const p = n => String(n).padStart(2, "0");
+      const rita = () => {
+        let s = Math.floor((avspark - Date.now()) / 1000);
+        if (s <= 0) { tid.outerHTML = `<div class="h2-nu">Avspark nu – forza Fiume!</div>`; clearInterval(iv); return; }
+        const d = Math.floor(s / 86400); s %= 86400; const t = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
+        tid.innerHTML = `<div><b>${d}</b><span>dagar</span></div><div><b>${p(t)}</b><span>tim</span></div><div><b>${p(m)}</b><span>min</span></div><div><b>${p(s)}</b><span>sek</span></div>`;
+      };
+      const iv = setInterval(rita, 1000); rita();
+    }
+  }).catch(() => {});
+})();

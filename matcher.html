@@ -38,25 +38,30 @@
     }
 
 
-    .m-top { background: var(--navy); color: #fff; padding: 64px 16px 56px; text-align: center; }
+    .m-top { background: var(--navy); color: #fff; padding: 0 0 56px; text-align: center; }
+    .m-top .m-in { padding: 28px 16px 0; }
     .m-top p.k { color: var(--gold); letter-spacing: .3em; text-transform: uppercase; font-size: 13px; margin: 0 0 12px; }
     .m-top h2 { margin: 0; font-size: 46px; font-weight: 600; text-transform: uppercase; line-height: 1; }
     .m-top .sum { margin: 18px 0 0; font-family: 'Source Sans Pro', sans-serif; font-size: 15px; color: rgba(255,255,255,.7); }
     .m-wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 90px; font-family: 'Source Sans Pro', sans-serif; }
-    .m-ar { display: flex; gap: 4px; justify-content: center; margin: -22px 0 14px; position: relative; flex-wrap: wrap; }
-    .m-ar button { background: #fff; border: 0; padding: 8px 14px; font: 600 14px/1 'Source Sans Pro', sans-serif; color: #6b7480; cursor: pointer; box-shadow: 0 4px 14px rgba(10,18,26,.08); }
+    .m-ar { display: flex; gap: 6px; justify-content: center; margin: 32px 0 18px; position: relative; flex-wrap: wrap; }
+    .m-ar button { background: transparent; border: 1px solid rgba(11,26,45,.15); padding: 8px 14px; font: 600 14px/1 'Source Sans Pro', sans-serif; color: #6b7480; cursor: pointer; }
+    .m-ar button.vald { border-color: var(--gold); }
+    .m-ar:empty { margin: 0; height: 28px; }
     .m-ar button.vald { background: var(--gold); color: var(--navy); }
     .r-tom { font-family: 'Source Sans Pro', sans-serif; color: #5b6570; text-align: center; padding: 30px 0; }
-    .m-lista { list-style: none; margin: 0; padding: 0; position: relative; }
-    .m-rad { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; background: #fff; padding: 14px 16px; border-bottom: 1px solid #ececec; text-decoration: none; color: var(--navy); transition: background .2s; }
-    .m-rad:hover { background: #faf8f3; }
+    .m-lista { list-style: none; margin: 0; padding: 0; position: relative; border-top: 1px solid rgba(11,26,45,.12); }
+    .m-rad { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 14px; background: transparent; padding: 14px 16px; border-bottom: 1px solid rgba(11,26,45,.12); text-decoration: none; color: var(--navy); transition: background .2s; }
+    .m-rad:hover { background: rgba(11,26,45,.04); }
     .m-datum { text-align: center; line-height: 1; }
     .m-datum b { display: block; font: 700 26px/1 'Cormorant Garamond', serif; }
     .m-datum span { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; }
     .m-mitt { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .m-mitt > div { min-width: 0; }
     .m-mitt img { width: 32px; height: 32px; flex: none; object-fit: contain; }
-    .m-mitt .n { font-weight: 600; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-mitt .n { font-weight: 600; font-size: 16px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+    .m-mitt .s { margin-top: 2px; }
+    @media (max-width: 559px) { .m-rad { grid-template-columns: 44px 1fr auto; gap: 10px; padding: 14px 8px; } .m-mitt { gap: 10px; } .m-arena { display: none; } }
     .m-mitt .s { font-size: 12px; color: #8a929b; }
     .m-hoger { display: flex; align-items: center; gap: 12px; }
     .m-res { font: 700 22px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; white-space: nowrap; }
@@ -160,9 +165,12 @@
   <!-- LISTA -->
   <section id="lista">
     <div class="m-top">
+      <div class="tb mork"><a class="tillbaka" href="./index.html">Startsidan</a></div>
+      <div class="m-in">
       <p class="k" id="m-kicker">Matcher</p>
       <h2>Matcher &amp; referat</h2>
       <p class="sum" id="m-sum"></p>
+      </div>
     </div>
     <div class="m-wrap"><div class="m-ar" id="m-ar"></div><ul class="m-lista" id="m-lista"></ul></div>
   </section>
@@ -208,7 +216,7 @@ Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
       const dt = new Date(x.datum); const har = REFERAT[x.id];
       return `<li><a class="m-rad${har ? " har-ref" : ""}" href="${spelad ? "#" + x.id : "javascript:void 0"}">
         <div class="m-datum"><b>${dt.getDate()}</b><span>${MAN[dt.getMonth()]}</span></div>
-        <div class="m-mitt"><img src="${x.logga}" alt=""><div><div class="n">${x.hemma ? "" : "@ "}${x.motstandare}</div><div class="s">${x.hemma ? "Hemma" : "Borta"} · ${x.tid} · ${x.arena}</div></div></div>
+        <div class="m-mitt"><img src="${x.logga}" alt=""><div><div class="n">${x.hemma ? "" : "@ "}${x.motstandare}</div><div class="s">${x.hemma ? "Hemma" : "Borta"} · ${x.tid}<span class="m-arena"> · ${x.arena}</span></div></div></div>
         <div class="m-hoger">${spelad ? `<span class="m-res">${vi} – ${dom}</span><span class="m-utf ${u}">${u}</span>` : `<span class="m-res" style="font-size:15px;color:#8a929b">${x.tid}</span>`}</div>
         ${har ? `<span class="m-ref">Läs referat</span>` : ""}
       </a></li>`;

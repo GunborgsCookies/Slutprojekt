@@ -539,6 +539,7 @@
     <canvas id="dela-bild" width="1200" height="630"></canvas>
     <p class="delark__text" id="dela-text"></p>
     <button type="button" class="knapp hel" id="dela-dela">Dela bild och text</button>
+    <div class="hjalp" style="margin-top:6px">Länken följer bara med när du kopierar texten.</div>
     <div class="delark__rad"><button type="button" class="knapp sek" id="dela-kopiera">Kopiera text</button><a class="knapp sek" id="dela-spara" download="fiumelago-match.png">Spara bild</a></div>
   </div>
 </div>
@@ -842,8 +843,8 @@ const delaFakta = m => {
   return { nar, vi, dom };
 };
 function delaText() {
-  const m = DELA_M, f = delaFakta(m), lag = m.hemma ? `Fiumelago – ${m.motstandare}` : `${m.motstandare} – Fiumelago`;
-  if (DELA_LAGE === "res") return { text: `${m.hemma ? `Fiumelago ${f.vi}–${f.dom} ${m.motstandare}` : `${m.motstandare} ${f.dom}–${f.vi} Fiumelago`}\n${f.nar} · ${m.arena}`, url: `https://fiumelago.se/matcher.html#${m.id}` };
+  const m = DELA_M, f = delaFakta(m), lag = `Fiumelago – ${m.motstandare}`;   // vi står alltid först
+  if (DELA_LAGE === "res") return { text: `Fiumelago ${f.vi}–${f.dom} ${m.motstandare}\n${f.nar} · ${m.arena}`, url: `https://fiumelago.se/matcher.html#${m.id}` };
   return { text: `${lag}\n${f.nar} · ${m.arena}\nTumme upp om du spelar!`, url: "https://fiumelago.se/" };
 }
 async function ritaDela() {
@@ -854,19 +855,20 @@ async function ritaDela() {
   x.fillStyle = g; x.fillRect(0, 0, W, H);
   x.strokeStyle = "rgba(166,143,85,.35)"; x.lineWidth = 2; x.strokeRect(28, 28, W - 56, H - 56);
   const res = DELA_LAGE === "res";
-  x.textAlign = "center"; x.fillStyle = "#d9c48c"; x.font = "700 22px 'Source Sans Pro', sans-serif";
-  x.letterSpacing = "8px"; x.fillText(res ? "SLUTRESULTAT" : "MATCHDAG", W / 2 + 4, 120); x.letterSpacing = "0px";
+  const idag = new Date(); const arIdag = m.datum === `${idag.getFullYear()}-${String(idag.getMonth() + 1).padStart(2, "0")}-${String(idag.getDate()).padStart(2, "0")}`;
+  x.textAlign = "center"; x.fillStyle = "#d9c48c"; x.font = "700 34px 'Source Sans Pro', sans-serif";
+  x.letterSpacing = "10px"; x.fillText(res ? "SLUTRESULTAT" : arIdag ? "MATCHDAG" : "NÄSTA MATCH", W / 2 + 5, 125); x.letterSpacing = "0px";
   const [oss, dem] = await Promise.all([laddaBild("./assets/fiumelago_logotyp.png"), laddaBild(m.logga || "./assets/icons/fiumelago.png")]);
   const logga = (img, cx) => { if (!img) return; const s = Math.min(190 / img.width, 190 / img.height); x.drawImage(img, cx - img.width * s / 2, 300 - img.height * s / 2, img.width * s, img.height * s); };
-  const [vanster, hoger] = m.hemma ? [oss, dem] : [dem, oss];
+  const [vanster, hoger] = [oss, dem];
   logga(vanster, W / 2 - 300); logga(hoger, W / 2 + 300);
   x.fillStyle = res ? "#fff" : "#A68F55"; x.font = res ? "700 130px 'Cormorant Garamond', serif" : "600 70px 'Cormorant Garamond', serif";
-  const [a, b] = m.hemma ? [f.vi, f.dom] : [f.dom, f.vi];
+  const [a, b] = [f.vi, f.dom];
   x.fillText(res ? `${a}–${b}` : "mot", W / 2, res ? 345 : 322);
-  x.fillStyle = "#fff"; x.font = "600 40px 'Cormorant Garamond', serif";
-  x.fillText(m.hemma ? `Fiumelago – ${m.motstandare}` : `${m.motstandare} – Fiumelago`, W / 2, 470, W - 140);
-  x.fillStyle = "rgba(255,255,255,.75)"; x.font = "400 26px 'Source Sans Pro', sans-serif";
-  x.fillText(`${f.nar} · ${m.arena}`, W / 2, 515, W - 140);
+  x.fillStyle = "#fff"; x.font = "600 50px 'Cormorant Garamond', serif";
+  x.fillText(`Fiumelago – ${m.motstandare}`, W / 2, 470, W - 140);
+  x.fillStyle = "rgba(255,255,255,.8)"; x.font = "400 32px 'Source Sans Pro', sans-serif";
+  x.fillText(`${f.nar} · ${m.arena}`, W / 2, 525, W - 140);
   x.fillStyle = "rgba(255,255,255,.45)"; x.font = "600 18px 'Cormorant Garamond', serif"; x.letterSpacing = "6px";
   x.fillText("FIUMELAGO.SE", W / 2 + 3, 572); x.letterSpacing = "0px";
   const t = delaText(); $("dela-text").textContent = `${t.text}\n${t.url}`;
@@ -888,7 +890,7 @@ $("dela-dela").onclick = async () => {
   try {
     const blob = await new Promise(ok => $("dela-bild").toBlob(ok, "image/png"));
     const fil = new File([blob], "fiumelago-match.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [fil] })) { await navigator.share({ files: [fil], text: `${t.text}\n${t.url}` }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [fil] })) { await navigator.share({ files: [fil], text: t.text }); return; }
     if (navigator.share) { await navigator.share({ text: t.text, url: t.url }); return; }
   } catch (err) { if (err && err.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(`${t.text}\n${t.url}`); toast("Texten kopierad – spara bilden och skicka båda i Messenger"); } catch { toast("Spara bilden och kopiera texten ovan", "err"); }

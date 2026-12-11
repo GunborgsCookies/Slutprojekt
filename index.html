@@ -1508,5 +1508,44 @@
     rita();
   })();
 </script>
+<script>
+  // Hamna rätt när man kommer till startsidan via en länk med #sektion (t.ex. "← Trophy Room") eller med bakåtknappen.
+  // Sidan fyller på innehåll efter hand (matcher, nyheter, bilder), så målet flyttar sig – vi håller kvar det tills det slutat röra sig
+  // eller tills besökaren själv börjar scrolla.
+  (function () {
+    const MENY = 100;
+    const nav = (performance.getEntriesByType("navigation") || [])[0];
+    const bakat = nav && nav.type === "back_forward";
+    let mal = null, onskadTopp = null;
+    if (bakat) {
+      try { const s = JSON.parse(sessionStorage.getItem("fiume-scroll") || "null"); if (s) { mal = document.getElementById(s.id); onskadTopp = s.off; } } catch (e) {}
+    }
+    if (!mal && location.hash.length > 1) { try { mal = document.querySelector(decodeURIComponent(location.hash)); } catch (e) {} }
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+    // Spara var man är när man lämnar sidan, som en sektion + avstånd (tål att sidan laddar in i en annan takt nästa gång)
+    addEventListener("pagehide", () => {
+      const kandidater = [...document.querySelectorAll("section[id], #historia, #trophy-room, #lagbilder, #hof, #tidslinje, #filmen")];
+      let bast = null;
+      kandidater.forEach(el => { const t = el.getBoundingClientRect().top; if (t <= MENY + 40 && (!bast || t > bast.t)) bast = { el, t }; });
+      try { sessionStorage.setItem("fiume-scroll", JSON.stringify(bast && bast.el.id ? { id: bast.el.id, off: Math.round(bast.t) } : null)); } catch (e) {}
+    });
+
+    if (!mal) return;
+    let stopp = false;
+    const sluta = () => { stopp = true; };
+    ["wheel", "touchstart", "keydown", "mousedown"].forEach(t => addEventListener(t, sluta, { once: true, passive: true }));
+    const fixa = () => {
+      if (stopp) return;
+      if (onskadTopp !== null) scrollBy({ top: mal.getBoundingClientRect().top - onskadTopp, behavior: "instant" });
+      else mal.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    const ro = new ResizeObserver(fixa);
+    ro.observe(document.body);
+    fixa();
+    addEventListener("load", () => setTimeout(fixa, 60));
+    setTimeout(() => { stopp = true; ro.disconnect(); }, 8000);
+  })();
+</script>
 </body>
 </html>

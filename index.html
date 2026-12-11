@@ -758,7 +758,7 @@
 <div id="historia">
   <!-- MOBIL -->
   <div
-    class="block md:hidden relative w-full h-[180px] mt-[60px] overflow-hidden">
+    class="plx block md:hidden relative w-full mt-[60px] overflow-hidden" style="height:230px">
     <img loading="lazy" decoding="async"
       src="./assets/fiume2.webp"
       class="w-full h-full object-cover object-[center_35%]"
@@ -1159,7 +1159,7 @@
 
   <!-- MOBIL -->
   <div
-    class="block md:hidden relative w-full h-[200px] mt-[60px] overflow-hidden">
+    class="plx block md:hidden relative w-full mt-[60px] overflow-hidden" style="height:230px">
     <img loading="lazy" decoding="async" src="./assets/Trophyroom.webp" class="w-full h-full object-cover object-top" />
     <div class="absolute inset-0 bg-gradient-to-br from-[#1F2E47]/70 via-[#1F2E47]/70 to-[#1F2E47]/70"></div>
   </div>
@@ -1467,5 +1467,40 @@
   });
 </script>
 
-  </body>
+  
+<!-- Mobil: parallax på bildbanden och lugnare avstånd mellan sektionerna -->
+<style>
+  .plx img { position: absolute; left: 0; top: -22%; height: 144% !important; will-change: transform; }
+  @media (max-width: 767px) {
+    section.pt-\[100px\], section.pt-\[90px\] { padding-top: 56px !important; }
+    section.pt-\[80px\] { padding-top: 48px !important; }
+    section.pb-\[100px\] { padding-bottom: 56px !important; }
+    section.pb-\[80px\] { padding-bottom: 48px !important; }
+    #historia > div, #trophy-room > div { margin-top: 0 !important; }
+    section h2.text-\[40px\] { margin-bottom: 28px !important; }
+  }
+</style>
+<script>
+  (function () {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const band = [...document.querySelectorAll(".plx")];
+    if (!band.length) return;
+    let kort = false;
+    const rita = () => {
+      kort = false;
+      const vh = innerHeight;
+      band.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1 när bandet passerar skärmen
+        const y = Math.max(-1, Math.min(1, p)) * r.height * 0.22;
+        el.querySelector("img").style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
+      });
+    };
+    addEventListener("scroll", () => { if (!kort) { kort = true; requestAnimationFrame(rita); } }, { passive: true });
+    addEventListener("resize", rita);
+    rita();
+  })();
+</script>
+</body>
 </html>

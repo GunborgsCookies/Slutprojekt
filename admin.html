@@ -54,6 +54,13 @@
 
     /* matchlista */
     .filter { display: flex; gap: 6px; margin: 0 0 14px; }
+    #vy-hero.sida { max-width: 1160px; }
+    #vy-hero > :not(.h-verktyg):not(.h-ram):not(h1):not(.under):not(#h-notis) { max-width: 640px; }
+    .h-verktyg { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .h-verktyg .filter { margin: 0; }
+    .h-ram { position: relative; overflow: hidden; background: #0A121A; border: 1px solid #c9ccd1; }
+    .h-ram iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: #0A121A; }
+    .h-ram.mobil { margin: 0 auto; border: 8px solid #0A121A; border-radius: 22px; }
     .filter button { background: none; border: 1px solid #c9ccd1; padding: 7px 12px; font-size: 13px; cursor: pointer; }
     .filter button.vald { background: var(--navy); border-color: var(--navy); color: #fff; }
     .lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -143,7 +150,8 @@
     .ny-kort p { margin: 0 0 10px; font-size: 13px; line-height: 1.5; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
     .ny-kort span { font-size: 13px; }
     .forhand-etikett { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a929b; text-align: center; margin: 0 0 8px; }
-    @media (max-width: 420px) { .flikar button { padding: 14px 4px; letter-spacing: .06em; font-size: 12px; } }
+    @media (max-width: 560px) { .flikar button { flex: 1 1 auto; min-width: 0; padding: 14px 2px; letter-spacing: .04em; font-size: 12px; } }
+    @media (max-width: 380px) { .flikar button { font-size: 11px; letter-spacing: 0; } }
     .sp-topp { display: flex; gap: 16px; align-items: center; margin-bottom: 8px; }
     .sp-foto { width: 84px; height: 84px; border-radius: 50%; background: #dfe2e6 center 20%/cover; flex: none; display: grid; place-items: center; font: 700 30px/1 'Cormorant Garamond', serif; color: #8a929b; }
     .sp-topp h1 { margin: 0; }
@@ -320,6 +328,7 @@
   <button data-v="vy-matcher">Matcher</button>
   <button data-v="vy-spelare">Spelare</button>
   <button data-v="vy-nyheter">Nyheter</button>
+  <button data-v="vy-hero">Hero</button>
 </nav>
 
 <!-- 2. MATCHLISTA -->
@@ -353,6 +362,35 @@
   <p class="under">Korten på startsidan, i samma ordning. Tryck på en nyhet för att ändra den. Pilarna flyttar den.</p>
   <ul class="lista" id="ny-lista"></ul>
   <button class="knapp sek hel" id="ny-ny" style="margin-top:16px">+ Ny nyhet</button>
+</main>
+
+<!-- 2g. HERO -->
+<main class="sida dold" id="vy-hero">
+  <h1>Hero</h1>
+  <p class="under">Tryck på en text med prickad ram och skriv direkt i heron. Nästa match, resultat och tabell fylls i av sig själv.</p>
+  <div class="h-verktyg">
+    <div class="filter" id="h-visa"><button data-visa="nasta">Nästa match</button><button data-visa="slut">Säsongen slut</button></div>
+    <div class="filter" id="h-skarm"><button data-s="dator" class="vald">Dator</button><button data-s="mobil">Mobil</button></div>
+  </div>
+  <div class="h-ram" id="h-ram"><iframe id="h-frame" title="Startsidans hero – redigera" loading="lazy"></iframe></div>
+  <p class="hjalp" id="h-notis" style="margin:8px 0 0"></p>
+
+  <h2 class="sektion">Meddelande</h2>
+  <p class="hjalp" style="margin:-4px 0 12px">Visas överst i heron, till exempel när en match är inställd. Välj typ – sen kan du skriva texten här eller direkt i heron.</p>
+  <div class="filter" id="h-typ"><button data-t="info" class="vald">Info</button><button data-t="installd">Matchen inställd</button><button data-t="andrat">Ändrad tid/plan</button></div>
+  <div class="falt"><label for="h-mtext">Text</label><input id="h-mtext" placeholder="T.ex. Kvällens match är inställd p.g.a. snö" maxlength="140" /></div>
+  <div class="falt"><label for="h-mtill">Visas till och med</label><input id="h-mtill" type="date" />
+    <div class="hjalp">Försvinner av sig själv efter det datumet. Lämna tomt så ligger det kvar tills du tar bort det.</div></div>
+  <button class="knapp sek" id="h-mbort" type="button">Ta bort meddelandet</button>
+
+  <h2 class="sektion">Övrigt</h2>
+  <label class="kryss"><input type="checkbox" id="h-jul" /> Visa julhälsning när säsongen är slut (bara 1 december – 6 januari)</label>
+  <p class="hjalp" style="margin:4px 0 12px">Skriver du säsongens år i texterna byts det automatiskt till rätt år nästa säsong.</p>
+  <button class="knapp sek" id="h-aterstall" type="button">Återställ standardtexterna</button>
+
+  <h2 class="sektion">Utseende</h2>
+  <div class="falt"><label for="f-hero">Startsidans hero</label><select id="f-hero"><option value="">Original (den du byggde)</option><option value="ny">Ny</option></select>
+    <div class="hjalp">Texterna och meddelandet ovan syns bara med den nya heron.</div></div>
 </main>
 
 <!-- 2f. EN NYHET -->
@@ -459,7 +497,6 @@
   <div class="sasongrad">
     <div class="filter" id="ar-filter"></div>
     <div class="falt" style="margin:0;min-width:150px"><label for="f-division">Division</label><input id="f-division" placeholder="Division 3" /></div>
-    <div class="falt" style="margin:0;min-width:170px"><label for="f-hero">Startsidans hero</label><select id="f-hero"><option value="">Original</option><option value="ny">Ny (test)</option></select></div>
   </div>
   <div class="korpen-ruta">
     <div class="falt" style="margin:0;flex:1;min-width:200px"><label for="f-korpen">Serien hos Korpen</label><input id="f-korpen" placeholder="Klistra in länken, t.ex. korpenstockholm.zoezi.se/serie/8368" /></div>
@@ -565,6 +602,7 @@
 
 <div class="fot dold" id="fot-nyhet"><div class="in"><span class="spar" id="ny-osparat"></span><button class="knapp" id="ny-spara" style="flex:0 0 auto">Spara nyhet</button></div></div>
 
+<div class="fot dold" id="fot-hero"><div class="in"><span class="spar" id="h-osparat">Inga ändringar</span><button class="knapp" id="h-spara" style="flex:0 0 auto">Spara hero</button></div></div>
 <div class="fot dold" id="fot-nyheter"><div class="in"><span class="spar">Ny ordning – inte sparad</span><button class="knapp" id="ny-spara-ordning" style="flex:0 0 auto">Spara ordning</button></div></div>
 
 <div class="fot dold" id="fot-protokoll"><div class="in"><span class="spar" id="p-osparat"></span><button class="knapp" id="p-spara" style="flex:0 0 auto">Spara protokoll</button></div></div>
@@ -682,14 +720,15 @@ async function laddaAllt() {
 
 /* ================== VYER ================== */
 function visaVy(v) {
-  ["vy-login", "vy-lista", "vy-matcher", "vy-editor", "vy-spelare", "vy-spelarkort", "vy-protokoll", "vy-nyheter", "vy-nyhet"].forEach(id => $(id).classList.toggle("dold", id !== v));
+  ["vy-login", "vy-lista", "vy-matcher", "vy-editor", "vy-spelare", "vy-spelarkort", "vy-protokoll", "vy-nyheter", "vy-nyhet", "vy-hero"].forEach(id => $(id).classList.toggle("dold", id !== v));
   $("fot-spelare").classList.toggle("dold", v !== "vy-spelarkort");
   $("fot-protokoll").classList.toggle("dold", v !== "vy-protokoll");
   $("fot").classList.toggle("dold", v !== "vy-editor");
   $("fot-matcher").classList.toggle("dold", v !== "vy-matcher");
   $("fot-nyhet").classList.toggle("dold", v !== "vy-nyhet");
+  $("fot-hero").classList.toggle("dold", v !== "vy-hero");
   $("fot-nyheter").classList.toggle("dold", v !== "vy-nyheter" || !NY_ORDNING_ANDRAD);
-  $("flikar").classList.toggle("dold", !["vy-lista", "vy-matcher", "vy-spelare", "vy-nyheter"].includes(v));
+  $("flikar").classList.toggle("dold", !["vy-lista", "vy-matcher", "vy-spelare", "vy-nyheter", "vy-hero"].includes(v));
   [...$("flikar").children].forEach(b => b.classList.toggle("vald", b.dataset.v === v));
   $("logga-ut").classList.toggle("dold", v === "vy-login");
   scrollTo(0, 0);
@@ -795,7 +834,7 @@ function sattLogga(lag, url) {
 
 /* ================== MATCHER ================== */
 const arAv = m => m.datum.slice(0, 4);
-function markeraAndrat() { ANDRAT = true; $("m-osparat").textContent = "Osparade ändringar"; $("m-osparat").style.color = "var(--gold-d)"; }
+function markeraAndrat() { ANDRAT = true; ["m-osparat", "h-osparat"].forEach(id => { $(id).textContent = "Osparade ändringar"; $(id).style.color = "var(--gold-d)"; }); }
 function ritaMatcher() {
   const aktiv = String(DATA.aktivSasong || "");
   const ar = [...new Set([...DATA.matcher.map(arAv), ...(DATA.sasonger || []).map(String), aktiv].filter(Boolean))].sort().reverse();
@@ -840,7 +879,7 @@ $("ar-filter").onclick = e => {
   }
   VALT_AR = b.dataset.ar; ritaMatcher();
 };
-$("f-hero").onchange = () => { if ($("f-hero").value) DATA.heroStil = $("f-hero").value; else delete DATA.heroStil; markeraAndrat(); toast("Tryck Spara matcher – sen byts heron på startsidan"); };
+$("f-hero").onchange = () => { if ($("f-hero").value) DATA.heroStil = $("f-hero").value; else delete DATA.heroStil; markeraAndrat(); if (!$("vy-hero").classList.contains("dold")) ritaHero(); toast("Tryck Spara hero – sen byts heron på startsidan"); };
 $("f-korpen").oninput = () => { DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() }; if (!$("f-korpen").value.trim()) delete DATA.korpen[VALT_AR]; markeraAndrat(); };
 $("korpen-hamta").onclick = async () => {
   const id = Korpen.serieId($("f-korpen").value); if (!id) return toast("Klistra in länken till serien först", "err");
@@ -1025,12 +1064,76 @@ $("m-spara").onclick = async () => {
     const svar = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(ut, null, 2)), DATA_SHA, "Uppdatera matcher och resultat");
     DATA_SHA = svar.content.sha; DATA = ut; ANDRAT = false;
     MATCHER = DATA.matcher.filter(x => x.spelad).sort((a, b) => b.datum.localeCompare(a.datum));
-    $("m-osparat").textContent = "Sparat"; $("m-osparat").style.color = "";
-    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut."); ritaMatcher();
+    ["m-osparat", "h-osparat"].forEach(id => { $(id).textContent = "Sparat"; $(id).style.color = ""; });
+    toast(DEMO ? "Demo – inget sparades" : "Sparat! Syns på sajten om någon minut."); ritaMatcher(); if (!$("vy-hero").classList.contains("dold")) ritaHero();
   } catch (e) { toast(e.status === 409 ? "Filen ändrades av någon annan – ladda om sidan" : "Det gick inte att spara", "err"); }
   finally { k.disabled = false; k.textContent = "Spara matcher"; }
 };
-$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else if (b.dataset.v === "vy-nyheter") { visaVy("vy-nyheter"); return ritaNyheter(); } else ritaLista(); visaVy(b.dataset.v); };
+/* ================== HERO ================== */
+// Heron visas på riktigt i en iframe (index.html?redigera). Texterna skrivs direkt i den, och ändringarna skickas hit.
+const HERO_STD = { kicker: "Säsongen {år} är avslutad", rubrik: "Stort tack för säsongen!", text: "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.", slutrad: "Vi ses igen våren {nästa}!", jul: true, julText: "Vi önskar er alla en riktigt god jul och ett gott nytt år!" };
+const HERO_FORSLAG = { info: "", installd: "Kvällens match är inställd.", andrat: "Ny tid för matchen – se Alla matcher." };
+let H_VISA = null, H_SKARM = "dator", H_LADDAD = false;
+function heroData() { DATA.hero = DATA.hero || {}; DATA.hero.slut = { ...HERO_STD, ...(DATA.hero.slut || {}) }; DATA.hero.meddelande = DATA.hero.meddelande || {}; return DATA.hero; }
+function heroLage() {
+  const ar = String(DATA.aktivSasong || ""), idag = new Date(); idag.setHours(0, 0, 0, 0);
+  return (DATA.matcher || []).some(m => m.datum.startsWith(ar) && !m.spelad && new Date(m.datum + "T00:00") >= idag) ? "nasta" : "slut";
+}
+function heroSkicka() { const f = $("h-frame"); if (H_LADDAD && f.contentWindow) f.contentWindow.postMessage({ typ: "hero-visa", hero: heroData(), visa: H_VISA }, location.origin); }
+function heroSkala() {
+  const ram = $("h-ram"), f = $("h-frame"), mobil = H_SKARM === "mobil";
+  const W = mobil ? 390 : 1280, Hh = mobil ? 780 : 760;
+  ram.classList.toggle("mobil", mobil); ram.style.width = mobil ? "406px" : ""; ram.style.maxWidth = "100%";
+  const s = Math.min(1, (ram.clientWidth || W) / W);
+  f.style.width = W + "px"; f.style.height = Hh + "px"; f.style.transform = `scale(${s})`; ram.style.height = Math.round(Hh * s) + "px";
+}
+function ritaHero() {
+  const H = heroData(), M = H.meddelande;
+  if (!H_VISA) H_VISA = heroLage();
+  $("f-hero").value = DATA.heroStil || "";
+  [...$("h-visa").children].forEach(b => b.classList.toggle("vald", b.dataset.visa === H_VISA));
+  [...$("h-skarm").children].forEach(b => b.classList.toggle("vald", b.dataset.s === H_SKARM));
+  [...$("h-typ").children].forEach(b => b.classList.toggle("vald", b.dataset.t === (M.typ || "info")));
+  $("h-mtext").value = M.text || ""; $("h-mtill").value = M.till || "";
+  $("h-jul").checked = H.slut.jul !== false;
+  const idag = new Date(); idag.setHours(0, 0, 0, 0);
+  $("h-notis").textContent = DATA.heroStil !== "ny" ? "Obs: startsidan visar originalheron just nu. Välj Ny under Utseende för att det här ska synas på sajten."
+    : M.text && M.till && new Date(M.till + "T00:00") < idag ? "Meddelandet har gått ut och syns inte längre på sajten." : "";
+  const f = $("h-frame");
+  if (!f.getAttribute("src")) { H_LADDAD = false; f.src = "./index.html?redigera"; }
+  heroSkala(); heroSkicka();
+}
+addEventListener("message", e => {
+  if (e.origin !== location.origin) return;
+  const m = e.data || {};
+  if (m.typ === "hero-redo") { H_LADDAD = true; heroSkicka(); }
+  if (m.typ === "hero-andring") {
+    const H = heroData(), [del, falt] = m.nyckel.split(".");
+    let v = m.varde;
+    if (del === "slut") { const ar = String(DATA.aktivSasong || ""); if (ar) v = v.split(String(Number(ar) + 1)).join("{nästa}").split(ar).join("{år}"); }
+    if (del === "slut" || del === "meddelande") H[del][falt] = v;
+    if (del === "meddelande") $("h-mtext").value = v;
+    markeraAndrat();
+  }
+});
+addEventListener("resize", () => { if (!$("vy-hero").classList.contains("dold")) heroSkala(); });
+$("h-visa").onclick = e => { const b = e.target.closest("button"); if (!b) return; H_VISA = b.dataset.visa; ritaHero(); };
+$("h-skarm").onclick = e => { const b = e.target.closest("button"); if (!b) return; H_SKARM = b.dataset.s; ritaHero(); };
+$("h-typ").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return; const M = heroData().meddelande, gammal = M.typ || "info";
+  M.typ = b.dataset.t;
+  if (!M.text || M.text === HERO_FORSLAG[gammal]) M.text = HERO_FORSLAG[M.typ];
+  if (M.typ === "installd" && !M.till) { const d = new Date(); M.till = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+  if (M.typ === "installd") H_VISA = "nasta";
+  ritaHero(); markeraAndrat();
+};
+$("h-mtext").oninput = () => { const M = heroData().meddelande; M.text = $("h-mtext").value; if (!M.typ) M.typ = "info"; heroSkicka(); markeraAndrat(); };
+$("h-mtill").onchange = () => { const M = heroData().meddelande; if ($("h-mtill").value) M.till = $("h-mtill").value; else delete M.till; ritaHero(); markeraAndrat(); };
+$("h-mbort").onclick = () => { heroData().meddelande = {}; ritaHero(); markeraAndrat(); };
+$("h-jul").onchange = () => { heroData().slut.jul = $("h-jul").checked; heroSkicka(); markeraAndrat(); };
+$("h-aterstall").onclick = () => { heroData().slut = { ...HERO_STD }; ritaHero(); markeraAndrat(); toast("Standardtexterna är tillbaka – tryck Spara hero"); };
+$("h-spara").onclick = () => $("m-spara").onclick();
+$("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else if (b.dataset.v === "vy-nyheter") { visaVy("vy-nyheter"); return ritaNyheter(); } else if (b.dataset.v === "vy-hero") { visaVy("vy-hero"); return ritaHero(); } else ritaLista(); visaVy(b.dataset.v); };
 
 /* ================== MATCHPROTOKOLL ================== */
 let P_MATCH = null, P = null;

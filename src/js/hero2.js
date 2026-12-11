@@ -41,7 +41,10 @@
       #hero .h2-rad img { width: clamp(40px, 4.6vw, 60px); height: clamp(40px, 4.6vw, 60px); object-fit: contain; flex: none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
       #hero .h2-mot { font: italic 500 clamp(22px, 2.4vw, 30px)/1 'Cormorant Garamond', serif; color: #A68F55; padding-left: calc(clamp(40px, 4.6vw, 60px) + 18px); }
       #hero .h2-rub { margin: 18px 0 0; font: 600 clamp(42px, 5.6vw, 72px)/1 'Cormorant Garamond', serif; text-transform: uppercase; }
-      #hero .h2-jul { margin-top: 14px; font: italic 500 clamp(24px, 2.6vw, 34px)/1.1 'Cormorant Garamond', serif; color: #d9c48c; }
+      #hero .h2-rub-tack { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.02; max-width: 12em; }
+      #hero .h2-text { margin: 22px 0 0; max-width: 32em; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.82); }
+      #hero .h2-text b { color: #fff; font-weight: 600; }
+      #hero .h2-jul { margin-top: 16px; max-width: 18em; font: italic 500 clamp(22px, 2.3vw, 30px)/1.2 'Cormorant Garamond', serif; color: #d9c48c; }
       #hero .h2-info { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 18px; line-height: 1.3; color: rgba(255,255,255,.85); }
       #hero .h2-info b { font-weight: 600; color: #fff; }
       #hero .h2-knappar { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
@@ -124,8 +127,9 @@
       // Julhälsning syns 1 december – 6 januari
       const jul = (idag.getMonth() === 11) || (idag.getMonth() === 0 && idag.getDate() <= 6);
       const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
-      vanster = `<div class="h2-kick"><i></i>Säsongen är slut</div><div class="h2-rub">Tack för ${esc(ar)}</div>${jul ? `<div class="h2-jul">God jul och gott nytt år!</div>` : ""}
-        <div class="h2-info"><span>${ar ? "Säsong " + (Number(ar) + 1) : "Nästa säsong"} drar igång till våren.</span></div>${knappar}`;
+      const nastaAr = ar ? Number(ar) + 1 : "";
+      vanster = `<div class="h2-kick"><i></i>Säsongen ${esc(ar)} är avslutad</div><div class="h2-rub h2-rub-tack">Stort tack för säsongen!</div>${jul ? `<div class="h2-jul">Vi önskar er alla en riktigt god jul och ett gott nytt år!</div>` : ""}
+        <p class="h2-text">Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong. <b>Vi ses igen våren ${nastaAr}!</b></p>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
     const form = spelade.slice(-5).reverse().map(m => {

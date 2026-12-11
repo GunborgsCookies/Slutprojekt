@@ -58,7 +58,7 @@
   <script src="./src/js/spelare.js?v=3" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
-  <script src="./src/js/aretsspelare.js?v=2" defer></script>
+  <script src="./src/js/aretsspelare.js?v=3" defer></script>
   <script src="./src/js/spelarlank.js?v=3" defer></script>
 </head>
 
@@ -1470,6 +1470,12 @@
   
 <!-- Mobil: parallax på bildbanden och lugnare avstånd mellan sektionerna -->
 <style>
+  /* Menylänkarna: hamna precis under den fasta menyn (100 px) i stället för bakom den */
+  html { scroll-padding-top: 100px; }
+  @media (min-width: 768px) { #nyheter, #kontakt { scroll-margin-top: -40px; } }
+  /* Laget: spelarkarusellen ska ligga kant i kant med menyn – hoppa förbi sektionens luft ovanför */
+  #laget { scroll-margin-top: -56px; }
+  @media (min-width: 768px) { #laget { scroll-margin-top: -100px; } }
   .plx img { position: absolute; left: 0; top: -22%; height: 144% !important; will-change: transform; }
   @media (max-width: 767px) {
     section.pt-\[100px\], section.pt-\[90px\] { padding-top: 56px !important; }

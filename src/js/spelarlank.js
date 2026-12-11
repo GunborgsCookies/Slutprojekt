@@ -9,7 +9,12 @@ document.addEventListener('karusell-klar', () => {
   // Klick på spelarbilden
   document.querySelectorAll('.player-img').forEach(img => {
     img.style.cursor = 'pointer';
-    img.addEventListener('click', () => { if (img.closest('.swiper-slide-active')) till(img.dataset.player); });
+    img.addEventListener('click', () => {
+      const sw = document.querySelector('.laget-swiper');
+      const aktiv = sw && sw.querySelector('.swiper-slide-active');
+      // tryck på den tröja som står i mitten öppnar profilen (eller vilken som helst om karusellen inte kommit igång)
+      if (!aktiv || img.closest('.swiper-slide-active')) till(img.dataset.player);
+    });
   });
 
   // Klick på namnet i den blå raden under karusellen

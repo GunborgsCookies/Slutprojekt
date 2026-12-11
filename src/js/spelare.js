@@ -1,5 +1,13 @@
 // Lagkarusellen på startsidan. Startar när karusell.js har byggt spelarna.
 document.addEventListener("karusell-klar", () => {
+  // Sidan laddar ibland så snabbt att spelarna är klara innan Swiper-biblioteket hunnit laddas – vänta in det
+  let forsok = 0;
+  const vanta = () => { if (window.Swiper) starta(); else if (forsok++ < 100) setTimeout(vanta, 50); };
+  vanta();
+});
+
+function starta() {
+  if (starta.klar) return; starta.klar = true;
   const namnEl = document.getElementById("player-name");
   const posEl = document.getElementById("player-position");
   const visa = sw => {
@@ -22,4 +30,4 @@ document.addEventListener("karusell-klar", () => {
   });
   document.querySelector(".custom-prev").addEventListener("click", () => lagetSwiper.slidePrev());
   document.querySelector(".custom-next").addEventListener("click", () => lagetSwiper.slideNext());
-});
+}

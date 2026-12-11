@@ -96,8 +96,8 @@
     const in_ = () => { inne = true; pust = performance.now(); };
     fig.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") in_(); });
     fig.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") inne = false; });
-    fig.addEventListener("click", e => {                   // mobil: första trycket blåser, andra öppnar profilen
-      if (fig._touch && !inne) { e.preventDefault(); in_(); clearTimeout(fig._t); fig._t = setTimeout(() => inne = false, 3500); }
+    fig.addEventListener("click", e => {                   // mobil: trycket blåser till tröjan och öppnar sen profilen direkt
+      if (fig._touch && !stilla) { e.preventDefault(); in_(); setTimeout(() => { location.href = fig.href; }, 350); }
     });
     fig.addEventListener("pointerdown", e => { fig._touch = e.pointerType !== "mouse"; });
     fig.addEventListener("focus", in_); fig.addEventListener("blur", () => inne = false);

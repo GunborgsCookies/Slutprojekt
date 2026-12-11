@@ -40,14 +40,15 @@
     .p-hero { position: relative; overflow: hidden; color: #fff; background: linear-gradient(135deg, var(--blue1) 0%, var(--blue2) 50%, var(--navy) 100%); }
     .p-hero__num { position: absolute; right: -2vw; bottom: -6vw; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 62vw; line-height: .8; color: rgba(255,255,255,.05); pointer-events: none; user-select: none; }
     .p-hero__watermark { position: absolute; left: 0; right: 0; top: 30px; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 700; text-transform: uppercase; font-size: 15vw; line-height: .9; color: rgba(255,255,255,.035); white-space: nowrap; pointer-events: none; }
-    /* Klubbmärket som en långsamt snurrande 3D-sköld i bakgrunden (två sidor + kant) */
-    .p-hero__skold { position: absolute; left: 50%; top: 56px; width: min(300px, 64vw); aspect-ratio: 596 / 676; transform: translateX(-50%); perspective: 1400px; pointer-events: none; opacity: .22; }
-    .skold-rot { position: absolute; inset: 0; transform-style: preserve-3d; animation: skoldSnurr 22s linear infinite; }
+    /* Klubbmärket som ett litet snurrande 3D-sigill i hörnet av tröjramen (två sidor + kant) */
+    .p-sigill { position: absolute; top: -34px; right: -30px; width: 74px; aspect-ratio: 596 / 676; perspective: 900px; pointer-events: none; z-index: 3; filter: drop-shadow(0 8px 14px rgba(0,0,0,.55)); }
+    @media (min-width: 768px) { .p-sigill { width: 88px; top: -40px; right: -36px; } }
+    .skold-rot { position: absolute; inset: 0; transform-style: preserve-3d; animation: skoldSnurr 14s linear infinite; }
     .skold-rot i { position: absolute; inset: 0; display: block; }
-    .skold-rot .f, .skold-rot .b { background: url('./assets/skold-600.webp') center / contain no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; filter: grayscale(.6) brightness(.9); }
-    .skold-rot .f { transform: translateZ(7px); }
-    .skold-rot .b { transform: rotateY(180deg) translateZ(7px); }
-    .skold-rot .k { background: #5c6f8c; -webkit-mask: url('./assets/skold-600.webp') center / contain no-repeat; mask: url('./assets/skold-600.webp') center / contain no-repeat; }
+    .skold-rot .f, .skold-rot .b { background: url('./assets/skold-600.webp') center / contain no-repeat; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .skold-rot .f { transform: translateZ(5px); }
+    .skold-rot .b { transform: rotateY(180deg) translateZ(5px); }
+    .skold-rot .k { background: #8C773F; -webkit-mask: url('./assets/skold-600.webp') center / contain no-repeat; mask: url('./assets/skold-600.webp') center / contain no-repeat; }
     @keyframes skoldSnurr { to { transform: rotateY(360deg); } }
     @media (prefers-reduced-motion: reduce) { .skold-rot { animation: none; } }
     .p-hero__in { position: relative; max-width: 960px; margin: 0 auto; padding: 16px 16px 0; display: grid; grid-template-columns: 1fr; align-items: end; gap: 8px; }
@@ -537,7 +538,7 @@
         </section>` : `
         <section class="p-hero">
           ${s.nummer ? `<div class="p-hero__num">${s.nummer}</div>` : ''}
-          ${s.slutat ? `<div class="p-hero__watermark">Grazie</div>` : `<div class="p-hero__skold" aria-hidden="true"><div class="skold-rot"><i class="b"></i><i class="k" style="transform:translateZ(-6px)"></i><i class="k" style="transform:translateZ(-4px)"></i><i class="k" style="transform:translateZ(-2px)"></i><i class="k" style="transform:translateZ(0px)"></i><i class="k" style="transform:translateZ(2px)"></i><i class="k" style="transform:translateZ(4px)"></i><i class="k" style="transform:translateZ(6px)"></i><i class="f"></i></div></div>`}
+          <div class="p-hero__watermark">${s.slutat ? 'Grazie' : 'Forza Fiume'}</div>
           <div class="p-hero__in">
             <div class="reveal" style="padding-bottom:48px;">
               <p class="p-pos">${s.slutat ? 'Grazie' + (s.position ? ' · ' + s.position : '') : s.position}</p>
@@ -545,7 +546,7 @@
               <div class="p-tags">${taggar}</div>
             </div>
             <div class="p-photo reveal">
-              ${s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer, s.trojaBild)}
+              ${s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer, s.trojaBild).replace('<div class="rygg-wrap">', `<div class="rygg-wrap"><div class="p-sigill" aria-hidden="true"><div class="skold-rot"><i class="b"></i><i class="k" style="transform:translateZ(-4px)"></i><i class="k" style="transform:translateZ(-3px)"></i><i class="k" style="transform:translateZ(-2px)"></i><i class="k" style="transform:translateZ(-1px)"></i><i class="k" style="transform:translateZ(0px)"></i><i class="k" style="transform:translateZ(1px)"></i><i class="k" style="transform:translateZ(2px)"></i><i class="k" style="transform:translateZ(3px)"></i><i class="k" style="transform:translateZ(4px)"></i><i class="f"></i></div></div>`)}
             </div>
           </div>
         </section>

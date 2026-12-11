@@ -46,6 +46,9 @@
     .int a { color: var(--gold-d); }
     .int .kort { background: #fff; border-left: 4px solid var(--gold); padding: 16px 18px; margin: 0 0 8px; }
   </style>
+  <style>.a-footer { background: #070d13; color: #c9ccd1; padding: 40px 16px; text-align: center; font-size: 14px; } .a-footer a { color: #A68F55; text-decoration: none; }</style>
+  <!-- Mobil: ingen sidledsdragning, och mörk yta när man drar förbi toppen/botten (matchar meny och sidfot) -->
+  <style>html { background: #070d13; overflow-x: clip; } body { overflow-x: clip; }</style>
 </head>
 <body>
 <header class="s-header">
@@ -112,6 +115,10 @@
   <h3>Källor</h3>
   <p>Resultat, tabeller och spelschema kommer från Korpen Stockholm. Lagens loggor tillhör respektive lag.</p>
 </main>
+<footer class="a-footer">
+  Glädje, passion &amp; hybris sedan 2008 · <a href="./index.html">fiumelago.se</a> · <a href="./integritet.html">Integritet</a>
+</footer>
+
 <script>
     (function () {
       const btn = document.getElementById('menu-toggle');

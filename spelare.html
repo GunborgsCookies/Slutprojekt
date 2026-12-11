@@ -235,6 +235,8 @@
     #profil.snabb .rygg .tryck, #profil.snabb .rygg-wrap, #profil.snabb .jersey { animation-delay: .25s !important; animation-duration: .6s !important; }
     @keyframes glidIn { from { opacity: 0; transform: translateX(var(--fran)); } to { opacity: 1; transform: none; } }
   </style>
+  <!-- Mobil: ingen sidledsdragning, och mörk yta när man drar förbi toppen/botten (matchar meny och sidfot) -->
+  <style>html { background: #070d13; overflow-x: clip; } body { overflow-x: clip; }</style>
 </head>
 
 <body>

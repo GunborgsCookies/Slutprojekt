@@ -7,25 +7,60 @@
   const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const datum = s => { const [a, m, d] = s.split("-").map(Number); return new Date(a, m - 1, d); };
   const utfall = r => { const [a, b] = r.split(/[–-]/).map(Number); return a > b ? "v" : a < b ? "f" : "o"; };
+  // Redigeringsläge: heron visas i admin (Hero-fliken) i en iframe med ?redigera – texterna går att skriva i direkt
+  const RED = window.parent !== window && /[?&]redigera\b/.test(location.search);
+  const E = (nyckel, tom) => RED ? ` data-e="${nyckel}" data-tom="${tom || "Skriv här …"}" contenteditable="plaintext-only" spellcheck="false"` : "";
 
-  Promise.all([
+  const hamta = Promise.all([
     fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
     fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({}))
-  ]).then(([data, referat]) => {
+  ]);
+  if (!RED) hamta.then(([data, referat]) => rita(data, referat, null)).catch(() => {});
+  else {
+    let bas = null;
+    hamta.then(v => { bas = v; parent.postMessage({ typ: "hero-redo" }, location.origin); });
+    addEventListener("message", e => {
+      if (e.origin !== location.origin || !bas || (e.data || {}).typ !== "hero-visa") return;
+      rita({ ...bas[0], heroStil: "ny", hero: e.data.hero || {} }, bas[1], { visa: e.data.visa });
+    });
+  }
+
+  function rita(data, referat, ed) {
     if (data.heroStil !== "ny") return;
+    if (ed) { hero.querySelectorAll(".h2").forEach(x => x.remove()); document.getElementById("h2-stil")?.remove(); clearInterval(window.__h2iv); }
     const ar = String(data.aktivSasong || "");
     const sasong = (data.matcher || []).filter(m => m.datum.startsWith(ar)).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid));
     if (!sasong.length) return;                                     // inget att visa – originalet får stå kvar
     const idag = new Date(); idag.setHours(0, 0, 0, 0);
-    const nasta = sasong.find(m => !m.spelad && datum(m.datum) >= idag);
+    let nasta = sasong.find(m => !m.spelad && datum(m.datum) >= idag);
     const spelade = sasong.filter(m => m.spelad);
-    if (!nasta && spelade.length !== sasong.length) return;
+    if (!ed && !nasta && spelade.length !== sasong.length) return;
     // Senast spelade matchen visas som slutresultat i två dagar efter matchdagen, sedan tar nästa match över
     const senast = spelade[spelade.length - 1];
-    const nyss = senast && (idag - datum(senast.datum)) / 864e5 <= 2 && (!nasta || nasta.datum > senast.datum) ? senast : null;
+    let nyss = senast && (idag - datum(senast.datum)) / 864e5 <= 2 && (!nasta || nasta.datum > senast.datum) ? senast : null;
+    // I admin kan man välja vilket läge som visas. Finns ingen kommande match används ett exempel tre dagar fram.
+    if (ed && ed.visa === "slut") { nasta = null; nyss = null; }
+    if (ed && ed.visa === "nasta") {
+      nyss = null;
+      if (!nasta) { const x = senast || sasong[0], d = new Date(idag.getTime() + 3 * 864e5); nasta = { ...x, spelad: false, resultat: "", datum: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}` }; }
+    }
     const tab = ((data.tabeller || {})[ar] || {}).rader || [];
     const vi = tab.find(t => /fiumelago/i.test(t.lag));
     const division = (data.divisioner || {})[ar] || "";
+    // Texter och meddelande från admin (fliken Hero). Saknas något används standardtexten.
+    const H = data.hero || {};
+    const nastaAr = ar ? String(Number(ar) + 1) : "";
+    const fyll = t => esc(t).replace(/\{år\}/g, ar).replace(/\{nästa\}/g, nastaAr);
+    const SLUT = Object.assign({
+      kicker: "Säsongen {år} är avslutad", rubrik: "Stort tack för säsongen!",
+      text: "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.", slutrad: "Vi ses igen våren {nästa}!",
+      jul: true, julText: "Vi önskar er alla en riktigt god jul och ett gott nytt år!"
+    }, H.slut || {});
+    const M = H.meddelande || {};
+    const mAktiv = !!(M.text && M.text.trim()) && (!M.till || datum(M.till) >= idag);
+    const ETIKETT = { info: "Info", installd: "Inställt", andrat: "Ändrat" };
+    const medd = mAktiv || (ed && M.typ) ? `<div class="h2-medd ${M.typ === "installd" || M.typ === "andrat" ? M.typ : "info"}"><b>${ETIKETT[M.typ] || "Info"}</b><span${E("meddelande.text", "Skriv meddelandet …")}>${esc(M.text)}</span></div>` : "";
+    const installd = mAktiv && M.typ === "installd";
 
     // --- stil ---
     document.head.insertAdjacentHTML("beforeend", `<style id="h2-stil">
@@ -44,6 +79,11 @@
       #hero .h2-rub-tack { font-size: clamp(38px, 4.8vw, 62px); line-height: 1.02; max-width: 12em; }
       #hero .h2-text { margin: 22px 0 0; max-width: 32em; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.82); }
       #hero .h2-text b { color: #fff; font-weight: 600; }
+      #hero .h2-medd { display: inline-flex; align-items: stretch; max-width: 100%; margin: 0 0 22px; background: rgba(10,18,26,.72); border: 1px solid rgba(217,196,140,.45); font-size: 16px; line-height: 1.35; color: #fff; }
+      #hero .h2-medd b { flex: 0 0 auto; display: flex; align-items: center; padding: 8px 12px; background: #b38f3f; color: #0a121a; font: 700 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+      #hero .h2-medd span { padding: 8px 14px; }
+      #hero .h2-medd.installd { border-color: rgba(192,68,63,.7); } #hero .h2-medd.installd b { background: #c0443f; color: #fff; }
+      #hero .h2-medd.andrat { border-color: rgba(230,150,60,.7); } #hero .h2-medd.andrat b { background: #e6963c; color: #0a121a; }
       #hero .h2-jul { margin-top: 16px; max-width: 18em; font: italic 500 clamp(22px, 2.3vw, 30px)/1.2 'Cormorant Garamond', serif; color: #d9c48c; }
       #hero .h2-info { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 18px; line-height: 1.3; color: rgba(255,255,255,.85); }
       #hero .h2-info b { font-weight: 600; color: #fff; }
@@ -87,6 +127,12 @@
         #hero .h2-ton { background: linear-gradient(0deg, rgba(10,18,26,.96) 0%, rgba(10,18,26,.75) 55%, rgba(10,18,26,.55) 100%); }
       }
       @media (prefers-reduced-motion: reduce) { #hero .h2-kick i { animation: none; } }
+      ${RED ? `#hero [data-e] { outline: 1px dashed rgba(217,196,140,.6); outline-offset: 5px; cursor: text; min-width: 2em; display: inline-block; }
+      #hero [data-e]:hover { outline-color: #d9c48c; }
+      #hero .h2-text [data-e] { display: inline; }
+      #hero [data-e]:focus { outline: 2px solid #d9c48c; background: rgba(217,196,140,.1); }
+      #hero [data-e]:empty::before { content: attr(data-tom); opacity: .45; }
+      #hero .h2-in a { pointer-events: none; }` : ""}
     </style>`);
 
     // --- innehåll ---
@@ -122,14 +168,13 @@
           <div class="h2-rad">${nasta.logga ? `<img src="${esc(nasta.logga)}" alt="">` : ""}${esc(nasta.motstandare)}</div>
         </div>
         <div class="h2-info"><span>Avspark <b>${esc(nasta.tid)}</b></span><span><b>${esc(nasta.arena)}</b></span></div>${knappar}`;
-      hoger = `<small>Avspark om</small><div class="h2-tid" id="h2-tid"></div>${tabRader}`;
+      hoger = installd ? `<small>Avspark</small><div class="h2-nu">Matchen är inställd</div>${tabRader}` : `<small>Avspark om</small><div class="h2-tid" id="h2-tid"></div>${tabRader}`;
     } else {
       // Julhälsning syns 1 december – 6 januari
-      const jul = (idag.getMonth() === 11) || (idag.getMonth() === 0 && idag.getDate() <= 6);
+      const jul = (idag.getMonth() === 11) || (idag.getMonth() === 0 && idag.getDate() <= 6) || !!ed;
       const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
-      const nastaAr = ar ? Number(ar) + 1 : "";
-      vanster = `<div class="h2-kick"><i></i>Säsongen ${esc(ar)} är avslutad</div><div class="h2-rub h2-rub-tack">Stort tack för säsongen!</div>${jul ? `<div class="h2-jul">Vi önskar er alla en riktigt god jul och ett gott nytt år!</div>` : ""}
-        <p class="h2-text">Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong. <b>Vi ses igen våren ${nastaAr}!</b></p>${knappar}`;
+      vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${jul && SLUT.jul && (SLUT.julText || ed) ? `<div class="h2-jul"><span${E("slut.julText", "Julhälsning …")}>${fyll(SLUT.julText)}</span></div>` : ""}
+        ${SLUT.text || SLUT.slutrad || ed ? `<p class="h2-text"><span${E("slut.text", "Text …")}>${fyll(SLUT.text)}</span>${SLUT.slutrad || ed ? ` <b${E("slut.slutrad", "Avslutning …")}>${fyll(SLUT.slutrad)}</b>` : ""}</p>` : ""}${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
     const form = spelade.slice(-5).reverse().map(m => {
@@ -138,9 +183,15 @@
     }).join("");
 
     hero.insertAdjacentHTML("beforeend", `<div class="h2 h2-ton"></div><div class="h2 h2-in">
-      <div class="h2-topp"><div>${vanster}</div><div class="h2-ruta">${division ? `<div class="h2-serie">${esc(division)}</div>` : ""}${hoger}</div></div>
+      <div class="h2-topp"><div>${medd}${vanster}</div><div class="h2-ruta">${division ? `<div class="h2-serie">${esc(division)}</div>` : ""}${hoger}</div></div>
       ${form ? `<div class="h2-form"><span>Senaste</span>${form}</div>` : ""}
     </div>`);
+
+    // --- redigering: skicka ändringar till admin ---
+    if (RED) hero.querySelectorAll("[data-e]").forEach(el => {
+      el.addEventListener("input", () => parent.postMessage({ typ: "hero-andring", nyckel: el.dataset.e, varde: el.textContent.replace(/\s+/g, " ").trim() }, location.origin));
+      el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
+    });
 
     // --- nedräkning ---
     const tid = document.getElementById("h2-tid");
@@ -148,13 +199,13 @@
       const [h, mi] = (nasta.tid || "00:00").split(":").map(Number);
       const avspark = datum(nasta.datum); avspark.setHours(h || 0, mi || 0, 0, 0);
       const p = n => String(n).padStart(2, "0");
-      const rita = () => {
+      const tick = () => {
         let s = Math.floor((avspark - Date.now()) / 1000);
         if (s <= 0) { tid.outerHTML = `<div class="h2-nu">${s > -7200 ? "Matchen pågår – forza Fiume!" : "Slutsignal – resultatet kommer snart"}</div>`; clearInterval(iv); return; }
         const d = Math.floor(s / 86400); s %= 86400; const t = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
         tid.innerHTML = `<div><b>${d}</b><span>dagar</span></div><div><b>${p(t)}</b><span>tim</span></div><div><b>${p(m)}</b><span>min</span></div><div><b>${p(s)}</b><span>sek</span></div>`;
       };
-      const iv = setInterval(rita, 1000); rita();
+      const iv = window.__h2iv = setInterval(tick, 1000); tick();
     }
-  }).catch(() => {});
+  }
 })();

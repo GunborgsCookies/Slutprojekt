@@ -365,5 +365,58 @@
       "sasonger": [],
       "slutat": true
     }
-  ]
+  ],
+  "statistik": {
+    "2026": [
+      {
+        "id": "mathias-eidehall",
+        "matcher": 12,
+        "mal": 10,
+        "assist": 4
+      },
+      {
+        "id": "richard-hansson",
+        "matcher": 13,
+        "mal": 3,
+        "assist": 2,
+        "gula": 1
+      },
+      {
+        "id": "filip-jaatmaa",
+        "matcher": 13,
+        "mal": 0,
+        "assist": 3
+      },
+      {
+        "id": "mattsson",
+        "matcher": 12,
+        "mal": 0,
+        "assist": 0
+      },
+      {
+        "id": "viktor-sundin",
+        "matcher": 10,
+        "mal": 1,
+        "assist": 1
+      },
+      {
+        "id": "viktor-kopcke",
+        "matcher": 10,
+        "mal": 0,
+        "assist": 1
+      },
+      {
+        "id": "jesper-kenney",
+        "matcher": 4,
+        "mal": 0,
+        "assist": 0
+      },
+      {
+        "id": "patrik-kenney",
+        "matcher": 2,
+        "mal": 1,
+        "assist": 0
+      }
+    ]
+  }
 }

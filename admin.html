@@ -613,6 +613,15 @@
     <label for="f-av">Skrivet av</label>
     <input id="f-av" />
   </div>
+  <div class="falt">
+    <label>Kommentatorns bild <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label>
+    <div class="lirval">
+      <div class="ltumme" id="k-tumme" style="width:64px;height:64px;border-radius:50%;flex:none"></div>
+      <label class="knapp sek">Välj bild<input type="file" id="k-bild" accept="image/*" hidden /></label>
+      <button type="button" class="knapp fara" id="k-ta-bort">Ta bort</button>
+    </div>
+    <div class="hjalp">Den runda bilden när kommentatorn presenteras i referatet. Lämnar du den tom används Filips bild när han skrivit – annars visas initialerna.</div>
+  </div>
   <button type="button" class="knapp fara" id="radera">Ta bort referatet från sajten</button>
 </main>
 
@@ -738,7 +747,7 @@ async function kollaPubl() {
 /* ================== DATA ================== */
 let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null, REF_AR = null;
 let KANDA_LAG = {}, NYA_LOGGOR = {}, N_LOGGA = null;
-let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, NY_LBILD = null, FILTER = "alla";
+let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, NY_LBILD = null, NY_KBILD = null, FILTER = "alla";
 
 async function laddaAllt() {
   const [m, r, s] = await Promise.all([hamtaFil(MATCH_FIL), hamtaFil(REF_FIL), hamtaFil(SPEL_FIL).catch(() => ({ data: {} }))]);
@@ -792,7 +801,7 @@ let P_ED = null;
 function ritaEdProt() { protRita($("f-plista"), $("f-psum"), P_ED, AKTIV, true); $("f-lirare").value = faktaFranProt(P_ED).lirare; }
 $("f-plista").onclick = e => { if (protKlick(e, P_ED)) { ritaEdProt(); sparaUtkast(); } };
 function oppna(id) {
-  AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null; NY_LBILD = null;
+  AKTIV = MATCHER.find(m => m.id === id); NY_BILD = null; NY_LBILD = null; NY_KBILD = null;
   const r = REFERAT[id] || {}, d = new Date(AKTIV.datum), [vi, dom] = AKTIV.resultat.split(/[-–]/);
   $("matchhuvud").innerHTML = `
     <div><img src="./assets/fiumelago_logotyp.png" alt=""><div class="lag">Fiumelago</div></div>
@@ -804,7 +813,7 @@ function oppna(id) {
   const v = utkast || {
     rubrik: r.rubrik || "", ingress: r.ingress || "", text: (r.text || []).map(tillText).join("\n\n"),
     mal: fakta["målskyttar"] || fakta["målskytt"] || "", assist: fakta["assist"] || "", lirare: fakta["matchens lirare"] || "", halvtid: fakta["halvtid"] || "",
-    av: r.av || STANDARD_AV, bild: r.bild || "", lbild: (r.lirare || {}).bild || "", ltext: (r.lirare || {}).text || "" };
+    av: r.av || STANDARD_AV, bild: r.bild || "", lbild: (r.lirare || {}).bild || "", ltext: (r.lirare || {}).text || "", kbild: r.avBild || "" };
   $("f-rubrik").value = v.rubrik; $("f-ingress").value = v.ingress; $("f-text").value = v.text;
   P_ED = JSON.parse(JSON.stringify(v.prot || AKTIV.protokoll || tomtProt())); if (!("lirare" in P_ED)) P_ED.lirare = null;
   if (!P_ED.lirare && v.lirare) { const hit = SP_DATA.spelare.find(x => x.namn === v.lirare || efternamn(x.namn) === v.lirare.trim().split(" ").pop()); if (hit) { P_ED.lirare = hit.id; if (!P_ED.spelade.includes(hit.id)) P_ED.spelade.push(hit.id); } }
@@ -814,6 +823,7 @@ function oppna(id) {
   $("tumme").style.backgroundImage = v.bild ? `url(${v.bild})` : "";
   $("l-bild").dataset.befintlig = v.lbild || ""; $("l-text").value = v.ltext || "";
   $("l-tumme").style.backgroundImage = v.lbild ? `url(${v.lbild})` : "";
+  $("k-bild").dataset.befintlig = v.kbild || ""; $("k-bild").value = ""; $("k-tumme").style.backgroundImage = v.kbild ? `url(${v.kbild})` : "";
   $("radera").classList.toggle("dold", !REFERAT[id]);
   $("publicera").textContent = REFERAT[id] ? "Uppdatera" : "Publicera";
   if (utkast) toast("Ett osparat utkast återställdes");
@@ -831,6 +841,7 @@ function lasFormular() {
     ingress: $("f-ingress").value.trim(),
     text: $("f-text").value.split(/\n\s*\n/).map(s => s.trim().replace(/\n/g, " ")).filter(Boolean).map(tillHtml),
     fakta,
+    ...($("k-bild").dataset.befintlig ? { avBild: $("k-bild").dataset.befintlig } : {}),
     ...(($("l-bild").dataset.befintlig || $("l-text").value.trim()) && $("f-lirare").value.trim()
       ? { lirare: { bild: $("l-bild").dataset.befintlig || "", text: $("l-text").value.trim() } } : {})
   };
@@ -1670,6 +1681,12 @@ $("l-bild").onchange = async e => {
   try { NY_LBILD = await forminskaBild(f, 1000); $("l-tumme").style.backgroundImage = `url(${NY_LBILD})`; }
   catch { toast("Kunde inte läsa bilden", "err"); }
 };
+$("k-bild").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { NY_KBILD = await forminskaBild(f, 400); $("k-tumme").style.backgroundImage = `url(${NY_KBILD})`; }
+  catch { toast("Kunde inte läsa bilden", "err"); }
+};
+$("k-ta-bort").onclick = () => { NY_KBILD = null; $("k-bild").dataset.befintlig = ""; $("k-bild").value = ""; $("k-tumme").style.backgroundImage = ""; };
 $("l-ta-bort").onclick = () => { NY_LBILD = null; $("l-bild").dataset.befintlig = ""; $("l-bild").value = ""; $("l-tumme").style.backgroundImage = ""; };
 $("ta-bort-bild").onclick = () => { NY_BILD = null; $("f-bild").dataset.befintlig = ""; $("f-bild").value = ""; $("tumme").style.backgroundImage = ""; };
 
@@ -1700,6 +1717,11 @@ async function publicera(tabort = false) {
       const fil = `assets/referat/${AKTIV.id}-lirare-${Date.now()}.jpg`;
       await sparaFil(fil, NY_LBILD.split(",")[1], null, `Matchens lirare: ${$("f-lirare").value.trim()}`);
       r.lirare = { ...(r.lirare || { text: "" }), bild: "./" + fil };
+    }
+    if (!tabort && NY_KBILD) {
+      const fil = `assets/referat/${AKTIV.id}-kommentator-${Date.now()}.jpg`;
+      await sparaFil(fil, NY_KBILD.split(",")[1], null, `Kommentatorns bild: ${AKTIV.motstandare}`);
+      r.avBild = "./" + fil;
     }
     if (!tabort && P_ED && P_ED.spelade.length && JSON.stringify(P_ED) !== JSON.stringify(AKTIV.protokoll || null)) {
       const sm = await hamtaFil(MATCH_FIL);                         // protokollet sparas i matchfilen

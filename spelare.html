@@ -761,12 +761,23 @@
       return spelare;
     }
 
+    // Säsongsstatistiken från admin (Spelare → Säsongsstatistik) fyller tabellen "Per säsong".
+    // Den är komplett för året och går därför före det som räknats från matchprotokollen samma år.
+    function medStatistik(spelare, statistik) {
+      Object.entries(statistik).forEach(([ar, rader]) => (rader || []).forEach(r => {
+        const s = spelare.find(x => x.id === r.id); if (!s) return;
+        s.sasonger = (s.sasonger || []).filter(x => +x.ar !== +ar);
+        s.sasonger.push({ ar: +ar, matcher: r.matcher || 0, mal: r.mal || 0, assist: r.assist || 0 });
+      }));
+      return spelare;
+    }
+
     Promise.all([
       fetch(DATA_URL + '?ts=' + Date.now()).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
       fetch('./src/data/data.json?ts=' + Date.now()).then(r => r.ok ? r.json() : { matcher: [] }).catch(() => ({ matcher: [] }))
     ])
       .then(([data, matchdata]) => {
-        const alla = slaIhop(data.spelare || [], matchdata.matcher || []);
+        const alla = medStatistik(slaIhop(data.spelare || [], matchdata.matcher || []), data.statistik || {});
         const id = new URLSearchParams(location.search).get('id');
         const valt = alla.find(x => x.id === id);
         // bläddra bland truppen – eller bland de pensionerade om man tittar på en pensionerad spelare

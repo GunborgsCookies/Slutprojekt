@@ -283,6 +283,7 @@
     .lirval { display: flex; gap: 12px; align-items: center; }
     #st-ar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 12px; }
     #st-ar button { flex: none; }
+    .st-varning { margin: 0 0 12px; padding: 12px 14px; background: #fff3cd; border-left: 3px solid #c9a961; color: #6b5200; font-size: 14px; line-height: 1.4; }
     .st-wrap { overflow-x: auto; background: #fff; }
     .st-tab { width: 100%; border-collapse: collapse; font-size: 14px; }
     .st-tab th { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: #8a929b; font-weight: 600; text-align: center; padding: 10px 4px; border-bottom: 1px solid #e6e3dc; }
@@ -394,6 +395,7 @@
   <h2 class="sektion" style="margin-top:44px">Säsongsstatistik</h2>
   <p class="hjalp" style="margin:-4px 0 12px">Matcher, mål, assist och kort per säsong. Visas som skytteliga och assistliga under tabellen på startsidan – välj år där. Lämna tomt för spelare som inte var med.</p>
   <div class="filter" id="st-ar"></div>
+  <p class="st-varning" id="st-varning" hidden></p>
   <div class="st-wrap"><table class="st-tab"><thead><tr><th>Spelare</th><th>M</th><th>Mål</th><th>Ass</th><th>Gula</th><th>Röda</th></tr></thead><tbody id="st-rader"></tbody></table></div>
   <button class="knapp sek" id="st-visa-alla" type="button" style="margin-top:10px">Visa även spelare som slutat</button>
   <button class="knapp hel" id="st-spara" type="button" style="margin-top:14px">Spara statistik</button>
@@ -1585,6 +1587,13 @@ function ritaStatistik() {
   $("st-rader").innerHTML = lista.map(s => `<tr data-id="${esc(s.id)}" class="${s.slutat ? "slutat" : ""}"><td>${esc(s.namn)}<small>${s.nummer ? "#" + s.nummer + " · " : ""}${esc(s.position || (s.slutat ? "Slutat" : ""))}</small></td>
     ${ST_F.map(f => `<td><input type="number" inputmode="numeric" min="0" max="999" data-f="${f}" value="${rad[s.id] && rad[s.id][f] ? rad[s.id][f] : ""}"></td>`).join("")}</tr>`).join("");
   $("st-visa-alla").textContent = ST_ALLA ? "Dölj spelare som slutat" : "Visa även spelare som slutat";
+  // år med ifyllda matchprotokoll räknas automatiskt – varna så att ingen fyller i dubbelt
+  const prot = (DATA.matcher || []).filter(m => m.spelad && m.protokoll && (m.protokoll.spelade || []).length && String(m.datum || "").startsWith(String(ST_AR))).length;
+  $("st-varning").hidden = !prot;
+  const harStat = Object.keys(rad).length > 0, n = `${prot} ${prot === 1 ? "match" : "matcher"}`;
+  $("st-varning").textContent = !prot ? "" : harStat
+    ? `${n} har också matchprotokoll i år, men säsongsstatistiken nedan gäller för skytteligan och profilerna det här året.`
+    : `Det här året räknas automatiskt från matchprotokollen (${n} ${prot === 1 ? "ifylld" : "ifyllda"}) – fyll inte i här.`;
 }
 function lasStatistik() {
   return [...$("st-rader").querySelectorAll("tr")].map(tr => {

@@ -1,26 +1,23 @@
 {
  "match_14": {
-  "rubrik": "Seger",
-  "av": "Filip jäätmaa",
-  "bild": "./assets/referat/match_14-1797078366520.jpg",
-  "ingress": "Bra krigat av samtliga",
+  "rubrik": "Matchreferat: Fiumelago – Bondegatans Bajare FF 5–1",
+  "av": "Filip Jäätmaa, assisterande kapten",
+  "bild": "./assets/fiume2.jpg",
+  "ingress": "Fiumelago stod för en imponerande insats när Bondegatans Bajare FF besegrades med hela 5–1 på Kvickentorps BP under onsdagskvällen.",
   "text": [
-   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum."
+   "<b>23 september 2026 | 21:15 | Kvickentorps BP</b>",
+   "Matchen bjöd på högt tempo och mycket vilja från båda lagen, men Fiumelago visade tidigt att man var ute efter samtliga tre poäng. Med ett effektivt anfallsspel och ett stabilt lagarbete lyckades hemmalaget gång på gång hitta vägar igenom motståndarnas försvar.",
+   "Bondegatans Bajare FF kämpade på och lyckades få in en reducering, men närmare än så kom gästerna aldrig. Fiumelago fortsatte att skapa chanser och kunde till slut fastställa slutresultatet till övertygande 5–1.",
+   "Det var en kväll där Fiumelago visade både kvalitet, effektivitet och en stark lagmoral. Bondegatans Bajare FF får däremot slicka såren och ladda om inför nästa match.",
+   "<b>Slutresultat: Fiumelago 5–1 Bondegatans Bajare FF.</b>",
+   "Tre poäng, fem mål och en kväll att minnas för Fiumelago!"
   ],
   "fakta": [
    [
     "Målskyttar",
-    "Hansson"
-   ],
-   [
-    "Matchens lirare",
-    "Richard Hansson"
+    "Hansson 3, Bartoli, Kenney"
    ]
   ],
-  "lirare": {
-   "bild": "./assets/referat/match_14-lirare-1797078566002.jpg",
-   "text": "Stark på plan 3 av 5 mål"
-  },
-  "publicerad": "2026-12-12T12:29:30.646Z"
+  "publicerad": "2026-12-12T14:40:24.938Z"
  }
 }

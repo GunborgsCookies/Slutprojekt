@@ -60,6 +60,7 @@
   <script src="https://unpkg.com/alpinejs" defer></script>
   <script src="./src/js/aretsspelare.js?v=3" defer></script>
   <script src="./src/js/spelarlank.js?v=4" defer></script>
+  <script src="./src/js/texter.js?v=1" defer></script>
   <!-- Mobil: ingen sidledsdragning, och mörk yta när man drar förbi toppen/botten (matchar meny och sidfot) -->
   <style>html { background: #0A121A; overflow-x: clip; } body { overflow-x: clip; }</style>
 </head>
@@ -473,9 +474,9 @@
         <span class="film-tid">1:45</span>
       </div>
       <div class="film-text">
-        <p class="film-etikett">Film · Ljud på</p>
-        <h3>Det här är Fiumelago</h3>
-        <p>Snart tjugo år i Korpen. Det här är vår film.</p>
+        <p data-t="film-etikett" class="film-etikett">Film · Ljud på</p>
+        <h3 data-t="film-titel">Det här är Fiumelago</h3>
+        <p data-t="film-text">Snart tjugo år i Korpen. Det här är vår film.</p>
         <button class="film-knapp" id="film-knapp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>Spela filmen</button>
       </div>
       <script>
@@ -583,8 +584,8 @@
     <h2 class="text-[40px] uppercase font-semibold text-[#A68F55] font-cormorant mb-12">Laget</h2>
 
     <!-- UNDERRUBRIK -->
-    <h3 class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Prima Squadra 2026</h3>
-   <p class="text-sm text-gray-700 font-source leading-relaxed max-w-[680px] mb-10">
+    <h3 data-t="laget-rubrik" class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Prima Squadra 2026</h3>
+   <p data-t="laget-text" class="text-sm text-gray-700 font-source leading-relaxed max-w-[680px] mb-10">
   Här hittar du hela Fiumelagos lag – årets trupp i karusellen ovanför och på varje spelares profil, lagbilder genom åren och våra pensionerade spelare.
 </p>
 
@@ -643,8 +644,8 @@
       </style>
       <div class="hof-bg" aria-hidden="true">GRAZIE</div>
       <div class="hof-topp">
-        <h3>Pensionerade spelare</h3>
-        <p>Skorna står nu på hyllan, men tröjorna hänger kvar. Tack för allt ni gett Fiumelago.</p>
+        <h3 data-t="pens-rubrik">Pensionerade spelare</h3>
+        <p data-t="pens-text">Skorna står nu på hyllan, men tröjorna hänger kvar. Tack för allt ni gett Fiumelago.</p>
       </div>
       <div class="hof-rad"></div>
       <script src="./src/js/hof.js?v=3" defer></script>
@@ -791,16 +792,16 @@
       
       <!-- TEXT -->
       <div class="space-y-5 max-w-[620px]">
-        <h3 class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Fiumelago</h3>
-        <p class="font-cormorant italic text-[#A68F55] text-[16px] mb-4">Glädje, passion & hybris sedan 2008.</p>
+        <h3 data-t="historia-rubrik" class="text-[24px] uppercase font-cormorant text-[#A68F55] mb-6">Fiumelago</h3>
+        <p data-t="historia-under" class="font-cormorant italic text-[#A68F55] text-[16px] mb-4">Glädje, passion & hybris sedan 2008.</p>
 
-        <p class="font-source leading-relaxed">Vi är Fiumelago – ett lag som föddes ur kärleken till fotboll, vänskap och det enkla nöjet att jaga en boll på både grus och konstgräs. Sedan starten 2008 har vi kämpat oss genom serierna, alltid med ett leende på läpparna och en stor dos hjärta på planen.</p>
+        <p data-t="historia-1" class="font-source leading-relaxed">Vi är Fiumelago – ett lag som föddes ur kärleken till fotboll, vänskap och det enkla nöjet att jaga en boll på både grus och konstgräs. Sedan starten 2008 har vi kämpat oss genom serierna, alltid med ett leende på läpparna och en stor dos hjärta på planen.</p>
 
-        <p class="font-source leading-relaxed">Snart närmar vi oss 20 år tillsammans på planen – två decennier fyllda av gemenskap, minnen och fotbollsglädje. Från leriga matcher på Gubbängens IP till spännande slutomgångar på Hökarängens BP har vi samlat på oss minnen, mål och otaliga skratt.</p>
+        <p data-t="historia-2" class="font-source leading-relaxed">Snart närmar vi oss 20 år tillsammans på planen – två decennier fyllda av gemenskap, minnen och fotbollsglädje. Från leriga matcher på Gubbängens IP till spännande slutomgångar på Hökarängens BP har vi samlat på oss minnen, mål och otaliga skratt.</p>
 
-        <p class="font-source leading-relaxed">Men Fiumelago är mer än resultat och statistik. Vi är en familj av spelare som stått sida vid sida i med- och motgång. Vi bygger vår identitet på långvariga relationer, lojalitet och en spelglädje som smittar av sig både på och utanför planen.</p>
+        <p data-t="historia-3" class="font-source leading-relaxed">Men Fiumelago är mer än resultat och statistik. Vi är en familj av spelare som stått sida vid sida i med- och motgång. Vi bygger vår identitet på långvariga relationer, lojalitet och en spelglädje som smittar av sig både på och utanför planen.</p>
 
-        <p class="font-source leading-relaxed">Vi är Fiumelago. Och vi fortsätter skriva vår historia – en match i taget.</p>
+        <p data-t="historia-4" class="font-source leading-relaxed">Vi är Fiumelago. Och vi fortsätter skriva vår historia – en match i taget.</p>
       </div>
 
       <!-- LOGGA -->
@@ -1191,19 +1192,19 @@
         <div class="tm-rad">
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
-            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 data-t="tr1-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Division 3-mästare – Korpen Stockholm
             </h3>
-            <p class="font-source leading-relaxed">
+            <p data-t="tr1-text" class="font-source leading-relaxed">
               En stark säsong som kröntes med serieseger efter hårt arbete, laganda och taktisk disciplin. Ett mästerskap vi sent kommer glömma.
             </p>
           </div>
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
-            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 data-t="tr2-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Hozer Cup – Turneringsvinst 2014
             </h3>
-      <p class="font-source leading-relaxed">
+      <p data-t="tr2-text" class="font-source leading-relaxed">
   En intensiv och dramatisk turnering där Fiumelago säkrade guldet efter en legendarisk final. Lagets defensiv satte tonen – ett minne för livet.
 </p>
 
@@ -1219,10 +1220,10 @@
           </div>
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2015</span></div>
-            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 data-t="tr3-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Sportfixaren Cup – Segrare 10 oktober 2015
             </h3>
-            <p class="font-source leading-relaxed">
+            <p data-t="tr3-text" class="font-source leading-relaxed">
               Cuptriumf på höstkanten med hög moral och vass offensiv. En klassisk insats i klubbens historia som satte oss på kartan.
             </p>
           </div>
@@ -1309,7 +1310,7 @@
           <h2 class="text-[40px] uppercase font-semibold text-[#A68F55] font-cormorant mb-[40px] text-left">
             Kontakt
           </h2>
-          <p class="text-sm font-source mb-[40px] max-w-[620px] text-left">
+          <p data-t="kontakt-text" class="text-sm font-source mb-[40px] max-w-[620px] text-left">
             Vill du spela med oss, boka match eller bara säga hej? Hör av dig!
           </p>
 

@@ -55,7 +55,8 @@
     /* matchlista */
     .filter { display: flex; gap: 6px; margin: 0 0 14px; }
     #vy-hero.sida { max-width: 1160px; }
-    #vy-hero > :not(.h-verktyg):not(.h-ram):not(h1):not(.under):not(#h-notis) { max-width: 640px; }
+    #vy-hero > :not(.h-verktyg):not(.h-ram):not(h1):not(.under):not(#h-notis):not(#h-sek) { max-width: 640px; }
+    #h-sek { flex-wrap: wrap; }
     .h-verktyg { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
     .h-verktyg .filter { margin: 0; }
     .h-ram { position: relative; overflow: hidden; background: #0A121A; border: 1px solid #c9ccd1; }
@@ -328,7 +329,7 @@
   <button data-v="vy-matcher">Matcher</button>
   <button data-v="vy-spelare">Spelare</button>
   <button data-v="vy-nyheter">Nyheter</button>
-  <button data-v="vy-hero">Hero</button>
+  <button data-v="vy-hero">Startsidan</button>
 </nav>
 
 <!-- 2. MATCHLISTA -->
@@ -366,8 +367,9 @@
 
 <!-- 2g. HERO -->
 <main class="sida dold" id="vy-hero">
-  <h1>Hero</h1>
-  <p class="under">Tryck på en text med prickad ram och skriv direkt i heron. Nästa match, resultat och tabell fylls i av sig själv.</p>
+  <h1>Startsidan</h1>
+  <p class="under">Välj en del av startsidan och tryck på en text med prickad ram – skriv direkt. Matcher, resultat, tabell och spelare fylls i av sig själv. Tömmer du en text kommer originaltexten tillbaka.</p>
+  <div class="filter" id="h-sek" style="margin-bottom:10px"><button data-g="hero" class="vald">Heron</button><button data-g="film-etikett">Nyheter</button><button data-g="laget-rubrik">Laget</button><button data-g="pens-rubrik">Pensionerade</button><button data-g="historia-rubrik">Historia</button><button data-g="tr1-rubrik">Trophy Room</button><button data-g="kontakt-text">Kontakt</button></div>
   <div class="h-verktyg">
     <div class="filter" id="h-visa"><button data-visa="nasta">Nästa match</button><button data-visa="slut">Säsongen slut</button></div>
     <div class="filter" id="h-skarm"><button data-s="dator" class="vald">Dator</button><button data-s="mobil">Mobil</button></div>
@@ -375,7 +377,8 @@
   <div class="h-ram" id="h-ram"><iframe id="h-frame" title="Startsidans hero – redigera" loading="lazy"></iframe></div>
   <p class="hjalp" id="h-notis" style="margin:8px 0 0"></p>
 
-  <h2 class="sektion">Meddelande</h2>
+  <div id="h-heroval">
+  <h2 class="sektion">Meddelande i heron</h2>
   <p class="hjalp" style="margin:-4px 0 12px">Visas överst i heron, till exempel när en match är inställd. Välj typ – sen kan du skriva texten här eller direkt i heron.</p>
   <div class="filter" id="h-typ"><button data-t="info" class="vald">Info</button><button data-t="installd">Matchen inställd</button><button data-t="andrat">Ändrad tid/plan</button></div>
   <div class="falt"><label for="h-mtext">Text</label><input id="h-mtext" placeholder="T.ex. Kvällens match är inställd p.g.a. snö" maxlength="140" /></div>
@@ -383,14 +386,13 @@
     <div class="hjalp">Försvinner av sig själv efter det datumet. Lämna tomt så ligger det kvar tills du tar bort det.</div></div>
   <button class="knapp sek" id="h-mbort" type="button">Ta bort meddelandet</button>
 
-  <h2 class="sektion">Övrigt</h2>
-  <label class="kryss"><input type="checkbox" id="h-jul" /> Visa julhälsning när säsongen är slut (bara 1 december – 6 januari)</label>
-  <p class="hjalp" style="margin:4px 0 12px">Skriver du säsongens år i texterna byts det automatiskt till rätt år nästa säsong.</p>
-  <button class="knapp sek" id="h-aterstall" type="button">Återställ standardtexterna</button>
+  <p class="hjalp" style="margin:24px 0 8px">Herons texter tillbaka som de var från början:</p>
+  <button class="knapp sek" id="h-aterstall" type="button">Återställ herons texter</button>
+  </div>
 
   <h2 class="sektion">Utseende</h2>
   <div class="falt"><label for="f-hero">Startsidans hero</label><select id="f-hero"><option value="">Original (den du byggde)</option><option value="ny">Ny</option></select>
-    <div class="hjalp">Texterna och meddelandet ovan syns bara med den nya heron.</div></div>
+    <div class="hjalp">Herons texter och meddelandet syns bara med den nya heron.</div></div>
 </main>
 
 <!-- 2f. EN NYHET -->
@@ -602,7 +604,7 @@
 
 <div class="fot dold" id="fot-nyhet"><div class="in"><span class="spar" id="ny-osparat"></span><button class="knapp" id="ny-spara" style="flex:0 0 auto">Spara nyhet</button></div></div>
 
-<div class="fot dold" id="fot-hero"><div class="in"><span class="spar" id="h-osparat">Inga ändringar</span><button class="knapp" id="h-spara" style="flex:0 0 auto">Spara hero</button></div></div>
+<div class="fot dold" id="fot-hero"><div class="in"><span class="spar" id="h-osparat">Inga ändringar</span><button class="knapp" id="h-spara" style="flex:0 0 auto">Spara startsidan</button></div></div>
 <div class="fot dold" id="fot-nyheter"><div class="in"><span class="spar">Ny ordning – inte sparad</span><button class="knapp" id="ny-spara-ordning" style="flex:0 0 auto">Spara ordning</button></div></div>
 
 <div class="fot dold" id="fot-protokoll"><div class="in"><span class="spar" id="p-osparat"></span><button class="knapp" id="p-spara" style="flex:0 0 auto">Spara protokoll</button></div></div>
@@ -879,7 +881,7 @@ $("ar-filter").onclick = e => {
   }
   VALT_AR = b.dataset.ar; ritaMatcher();
 };
-$("f-hero").onchange = () => { if ($("f-hero").value) DATA.heroStil = $("f-hero").value; else delete DATA.heroStil; markeraAndrat(); if (!$("vy-hero").classList.contains("dold")) ritaHero(); toast("Tryck Spara hero – sen byts heron på startsidan"); };
+$("f-hero").onchange = () => { if ($("f-hero").value) DATA.heroStil = $("f-hero").value; else delete DATA.heroStil; markeraAndrat(); if (!$("vy-hero").classList.contains("dold")) ritaHero(); toast("Tryck Spara startsidan – sen byts heron på startsidan"); };
 $("f-korpen").oninput = () => { DATA.korpen = { ...(DATA.korpen || {}), [VALT_AR]: $("f-korpen").value.trim() }; if (!$("f-korpen").value.trim()) delete DATA.korpen[VALT_AR]; markeraAndrat(); };
 $("korpen-hamta").onclick = async () => {
   const id = Korpen.serieId($("f-korpen").value); if (!id) return toast("Klistra in länken till serien först", "err");
@@ -1073,13 +1075,15 @@ $("m-spara").onclick = async () => {
 // Heron visas på riktigt i en iframe (index.html?redigera). Texterna skrivs direkt i den, och ändringarna skickas hit.
 const HERO_STD = { kicker: "Säsongen {år} är avslutad", rubrik: "Stort tack för säsongen!", text: "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.", slutrad: "Vi ses igen våren {nästa}!", jul: true, julText: "Vi önskar er alla en riktigt god jul och ett gott nytt år!" };
 const HERO_FORSLAG = { info: "", installd: "Kvällens match är inställd.", andrat: "Ny tid för matchen – se Alla matcher." };
-let H_VISA = null, H_SKARM = "dator", H_LADDAD = false;
+let H_VISA = null, H_SKARM = "dator", H_LADDAD = false, H_SEK = "hero";
 function heroData() { DATA.hero = DATA.hero || {}; DATA.hero.slut = { ...HERO_STD, ...(DATA.hero.slut || {}) }; DATA.hero.meddelande = DATA.hero.meddelande || {}; return DATA.hero; }
 function heroLage() {
   const ar = String(DATA.aktivSasong || ""), idag = new Date(); idag.setHours(0, 0, 0, 0);
   return (DATA.matcher || []).some(m => m.datum.startsWith(ar) && !m.spelad && new Date(m.datum + "T00:00") >= idag) ? "nasta" : "slut";
 }
 function heroSkicka() { const f = $("h-frame"); if (H_LADDAD && f.contentWindow) f.contentWindow.postMessage({ typ: "hero-visa", hero: heroData(), visa: H_VISA }, location.origin); }
+function texterSkicka() { const f = $("h-frame"); if (f.contentWindow) f.contentWindow.postMessage({ typ: "texter-visa", texter: DATA.texter || {} }, location.origin); }
+function gaTill(id) { const f = $("h-frame"); if (f.contentWindow) f.contentWindow.postMessage({ typ: "ga-till", id }, location.origin); }
 function heroSkala() {
   const ram = $("h-ram"), f = $("h-frame"), mobil = H_SKARM === "mobil";
   const W = mobil ? 390 : 1280, Hh = mobil ? 780 : 760;
@@ -1095,7 +1099,9 @@ function ritaHero() {
   [...$("h-skarm").children].forEach(b => b.classList.toggle("vald", b.dataset.s === H_SKARM));
   [...$("h-typ").children].forEach(b => b.classList.toggle("vald", b.dataset.t === (M.typ || "info")));
   $("h-mtext").value = M.text || ""; $("h-mtill").value = M.till || "";
-  $("h-jul").checked = H.slut.jul !== false;
+  [...$("h-sek").children].forEach(b => b.classList.toggle("vald", b.dataset.g === H_SEK));
+  $("h-heroval").style.display = H_SEK === "hero" ? "" : "none";
+  $("h-visa").style.visibility = H_SEK === "hero" ? "" : "hidden";
   const idag = new Date(); idag.setHours(0, 0, 0, 0);
   $("h-notis").textContent = DATA.heroStil !== "ny" ? "Obs: startsidan visar originalheron just nu. Välj Ny under Utseende för att det här ska synas på sajten."
     : M.text && M.till && new Date(M.till + "T00:00") < idag ? "Meddelandet har gått ut och syns inte längre på sajten." : "";
@@ -1107,6 +1113,8 @@ addEventListener("message", e => {
   if (e.origin !== location.origin) return;
   const m = e.data || {};
   if (m.typ === "hero-redo") { H_LADDAD = true; heroSkicka(); }
+  if (m.typ === "texter-redo") { texterSkicka(); if (H_SEK !== "hero") setTimeout(() => gaTill(H_SEK), 400); }
+  if (m.typ === "text-andring") { DATA.texter = DATA.texter || {}; if (m.varde) DATA.texter[m.nyckel] = m.varde; else delete DATA.texter[m.nyckel]; markeraAndrat(); }
   if (m.typ === "hero-andring") {
     const H = heroData(), [del, falt] = m.nyckel.split(".");
     let v = m.varde;
@@ -1117,6 +1125,7 @@ addEventListener("message", e => {
   }
 });
 addEventListener("resize", () => { if (!$("vy-hero").classList.contains("dold")) heroSkala(); });
+$("h-sek").onclick = e => { const b = e.target.closest("button"); if (!b) return; H_SEK = b.dataset.g; ritaHero(); gaTill(H_SEK); };
 $("h-visa").onclick = e => { const b = e.target.closest("button"); if (!b) return; H_VISA = b.dataset.visa; ritaHero(); };
 $("h-skarm").onclick = e => { const b = e.target.closest("button"); if (!b) return; H_SKARM = b.dataset.s; ritaHero(); };
 $("h-typ").onclick = e => {
@@ -1130,8 +1139,7 @@ $("h-typ").onclick = e => {
 $("h-mtext").oninput = () => { const M = heroData().meddelande; M.text = $("h-mtext").value; if (!M.typ) M.typ = "info"; heroSkicka(); markeraAndrat(); };
 $("h-mtill").onchange = () => { const M = heroData().meddelande; if ($("h-mtill").value) M.till = $("h-mtill").value; else delete M.till; ritaHero(); markeraAndrat(); };
 $("h-mbort").onclick = () => { heroData().meddelande = {}; ritaHero(); markeraAndrat(); };
-$("h-jul").onchange = () => { heroData().slut.jul = $("h-jul").checked; heroSkicka(); markeraAndrat(); };
-$("h-aterstall").onclick = () => { heroData().slut = { ...HERO_STD }; ritaHero(); markeraAndrat(); toast("Standardtexterna är tillbaka – tryck Spara hero"); };
+$("h-aterstall").onclick = () => { heroData().slut = { ...HERO_STD }; ritaHero(); markeraAndrat(); toast("Herons texter är tillbaka – tryck Spara"); };
 $("h-spara").onclick = () => $("m-spara").onclick();
 $("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else if (b.dataset.v === "vy-nyheter") { visaVy("vy-nyheter"); return ritaNyheter(); } else if (b.dataset.v === "vy-hero") { visaVy("vy-hero"); return ritaHero(); } else ritaLista(); visaVy(b.dataset.v); };
 

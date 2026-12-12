@@ -96,7 +96,8 @@
       "citat": "",
       "sasonger": [],
       "gulaKort": null,
-      "rodaKort": null
+      "rodaKort": null,
+      "slutat": true
     },
     {
       "id": "johan-bartoli",

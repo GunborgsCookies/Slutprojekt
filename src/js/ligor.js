@@ -1,5 +1,6 @@
 // Skytteliga och assistliga under Tabellen på startsidan.
-// Räknas automatiskt från matchprotokollen (data.json → matcher[].protokoll) som fylls i under Matcher i admin.
+// Har säsongen statistik inlagd under Spelare → Säsongsstatistik i admin (spelare.json → statistik[år]) används den.
+// Annars räknas listorna automatiskt från matchprotokollen (data.json → matcher[].protokoll).
 // Flikarna visas bara för säsonger som har minst ett ifyllt protokoll.
 (function () {
   const flikar = document.getElementById("lf-flikar");
@@ -19,9 +20,12 @@
     fetch("./src/data/spelare.json" + ts).then(r => r.json())
   ]).then(([data, sp]) => {
     const spelare = {}; (sp.spelare || []).forEach(s => spelare[s.id] = s);
+    const STAT = sp.statistik || {};
     const matcher = (data.matcher || []).filter(m => m.spelad && m.protokoll);
 
     const lista = (ar, nyckel) => {
+      if (STAT[ar]) return STAT[ar].map(r => ({ id: r.id, m: +r.matcher || 0, v: +r[nyckel] || 0 })).filter(x => x.v > 0 && spelare[x.id])
+        .sort((a, b) => b.v - a.v || a.m - b.m || spelare[a.id].namn.localeCompare(spelare[b.id].namn, "sv")).slice(0, 5);
       const sum = {};
       matcher.filter(m => String(m.datum || "").startsWith(String(ar))).forEach(m => {
         const p = m.protokoll;
@@ -43,10 +47,10 @@
           <span class="lf-namn">${esc(s.namn)}${plats === 1 ? boll : ""}<small>${x.m} ${x.m === 1 ? "match" : "matcher"}</small></span>
           <span class="lf-stapel"><i style="width:${Math.round(x.v / l[0].v * 100)}%;animation-delay:${i * 80}ms"></i></span>
           <span class="lf-tal">${x.v}</span></a></li>`;
-      }).join("")}</ul><p class="lf-fot">Räknas från matchprotokollen ${ar}.</p>`;
+      }).join("")}</ul><p class="lf-fot">${STAT[ar] ? `Säsongsstatistik ${ar}.` : `Räknas från matchprotokollen ${ar}.`}</p>`;
     };
     const rita = ar => {
-      const harProt = matcher.some(m => String(m.datum || "").startsWith(String(ar)));
+      const harProt = !!STAT[ar] || matcher.some(m => String(m.datum || "").startsWith(String(ar)));
       flikar.hidden = !harProt;
       if (!harProt) { visaFlik("tabell"); return; }
       document.getElementById("lf-mal").innerHTML = html(lista(ar, "mal"), ar, "mål");

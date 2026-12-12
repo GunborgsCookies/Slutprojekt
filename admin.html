@@ -281,6 +281,14 @@
     .forhand .fakta span { display: block; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: #8a929b; }
     .forhand .fakta b { font: 600 19px/1.2 'Cormorant Garamond', serif; }
     .lirval { display: flex; gap: 12px; align-items: center; }
+    .kl-rad { background: #fff; padding: 12px; display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+    .kl-tumme { width: 96px; aspect-ratio: 16/9; background: #dfe2e6 center/cover; display: grid; place-items: center; font-size: 11px; color: #8a929b; text-align: center; }
+    .kl-falt { display: grid; gap: 6px; min-width: 0; }
+    .kl-falt input { width: 100%; border: 1px solid #cfd3d8; background: #fff; padding: 11px 12px; font-size: 16px; border-radius: 0; outline: none; transition: border-color .2s; }
+    .kl-falt input:focus { border-color: var(--gold); }
+    .kl-knappar { display: flex; gap: 6px; margin-top: 2px; }
+    .kl-knappar button { padding: 6px 10px; font-size: 12px; margin: 0; }
+    .kl-fel { font-size: 12px; color: #c0443f; }
     .lirval .ltumme { width: 64px; height: 80px; flex: none; background: #dfe2e6 center 20%/cover; }
     .lirval label.knapp, .lirval button.knapp { margin: 0; padding: 10px 14px; font-size: 12px; }
     .lir { display: grid; grid-template-columns: 38% 1fr; background: #0b1622; color: #fff; margin: 32px 0; overflow: hidden; }
@@ -600,6 +608,11 @@
   </div>
   <div class="falt"><label for="l-text">Motivering <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label><input id="l-text" placeholder="Styrde mittfältet och satte 2–1" /></div>
 
+  <h2 class="sektion">Klipp från matchen</h2>
+  <p class="hjalp" style="margin:-4px 0 10px">Lägg upp klippet på YouTube (gärna som <b>olistat</b>) och klistra in länken här. Det första klippet visas stort, resten två och två under. Fungerar även med YouTube Shorts.</p>
+  <ul class="lista" id="k-lista"></ul>
+  <button type="button" class="knapp sek hel" id="k-ny" style="margin-top:10px">+ Lägg till klipp</button>
+
   <h2 class="sektion">Övrigt</h2>
   <div class="falt">
     <label>Bild <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label>
@@ -747,7 +760,7 @@ async function kollaPubl() {
 /* ================== DATA ================== */
 let DATA = { matcher: [] }, DATA_SHA = null, ANDRAT = false, VALT_AR = null, REF_AR = null;
 let KANDA_LAG = {}, NYA_LOGGOR = {}, N_LOGGA = null;
-let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, NY_LBILD = null, NY_KBILD = null, FILTER = "alla";
+let MATCHER = [], REFERAT = {}, REF_SHA = null, SPELARE = [], AKTIV = null, NY_BILD = null, NY_LBILD = null, NY_KBILD = null, KLIPP = [], FILTER = "alla";
 
 async function laddaAllt() {
   const [m, r, s] = await Promise.all([hamtaFil(MATCH_FIL), hamtaFil(REF_FIL), hamtaFil(SPEL_FIL).catch(() => ({ data: {} }))]);
@@ -823,6 +836,7 @@ function oppna(id) {
   $("tumme").style.backgroundImage = v.bild ? `url(${v.bild})` : "";
   $("l-bild").dataset.befintlig = v.lbild || ""; $("l-text").value = v.ltext || "";
   $("l-tumme").style.backgroundImage = v.lbild ? `url(${v.lbild})` : "";
+  KLIPP = JSON.parse(JSON.stringify(r.klipp || [])).map(k => ({ ...k, lank: k.lank || (k.yt ? "https://youtu.be/" + k.yt : "") })); ritaKlipp();
   $("k-bild").dataset.befintlig = v.kbild || ""; $("k-bild").value = ""; $("k-tumme").style.backgroundImage = v.kbild ? `url(${v.kbild})` : "";
   $("radera").classList.toggle("dold", !REFERAT[id]);
   $("publicera").textContent = REFERAT[id] ? "Uppdatera" : "Publicera";
@@ -842,6 +856,7 @@ function lasFormular() {
     text: $("f-text").value.split(/\n\s*\n/).map(s => s.trim().replace(/\n/g, " ")).filter(Boolean).map(tillHtml),
     fakta,
     ...($("k-bild").dataset.befintlig ? { avBild: $("k-bild").dataset.befintlig } : {}),
+    ...(KLIPP.some(k => k.yt) ? { klipp: KLIPP.filter(k => k.yt).map(k => ({ yt: k.yt, ...(k.staende ? { staende: true } : {}), ...(k.titel ? { titel: k.titel } : {}), ...(k.text ? { text: k.text } : {}) })) } : {}),
     ...(($("l-bild").dataset.befintlig || $("l-text").value.trim()) && $("f-lirare").value.trim()
       ? { lirare: { bild: $("l-bild").dataset.befintlig || "", text: $("l-text").value.trim() } } : {})
   };
@@ -1681,6 +1696,43 @@ $("l-bild").onchange = async e => {
   try { NY_LBILD = await forminskaBild(f, 1000); $("l-tumme").style.backgroundImage = `url(${NY_LBILD})`; }
   catch { toast("Kunde inte läsa bilden", "err"); }
 };
+// --- Klipp från matchen (YouTube-länkar) ---
+function ytId(lank) {
+  const s = String(lank || "").trim();
+  const m = s.match(/(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/i) || s.match(/^([\w-]{11})$/);
+  return m ? { yt: m[1], staende: /\/shorts\//i.test(s) } : null;
+}
+function ritaKlipp() {
+  $("k-lista").innerHTML = KLIPP.map((k, i) => `
+    <li class="kl-rad" data-i="${i}">
+      <div class="kl-tumme" style="${k.yt ? `background-image:url('https://i.ytimg.com/vi/${esc(k.yt)}/mqdefault.jpg')` : ""}">${k.yt ? "" : "Ingen film"}</div>
+      <div class="kl-falt">
+        <input data-k="lank" value="${esc(k.lank || "")}" placeholder="Klistra in YouTube-länk" inputmode="url" />
+        ${k.lank && !k.yt ? `<span class="kl-fel">Hittar ingen YouTube-film i länken</span>` : ""}
+        <input data-k="titel" value="${esc(k.titel || "")}" placeholder="Rubrik, t.ex. Målet till 3–1" maxlength="60" />
+        <input data-k="text" value="${esc(k.text || "")}" placeholder="Bildtext (valfri)" maxlength="140" />
+        <div class="kl-knappar">
+          <button type="button" class="knapp sek" data-kf="upp" ${i === 0 ? "disabled" : ""} aria-label="Flytta upp">▲</button>
+          <button type="button" class="knapp sek" data-kf="ner" ${i === KLIPP.length - 1 ? "disabled" : ""} aria-label="Flytta ner">▼</button>
+          <button type="button" class="knapp fara" data-kf="bort">Ta bort</button>
+        </div>
+      </div>
+    </li>`).join("");
+}
+$("k-lista").addEventListener("input", e => {
+  const f = e.target.dataset.k, i = +e.target.closest("[data-i]").dataset.i; if (!f) return;
+  KLIPP[i][f] = e.target.value.trim();
+  if (f === "lank") { const r = ytId(KLIPP[i].lank); KLIPP[i].yt = r ? r.yt : ""; KLIPP[i].staende = !!(r && r.staende); }
+});
+$("k-lista").addEventListener("change", e => { if (e.target.dataset.k === "lank") ritaKlipp(); });
+$("k-lista").addEventListener("click", e => {
+  const b = e.target.closest("[data-kf]"); if (!b) return;
+  const i = +b.closest("[data-i]").dataset.i, j = b.dataset.kf === "upp" ? i - 1 : i + 1;
+  if (b.dataset.kf === "bort") KLIPP.splice(i, 1); else [KLIPP[i], KLIPP[j]] = [KLIPP[j], KLIPP[i]];
+  ritaKlipp();
+});
+$("k-ny").onclick = () => { KLIPP.push({ lank: "", yt: "", titel: "", text: "" }); ritaKlipp(); const ins = $("k-lista").querySelectorAll('[data-k="lank"]'); ins[ins.length - 1].focus(); };
+
 $("k-bild").onchange = async e => {
   const f = e.target.files[0]; if (!f) return;
   try { NY_KBILD = await forminskaBild(f, 400); $("k-tumme").style.backgroundImage = `url(${NY_KBILD})`; }

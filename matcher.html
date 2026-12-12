@@ -132,6 +132,24 @@
     @media (max-width:420px){.kom-namn{font-size:21px}.kom-skylt{padding-right:18px}}
     @media (prefers-reduced-motion:reduce){.kom *{animation-duration:.01s!important;animation-delay:0s!important}}
     
+    /* klipp från matchen (YouTube) */
+    .klipp { margin: 30px 0 34px; }
+    .klipp-ram { position: relative; display: block; width: 100%; aspect-ratio: 16/9; padding: 0; border: 0; background: #0b1622 center/cover; overflow: hidden; cursor: pointer; box-shadow: 0 18px 40px rgba(10,18,26,.25); }
+    .klipp.staende .klipp-ram { aspect-ratio: 9/16; max-width: 340px; margin: 0 auto; }
+    .klipp-ram::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,18,26,.85) 0%, rgba(10,18,26,.15) 55%, rgba(10,18,26,.3) 100%); transition: opacity .3s; }
+    .klipp-ram iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 3; }
+    .klipp-play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 74px; height: 74px; transform: translate(-50%, -50%); border-radius: 50%; background: #A68F55; display: grid; place-items: center; box-shadow: 0 0 0 8px rgba(166,143,85,.25); transition: transform .2s; }
+    .klipp-ram:hover .klipp-play, .klipp-ram:focus-visible .klipp-play { transform: translate(-50%, -50%) scale(1.08); }
+    .klipp-play svg { width: 28px; height: 28px; margin-left: 4px; }
+    .klipp-txt { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 14px; color: #fff; text-align: left; }
+    .klipp-etik { font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #d9c48c; }
+    .klipp-titel { display: block; margin-top: 6px; font: 700 24px/1.1 'Cormorant Garamond', serif; text-transform: uppercase; letter-spacing: .02em; }
+    .klipp-under { margin-top: 8px; font: 400 13px/1.4 'Source Sans Pro', sans-serif; color: #6b7480; }
+    .klipp-rad { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 30px 0 34px; align-items: start; }
+    .klipp-rad .klipp { margin: 0; }
+    .klipp-rad .klipp-titel { font-size: 19px; }
+    .klipp-rad .klipp-play { width: 54px; height: 54px; }
+    @media (max-width: 520px) { .klipp-rad { grid-template-columns: 1fr; } .klipp-play { width: 58px; height: 58px; } .klipp-play svg { width: 22px; height: 22px; } .klipp-titel { font-size: 19px; } }
     .r-exempel { display: inline-block; background: #fff3cd; color: #7a5b00; font-family: 'Source Sans Pro', sans-serif; font-size: 12px; padding: 4px 10px; margin-bottom: 16px; letter-spacing: .06em; }
     @media (min-width: 768px) {
       .m-top h2 { font-size: 64px; }
@@ -291,6 +309,23 @@ Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
       </div>
     </div>`;
   };
+  // Klipp från matchen: YouTube-filmer. Stillbilden visas först – YouTube laddas inte förrän man trycker på play.
+  const PLAY = '<svg viewBox="0 0 24 24" fill="#0A121A" aria-hidden="true"><path d="M6 4l15 8-15 8z"/></svg>';
+  const ettKlipp = k => `<figure class="klipp${k.staende ? " staende" : ""}">
+      <button type="button" class="klipp-ram" data-yt="${escK(k.yt)}" aria-label="Spela klippet: ${escK(k.titel || "klipp från matchen")}" style="background-image:url('https://i.ytimg.com/vi/${escK(k.yt)}/hqdefault.jpg')">
+        <span class="klipp-play">${PLAY}</span>
+        <span class="klipp-txt"><span class="klipp-etik">▸ Klipp från matchen</span>${k.titel ? `<span class="klipp-titel">${escK(k.titel)}</span>` : ""}</span>
+      </button>${k.text ? `<figcaption class="klipp-under">${escK(k.text)}</figcaption>` : ""}</figure>`;
+  const klippHtml = r => {
+    const l = (r.klipp || []).filter(k => /^[\w-]{11}$/.test(k.yt || ""));
+    if (!l.length) return "";
+    return ettKlipp(l[0]) + (l.length > 1 ? `<div class="klipp-rad">${l.slice(1).map(ettKlipp).join("")}</div>` : "");
+  };
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".klipp-ram[data-yt]");
+    if (!b || b.querySelector("iframe")) return;
+    b.insertAdjacentHTML("beforeend", `<iframe src="https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Klipp från matchen" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
+  });
   const visa = () => {
     const id = location.hash.slice(1), x = alla.find(y => y.id === id && y.spelad), r = REFERAT[id];
     document.getElementById("lista").style.display = x ? "none" : "";
@@ -308,6 +343,7 @@ Promise.all([fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
       ${komKort(r)}
       ${r.ingress ? `<p class="ingress">${r.ingress}</p>` : ""}
       ${r.text.map(t => `<p>${t}</p>`).join("")}
+      ${klippHtml(r)}
       ${(r.fakta || []).length ? `<div class="r-fakta">${r.fakta.map(([k, val]) => `<div><span>${k}</span><b>${val}</b></div>`).join("")}</div>` : ""}
       ${lirKort(r)}`
       : `<p class="r-tom">Inget referat har skrivits för den här matchen ännu.</p>`;

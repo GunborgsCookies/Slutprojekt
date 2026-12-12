@@ -118,6 +118,18 @@
       #hero .h2-m p { margin: 0; font: 600 13px/1.15 'Source Sans Pro', sans-serif; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
       #hero .h2-m p small { display: block; font-weight: 400; font-size: 11px; color: rgba(255,255,255,.55); margin-top: 3px; }
       #hero .h2-m b { font: 600 24px/1 'Cormorant Garamond', serif; font-variant-numeric: lining-nums; white-space: nowrap; }
+      #hero .h2-m { position: relative; }
+      #hero .h2-m-ref { position: absolute; top: -10px; right: 10px; padding: 3px 7px; background: #A68F55; color: #0A121A; font: 700 9px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+      #hero .h2-ref { display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 8px 16px 8px 8px; max-width: 100%; background: rgba(10,18,26,.72); border: 1px solid rgba(217,196,140,.3); border-left: 3px solid #A68F55; color: #fff; text-decoration: none; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background .2s, transform .2s; }
+      #hero .h2-ref:hover { background: rgba(10,18,26,.92); transform: translateY(-2px); }
+      #hero .h2-ref-foto { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 2px solid #A68F55; background: #16263a center/cover; display: grid; place-items: center; font: 700 16px/1 'Cormorant Garamond', serif; color: #d9c48c; filter: grayscale(1); }
+      #hero .h2-ref-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+      #hero .h2-ref-etik { display: flex; align-items: center; gap: 7px; font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #d9c48c; }
+      #hero .h2-ref-etik i { width: 7px; height: 7px; border-radius: 50%; background: #e74c3c; box-shadow: 0 0 0 3px rgba(231,76,60,.25); animation: h2ref 1.4s infinite; }
+      @keyframes h2ref { 50% { opacity: .25; } }
+      #hero .h2-ref b { font: 600 20px/1.15 'Cormorant Garamond', serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #hero .h2-ref small { font: 400 12px/1.2 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #hero .h2-ref-pil { margin-left: 4px; color: #d9c48c; font-size: 18px; }
       @media (max-width: 900px) {
         #hero .h2-topp { grid-template-columns: 1fr; gap: 28px; }
         #hero .h2-ruta { justify-self: stretch; max-width: none; }
@@ -126,7 +138,7 @@
         #hero .h2-m { scroll-snap-align: start; }
         #hero .h2-ton { background: linear-gradient(0deg, rgba(10,18,26,.96) 0%, rgba(10,18,26,.75) 55%, rgba(10,18,26,.55) 100%); }
       }
-      @media (prefers-reduced-motion: reduce) { #hero .h2-kick i { animation: none; } }
+      @media (prefers-reduced-motion: reduce) { #hero .h2-kick i, #hero .h2-ref-etik i { animation: none; } }
       ${RED ? `#hero [data-e] { outline: 1px dashed rgba(217,196,140,.6); outline-offset: 5px; cursor: text; min-width: 2em; display: inline-block; }
       #hero [data-e]:hover { outline-color: #d9c48c; }
       #hero .h2-text [data-e] { display: inline; }
@@ -178,9 +190,20 @@
       vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
+    // "Nytt referat": den senaste av de fem senaste matcherna som har ett referat visas som en skylt under knapparna
+    const refM = spelade.slice(-5).reverse().find(m => referat[m.id]);
+    if (refM && !nyss) {
+      const R = referat[refM.id], namn = String(R.av || "").split(",")[0].trim();
+      const bild = R.avBild || ({ "filip jäätmaa": "./assets/kommentator-filip.jpg" })[namn.toLowerCase()] || "";
+      const init = namn.split(/\s+/).map(w => w[0] || "").slice(0, 2).join("").toUpperCase();
+      vanster += `<a class="h2-ref" href="./matcher.html#${encodeURIComponent(refM.id)}">
+        <span class="h2-ref-foto"${bild ? ` style="background-image:url('${esc(bild)}')"` : ""}>${bild ? "" : esc(init)}</span>
+        <span class="h2-ref-txt"><span class="h2-ref-etik"><i></i>Nytt referat</span><b>${esc(R.rubrik || "Läs referatet")}</b><small>${esc(refM.motstandare)} ${esc(refM.resultat.replace("-", "–"))}${namn ? " · av " + esc(namn) : ""}</small></span>
+        <span class="h2-ref-pil" aria-hidden="true">→</span></a>`;
+    }
     const form = spelade.slice(-5).reverse().map(m => {
       const [a, b] = m.resultat.split(/[–-]/); const d = datum(m.datum);
-      return `<a class="h2-m ${utfall(m.resultat)}" href="./matcher.html#${encodeURIComponent(m.id)}">${m.logga ? `<img src="${esc(m.logga)}" alt="">` : "<span></span>"}<p>${esc(m.motstandare)}<small>${d.getDate()} ${MAN[d.getMonth()]}</small></p><b>${esc(a)}–${esc(b)}</b></a>`;
+      return `<a class="h2-m ${utfall(m.resultat)}" href="./matcher.html#${encodeURIComponent(m.id)}">${referat[m.id] ? `<span class="h2-m-ref">Referat</span>` : ""}${m.logga ? `<img src="${esc(m.logga)}" alt="">` : "<span></span>"}<p>${esc(m.motstandare)}<small>${d.getDate()} ${MAN[d.getMonth()]}</small></p><b>${esc(a)}–${esc(b)}</b></a>`;
     }).join("");
 
     hero.insertAdjacentHTML("beforeend", `<div class="h2 h2-ton"></div><div class="h2 h2-in">

@@ -132,7 +132,11 @@
       #hero .h2-text [data-e] { display: inline; }
       #hero [data-e]:focus { outline: 2px solid #d9c48c; background: rgba(217,196,140,.1); }
       #hero [data-e]:empty::before { content: attr(data-tom); opacity: .45; }
-      #hero .h2-in a { pointer-events: none; }` : ""}
+      #hero .h2-in a { pointer-events: none; }
+      #intro [data-e] { outline: 1px dashed rgba(140,119,63,.7); outline-offset: 5px; cursor: text; min-width: 4em; display: inline-block; }
+      #intro [data-e]:hover { outline-color: #8C773F; }
+      #intro [data-e]:focus { outline: 2px solid #A68F55; background: rgba(166,143,85,.10); }
+      #intro [data-e]:empty::before { content: attr(data-tom); opacity: .45; }` : ""}
     </style>`);
 
     // --- innehåll ---
@@ -170,11 +174,8 @@
         <div class="h2-info"><span>Avspark <b>${esc(nasta.tid)}</b></span><span><b>${esc(nasta.arena)}</b></span></div>${knappar}`;
       hoger = installd ? `<small>Avspark</small><div class="h2-nu">Matchen är inställd</div>${tabRader}` : `<small>Avspark om</small><div class="h2-tid" id="h2-tid"></div>${tabRader}`;
     } else {
-      // Julhälsning syns 1 december – 6 januari
-      // "Extra rad" (t.ex. julhälsning) – visas när den har text; ändras/tas bort i admin
       const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
-      vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${SLUT.julText || ed ? `<div class="h2-jul"><span${E("slut.julText", "Extra rad, t.ex. julhälsning …")}>${fyll(SLUT.julText)}</span></div>` : ""}
-        ${SLUT.text || SLUT.slutrad || ed ? `<p class="h2-text"><span${E("slut.text", "Text …")}>${fyll(SLUT.text)}</span>${SLUT.slutrad || ed ? ` <b${E("slut.slutrad", "Avslutning …")}>${fyll(SLUT.slutrad)}</b>` : ""}</p>` : ""}${knappar}`;
+      vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
     const form = spelade.slice(-5).reverse().map(m => {
@@ -187,8 +188,26 @@
       ${form ? `<div class="h2-form"><span>Senaste</span>${form}</div>` : ""}
     </div>`);
 
+    // --- intro under heron: texten från "säsongen slut" när säsongen är över, annars texten för säsongen ---
+    const intro = document.getElementById("intro");
+    if (intro) {
+      const slutLage = !nyss && !nasta, del = slutLage ? "slut" : "lopande";
+      const T = slutLage ? { text: SLUT.text, slutrad: SLUT.slutrad, extra: SLUT.julText } : (H.lopande || {});
+      const extraNyckel = slutLage ? "julText" : "extra";
+      // inget ensamt ord på sista raden (t.ex. "2027!")
+      const rad = t => RED ? fyll(t) : fyll(t).replace(/ (\S+)$/, "&nbsp;$1");
+      const har = k => !!(T[k] && String(T[k]).trim());
+      const visa = RED || har("text") || har("slutrad") || har("extra");
+      intro.hidden = !visa;
+      intro.querySelector(".in").innerHTML = !visa ? "" : `<div class="orn"><i></i><b></b><i></i></div>
+        ${har("text") || RED ? `<p class="it"><span${E(del + ".text", slutLage ? "Text …" : "Text under säsongen …")}>${rad(T.text)}</span></p>` : ""}
+        ${har("slutrad") || RED ? `<p class="slut"><span${E(del + ".slutrad", "Fet rad (valfri) …")}>${rad(T.slutrad)}</span></p>` : ""}
+        ${har("extra") || RED ? `<p class="extra"><span${E(del + "." + extraNyckel, "Extra rad, t.ex. julhälsning (valfri) …")}>${rad(T.extra)}</span></p>` : ""}
+        <div class="sign">— Fiumelago</div>`;
+    }
+
     // --- redigering: skicka ändringar till admin ---
-    if (RED) hero.querySelectorAll("[data-e]").forEach(el => {
+    if (RED) document.querySelectorAll("#hero [data-e], #intro [data-e]").forEach(el => {
       el.addEventListener("input", () => parent.postMessage({ typ: "hero-andring", nyckel: el.dataset.e, varde: el.textContent.replace(/\s+/g, " ").trim() }, location.origin));
       el.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } });
     });

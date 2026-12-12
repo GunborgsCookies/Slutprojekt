@@ -187,7 +187,20 @@
       "spelad": true,
       "arena": "Kvickentorps BP",
       "logga": "./assets/icons/lag/bondegatans-bajare-ff-1796680596914.png",
-      "korpenId": 128257
+      "korpenId": 128257,
+      "protokoll": {
+        "spelade": [
+          "richard-hansson"
+        ],
+        "mal": {
+          "richard-hansson": 1
+        },
+        "assist": {},
+        "gula": {},
+        "roda": {},
+        "mv": null,
+        "lirare": "richard-hansson"
+      }
     }
   ],
   "korpen": {

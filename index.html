@@ -60,7 +60,8 @@
   <script src="https://unpkg.com/alpinejs" defer></script>
   <script src="./src/js/aretsspelare.js?v=3" defer></script>
   <script src="./src/js/spelarlank.js?v=4" defer></script>
-  <script src="./src/js/texter.js?v=1" defer></script>
+  <script src="./src/js/texter.js?v=2" defer></script>
+  <script src="./src/js/trofeer.js?v=1" defer></script>
   <!-- Mobil: ingen sidledsdragning, och mörk yta när man drar förbi toppen/botten (matchar meny och sidfot) -->
   <style>html { background: #0A121A; overflow-x: clip; } body { overflow-x: clip; }</style>
 </head>
@@ -863,7 +864,7 @@
   <p class="tl-under">För muspekaren över eller tryck på ett år.</p>
   <div class="tl-ruta" role="status"></div>
   <div class="tl-spar"></div>
-  <script src="./src/js/tidslinje.js" defer></script>
+  <script src="./src/js/tidslinje.js?v=2" defer></script>
 </div>
 
           <!-- KURIOSA -->
@@ -1176,8 +1177,8 @@
 
 </div>
 
- <!-- TROPHY ROOM -->
-<section class="w-full bg-[#E4E4E4] pt-[100px] pb-[80px]">
+ <!-- TROPHY ROOM (troféerna ritas av src/js/trofeer.js) -->
+<section id="trofeer" class="w-full bg-[#E4E4E4] pt-[100px] pb-[80px]">
   <div class="px-4 text-[#0A121A]">
     <div class="max-w-[960px] mx-auto">
 
@@ -1192,19 +1193,19 @@
         <div class="tm-rad">
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
-            <h3 data-t="tr1-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Division 3-mästare – Korpen Stockholm
             </h3>
-            <p data-t="tr1-text" class="font-source leading-relaxed">
+            <p class="font-source leading-relaxed">
               En stark säsong som kröntes med serieseger efter hårt arbete, laganda och taktisk disciplin. Ett mästerskap vi sent kommer glömma.
             </p>
           </div>
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2014</span></div>
-            <h3 data-t="tr2-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Hozer Cup – Turneringsvinst 2014
             </h3>
-      <p data-t="tr2-text" class="font-source leading-relaxed">
+      <p class="font-source leading-relaxed">
   En intensiv och dramatisk turnering där Fiumelago säkrade guldet efter en legendarisk final. Lagets defensiv satte tonen – ett minne för livet.
 </p>
 
@@ -1220,10 +1221,10 @@
           </div>
           <div>
             <div class="tm-topp"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="currentColor" d="M14 6h20v4h7v5c0 5.5-3.9 9.9-9.1 10.8A10.9 10.9 0 0 1 26 31.7V36h6v6H16v-6h6v-4.3a10.9 10.9 0 0 1-5.9-5.9C10.9 24.9 7 20.5 7 15v-5h7V6Zm0 8h-3v1c0 3 1.7 5.5 4.2 6.6-.8-1.9-1.2-3.9-1.2-6.1V14Zm20 0v1.5c0 2.2-.4 4.2-1.2 6.1 2.5-1.1 4.2-3.6 4.2-6.6v-1h-3Z"/></svg><span>2015</span></div>
-            <h3 data-t="tr3-rubrik" class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
+            <h3 class="font-cormorant text-[20px] uppercase text-[#A68F55] mb-2">
               Sportfixaren Cup – Segrare 10 oktober 2015
             </h3>
-            <p data-t="tr3-text" class="font-source leading-relaxed">
+            <p class="font-source leading-relaxed">
               Cuptriumf på höstkanten med hög moral och vass offensiv. En klassisk insats i klubbens historia som satte oss på kartan.
             </p>
           </div>

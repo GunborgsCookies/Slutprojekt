@@ -140,6 +140,21 @@
     .ny-oppna .n { font-weight: 600; line-height: 1.3; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
     .ny-oppna:hover .n { color: var(--gold-d); }
     .ny-dold-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .1em; background: #d9d6cf; color: #4a525c; padding: 2px 5px; margin-left: 6px; vertical-align: 1px; }
+    /* troféer + tidslinje */
+    .ed-rad { background: #fff; }
+    .ed-rad.oppen { box-shadow: inset 3px 0 0 var(--gold); }
+    .ed-topp { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; }
+    .ed-ar { font: 700 20px/1 'Cormorant Garamond', serif; color: var(--gold-d); font-variant-numeric: lining-nums; }
+    .ed-oppna { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font: inherit; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ed-oppna small { display: block; font-weight: 400; font-size: 12px; color: #8a929b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ed-oppna:hover { color: var(--gold-d); }
+    .ed-form { padding: 4px 14px 14px; border-top: 1px solid #eee; }
+    .ed-form .falt { margin: 12px 0 0; }
+    .ed-form .falt textarea { min-height: 90px; }
+    .ed-par { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ed-bild { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .ed-bild .t { width: 72px; height: 48px; background: #dfe2e6 center/cover; }
+    .ed-bort { margin-top: 14px; }
     .ny-flytt { display: flex; flex-direction: column; gap: 2px; }
     .ny-flytt button { width: 32px; height: 24px; background: #f1efe9; border: 0; cursor: pointer; color: var(--navy); font-size: 12px; }
     .ny-flytt button:hover:not(:disabled) { background: var(--gold); }
@@ -369,7 +384,7 @@
 <main class="sida dold" id="vy-hero">
   <h1>Startsidan</h1>
   <p class="under">Välj en del av startsidan och tryck på en text med prickad ram – skriv direkt. Matcher, resultat, tabell och spelare fylls i av sig själv. Tömmer du en text kommer originaltexten tillbaka.</p>
-  <div class="filter" id="h-sek" style="margin-bottom:10px"><button data-g="hero" class="vald">Heron</button><button data-g="film-etikett">Nyheter</button><button data-g="laget-rubrik">Laget</button><button data-g="pens-rubrik">Pensionerade</button><button data-g="historia-rubrik">Historia</button><button data-g="tr1-rubrik">Trophy Room</button><button data-g="kontakt-text">Kontakt</button></div>
+  <div class="filter" id="h-sek" style="margin-bottom:10px"><button data-g="hero" class="vald">Heron</button><button data-g="film-etikett">Nyheter</button><button data-g="laget-rubrik">Laget</button><button data-g="pens-rubrik">Pensionerade</button><button data-g="historia-rubrik">Historia</button><button data-g="trofeer">Trophy Room</button><button data-g="kontakt-text">Kontakt</button></div>
   <div class="h-verktyg">
     <div class="filter" id="h-visa"><button data-visa="nasta">Nästa match</button><button data-visa="slut">Säsongen slut</button></div>
     <div class="filter" id="h-skarm"><button data-s="dator" class="vald">Dator</button><button data-s="mobil">Mobil</button></div>
@@ -388,6 +403,20 @@
 
   <p class="hjalp" style="margin:24px 0 8px">Herons texter tillbaka som de var från början:</p>
   <button class="knapp sek" id="h-aterstall" type="button">Återställ herons texter</button>
+  </div>
+
+  <div id="h-trofeer" style="display:none">
+  <h2 class="sektion">Troféer</h2>
+  <p class="hjalp" style="margin:-4px 0 12px">Visas i samma ordning som här. Tryck på en trofé för att ändra den – förhandsvisningen ovanför följer med.</p>
+  <ul class="lista" id="tr-lista"></ul>
+  <button class="knapp sek hel" id="tr-ny" type="button" style="margin-top:12px">+ Lägg till trofé</button>
+  </div>
+
+  <div id="h-tidslinje" style="display:none">
+  <h2 class="sektion">Tidslinjen</h2>
+  <p class="hjalp" style="margin:-4px 0 12px">Ett år per rad, sorteras av sig själv. Det senaste året blir den mörka pricken ("nu"). År utan händelse blir små streck.</p>
+  <ul class="lista" id="tl-lista"></ul>
+  <button class="knapp sek hel" id="tl-ny" type="button" style="margin-top:12px">+ Lägg till år</button>
   </div>
 
   <h2 class="sektion">Utseende</h2>
@@ -1062,6 +1091,11 @@ $("m-spara").onclick = async () => {
       DATA.matcher.forEach(m => { if (m.logga === url) m.logga = "./" + fil; });
       KANDA_LAG[lag] = "./" + fil; delete NYA_LOGGOR[lag];
     }
+    for (const h of DATA.tidslinje || []) if (String(h.bild || "").startsWith("data:")) {
+      const fil = `assets/tidslinje/${h.ar}-${Date.now()}.jpg`;
+      await sparaFil(fil, h.bild.split(",")[1], null, `Bild till tidslinjen ${h.ar}`);
+      h.bild = "./" + fil;
+    }
     const ut = { ...DATA, matcher: DATA.matcher.map(({ _ny, ...m }) => m).sort((a, b) => (a.datum + a.tid).localeCompare(b.datum + b.tid)) };
     const svar = await sparaFil(MATCH_FIL, b64enc(JSON.stringify(ut, null, 2)), DATA_SHA, "Uppdatera matcher och resultat");
     DATA_SHA = svar.content.sha; DATA = ut; ANDRAT = false;
@@ -1101,12 +1135,16 @@ function ritaHero() {
   $("h-mtext").value = M.text || ""; $("h-mtill").value = M.till || "";
   [...$("h-sek").children].forEach(b => b.classList.toggle("vald", b.dataset.g === H_SEK));
   $("h-heroval").style.display = H_SEK === "hero" ? "" : "none";
+  $("h-trofeer").style.display = H_SEK === "trofeer" ? "" : "none";
+  $("h-tidslinje").style.display = H_SEK === "historia-rubrik" ? "" : "none";
+  if (H_SEK === "trofeer") ritaTrofeer();
+  if (H_SEK === "historia-rubrik") ritaTidslinje();
   $("h-visa").style.visibility = H_SEK === "hero" ? "" : "hidden";
   const idag = new Date(); idag.setHours(0, 0, 0, 0);
   $("h-notis").textContent = DATA.heroStil !== "ny" ? "Obs: startsidan visar originalheron just nu. Välj Ny under Utseende för att det här ska synas på sajten."
     : M.text && M.till && new Date(M.till + "T00:00") < idag ? "Meddelandet har gått ut och syns inte längre på sajten." : "";
   const f = $("h-frame");
-  if (!f.getAttribute("src")) { H_LADDAD = false; f.src = "./index.html?redigera"; }
+  if (!f.getAttribute("src")) { H_LADDAD = false; f.src = "./index.html?redigera&ts=" + Date.now(); }
   heroSkala(); heroSkicka();
 }
 addEventListener("message", e => {
@@ -1114,6 +1152,8 @@ addEventListener("message", e => {
   const m = e.data || {};
   if (m.typ === "hero-redo") { H_LADDAD = true; heroSkicka(); }
   if (m.typ === "texter-redo") { texterSkicka(); if (H_SEK !== "hero") setTimeout(() => gaTill(H_SEK), 400); }
+  if (m.typ === "trofeer-redo") { TR_STD = m.std || []; if (H_SEK === "trofeer") ritaTrofeer(); trSkicka(); }
+  if (m.typ === "tidslinje-redo") { TL_STD = m.std || []; if (H_SEK === "historia-rubrik") ritaTidslinje(); tlSkicka(); }
   if (m.typ === "text-andring") { DATA.texter = DATA.texter || {}; if (m.varde) DATA.texter[m.nyckel] = m.varde; else delete DATA.texter[m.nyckel]; markeraAndrat(); }
   if (m.typ === "hero-andring") {
     const H = heroData(), [del, falt] = m.nyckel.split(".");
@@ -1141,6 +1181,144 @@ $("h-mtill").onchange = () => { const M = heroData().meddelande; if ($("h-mtill"
 $("h-mbort").onclick = () => { heroData().meddelande = {}; ritaHero(); markeraAndrat(); };
 $("h-aterstall").onclick = () => { heroData().slut = { ...HERO_STD }; ritaHero(); markeraAndrat(); toast("Herons texter är tillbaka – tryck Spara"); };
 $("h-spara").onclick = () => $("m-spara").onclick();
+
+/* ---- Troféer och tidslinje (Startsidan → Trophy Room / Historia) ----
+   Sparas i data.json som "trofeer" och "tidslinje". Tills något ändras visas det som står på sidan (TR_STD / TL_STD skickas från förhandsvisningen). */
+let TR_STD = [], TL_STD = [], TR_OPPEN = -1, TL_OPPEN = null, ED_BORT = null;
+const klon = l => JSON.parse(JSON.stringify(l));
+function trLista() { return DATA.trofeer || klon(TR_STD); }
+function tlLista() { return DATA.tidslinje || klon(TL_STD); }
+function frameSkicka(msg) { const f = $("h-frame"); if (f.contentWindow) f.contentWindow.postMessage(msg, location.origin); }
+function trSkicka(ga) { frameSkicka({ typ: "trofeer-visa", lista: DATA.trofeer || [], markera: H_SEK === "trofeer" && TR_OPPEN >= 0 ? TR_OPPEN : null, ga }); }
+function tlSkicka(ga) { frameSkicka({ typ: "tidslinje-visa", lista: DATA.tidslinje || [], oppna: H_SEK === "historia-rubrik" ? TL_OPPEN : null, ga }); }
+
+function ritaTrofeer() {
+  const l = trLista();
+  $("tr-lista").innerHTML = l.map((t, i) => `
+    <li class="ed-rad${i === TR_OPPEN ? " oppen" : ""}" data-i="${i}">
+      <div class="ed-topp">
+        <span class="ed-ar">${esc(t.ar)}</span>
+        <button class="ed-oppna" data-oppna="${i}">${esc(t.titel || "Ny trofé")}<small>${esc(t.text || "")}</small></button>
+        <span class="ny-flytt"><button data-upp="${i}" ${i === 0 ? "disabled" : ""} aria-label="Flytta upp">▲</button><button data-ner="${i}" ${i === l.length - 1 ? "disabled" : ""} aria-label="Flytta ner">▼</button></span>
+      </div>
+      ${i === TR_OPPEN ? `<div class="ed-form">
+        <div class="ed-par">
+          <div class="falt"><label>År</label><input data-f="ar" value="${esc(t.ar)}" inputmode="numeric" maxlength="12" /></div>
+          <div class="falt"><label>&nbsp;</label><div class="hjalp" style="margin:12px 0 0">Visas bredvid pokalen.</div></div>
+        </div>
+        <div class="falt"><label>Rubrik</label><input data-f="titel" value="${esc(t.titel)}" maxlength="80" /></div>
+        <div class="falt"><label>Text</label><textarea data-f="text" maxlength="400">${esc(t.text)}</textarea></div>
+        <div class="falt"><label>Länk (valfri)</label><input data-f="lank" value="${esc(t.lank)}" placeholder="https://…" inputmode="url" />
+          <div class="hjalp">T.ex. ett referat eller en artikel. Lämna tomt för ingen länk.</div></div>
+        <div class="falt"><label>Länkens text</label><input data-f="lanktext" value="${esc(t.lanktext)}" placeholder="Läs mer" maxlength="60" /></div>
+        <button class="knapp fara ed-bort" data-bort="tr${i}">${ED_BORT === "tr" + i ? "Tryck igen för att ta bort" : "Ta bort trofén"}</button>
+      </div>` : ""}
+    </li>`).join("");
+}
+$("tr-lista").onclick = e => {
+  const o = e.target.closest("[data-oppna]");
+  if (o) { TR_OPPEN = TR_OPPEN === +o.dataset.oppna ? -1 : +o.dataset.oppna; ED_BORT = null; ritaTrofeer(); return trSkicka(true); }
+  const b = e.target.closest("[data-upp],[data-ner]");
+  if (b && !b.disabled) {
+    const i = +(b.dataset.upp ?? b.dataset.ner), j = b.dataset.upp != null ? i - 1 : i + 1, l = DATA.trofeer = trLista();
+    [l[i], l[j]] = [l[j], l[i]]; if (TR_OPPEN === i) TR_OPPEN = j; else if (TR_OPPEN === j) TR_OPPEN = i;
+    markeraAndrat(); ritaTrofeer(); return trSkicka(true);
+  }
+  const t = e.target.closest("[data-bort]");
+  if (t) {
+    if (ED_BORT !== t.dataset.bort) { ED_BORT = t.dataset.bort; return ritaTrofeer(); }
+    const l = DATA.trofeer = trLista(); l.splice(TR_OPPEN, 1); TR_OPPEN = -1; ED_BORT = null;
+    markeraAndrat(); ritaTrofeer(); trSkicka(); toast("Trofén är borttagen – tryck Spara startsidan");
+  }
+};
+$("tr-lista").oninput = e => {
+  const f = e.target.dataset.f; if (!f) return;
+  const l = DATA.trofeer = trLista(); l[TR_OPPEN][f] = e.target.value.trim();
+  const rad = e.target.closest(".ed-rad");
+  if (f === "ar") rad.querySelector(".ed-ar").textContent = e.target.value;
+  if (f === "titel" || f === "text") rad.querySelector(".ed-oppna").innerHTML = `${esc(l[TR_OPPEN].titel || "Ny trofé")}<small>${esc(l[TR_OPPEN].text)}</small>`;
+  markeraAndrat(); trSkicka();
+};
+$("tr-ny").onclick = () => {
+  const l = DATA.trofeer = trLista();
+  l.push({ ar: String(DATA.aktivSasong || new Date().getFullYear()), titel: "", text: "", lank: "", lanktext: "" });
+  TR_OPPEN = l.length - 1; ED_BORT = null; markeraAndrat(); ritaTrofeer(); trSkicka(true);
+  const i = $("tr-lista").querySelector('[data-f="titel"]'); if (i) { i.focus(); i.scrollIntoView({ block: "center", behavior: "smooth" }); }
+};
+
+function tlSortera(l) { return l.sort((a, b) => (parseInt(a.ar, 10) || 0) - (parseInt(b.ar, 10) || 0)); }
+function ritaTidslinje() {
+  const l = tlSortera(tlLista()), sist = Math.max(...l.map(h => parseInt(h.ar, 10) || 0));
+  $("tl-lista").innerHTML = l.map(h => {
+    const ar = parseInt(h.ar, 10), oppen = ar === TL_OPPEN;
+    const info = [h.div ? `Division ${h.div}` : "", h.plac || "", h.pokal ? "🏆" : "", h.bild ? "bild" : "", ar === sist ? "nu" : ""].filter(Boolean).join(" · ");
+    return `
+    <li class="ed-rad${oppen ? " oppen" : ""}">
+      <div class="ed-topp" style="grid-template-columns:56px 1fr">
+        <span class="ed-ar">${esc(h.ar)}</span>
+        <button class="ed-oppna" data-oppna="${ar}">${esc(h.titel || "Utan rubrik")}<small>${esc(info || h.text || "")}</small></button>
+      </div>
+      ${oppen ? `<div class="ed-form">
+        <div class="ed-par">
+          <div class="falt"><label>År</label><input data-f="ar" type="number" min="2000" max="2100" value="${esc(h.ar)}" /></div>
+          <div class="falt"><label>Division</label><select data-f="div"><option value="">–</option>${[1, 2, 3, 4].map(d => `<option value="${d}" ${+h.div === d ? "selected" : ""}>Division ${d}</option>`).join("")}</select></div>
+        </div>
+        <div class="falt"><label>Rubrik</label><input data-f="titel" value="${esc(h.titel)}" maxlength="40" /></div>
+        <div class="falt"><label>Text</label><textarea data-f="text" maxlength="200">${esc(h.text)}</textarea></div>
+        <div class="falt"><label>Placering (valfri)</label><input data-f="plac" value="${esc(h.plac)}" placeholder="T.ex. 3:a av 8" maxlength="20" /></div>
+        <label class="kryss" style="margin:14px 0 0"><input type="checkbox" data-f="pokal" ${h.pokal ? "checked" : ""} /> Vann något det året (guldprick och pokal)</label>
+        <div class="falt"><label>Bild (valfri)</label><div class="ed-bild">
+          ${h.bild ? `<span class="t" style="background-image:url('${esc(h.bild)}')"></span>` : ""}
+          <label class="knapp sek">${h.bild ? "Byt bild" : "Välj bild"}<input type="file" accept="image/*" data-bild hidden /></label>
+          ${h.bild ? `<button class="knapp fara" data-utanbild>Ta bort bilden</button>` : ""}
+        </div></div>
+        <button class="knapp fara ed-bort" data-bort="tl${ar}">${ED_BORT === "tl" + ar ? "Tryck igen för att ta bort" : "Ta bort året"}</button>
+      </div>` : ""}
+    </li>`;
+  }).join("");
+}
+function tlOppen() { return tlLista().find(h => parseInt(h.ar, 10) === TL_OPPEN); }
+$("tl-lista").onclick = e => {
+  const o = e.target.closest("[data-oppna]");
+  if (o) { TL_OPPEN = TL_OPPEN === +o.dataset.oppna ? null : +o.dataset.oppna; ED_BORT = null; ritaTidslinje(); return tlSkicka(true); }
+  if (e.target.closest("[data-utanbild]")) { DATA.tidslinje = tlLista(); delete tlOppen().bild; markeraAndrat(); ritaTidslinje(); return tlSkicka(); }
+  const t = e.target.closest("[data-bort]");
+  if (t) {
+    if (ED_BORT !== t.dataset.bort) { ED_BORT = t.dataset.bort; return ritaTidslinje(); }
+    DATA.tidslinje = tlLista().filter(h => parseInt(h.ar, 10) !== TL_OPPEN); TL_OPPEN = null; ED_BORT = null;
+    markeraAndrat(); ritaTidslinje(); tlSkicka(); toast("Året är borttaget – tryck Spara startsidan");
+  }
+};
+$("tl-lista").oninput = e => {
+  const f = e.target.dataset.f; if (!f || f === "ar") return;
+  DATA.tidslinje = tlLista(); const h = tlOppen(); if (!h) return;
+  const v = f === "pokal" ? e.target.checked : e.target.value.trim();
+  if (v === "" || v === false) delete h[f]; else h[f] = f === "div" ? +v : v;
+  if (f === "titel" || f === "text") e.target.closest(".ed-rad").querySelector(".ed-oppna").firstChild.textContent = h.titel || "Utan rubrik";
+  markeraAndrat(); tlSkicka();
+};
+$("tl-lista").onchange = async e => {
+  if (e.target.dataset.f === "pokal" || e.target.dataset.f === "div") return ritaTidslinje();
+  if (e.target.dataset.f === "ar") {
+    const nytt = parseInt(e.target.value, 10);
+    if (!(nytt >= 2000 && nytt <= 2100)) { e.target.value = TL_OPPEN; return toast("Skriv ett år, t.ex. 2027", "err"); }
+    if (nytt !== TL_OPPEN && tlLista().some(h => parseInt(h.ar, 10) === nytt)) { e.target.value = TL_OPPEN; return toast(`${nytt} finns redan – ändra det året istället`, "err"); }
+    DATA.tidslinje = tlLista(); tlOppen().ar = nytt; TL_OPPEN = nytt;
+    markeraAndrat(); ritaTidslinje(); return tlSkicka(true);
+  }
+  if (e.target.matches("[data-bild]") && e.target.files[0]) {
+    DATA.tidslinje = tlLista(); const h = tlOppen();
+    h.bild = await forminskaBild(e.target.files[0], 600);   // laddas upp när man trycker Spara
+    markeraAndrat(); ritaTidslinje(); tlSkicka();
+  }
+};
+$("tl-ny").onclick = () => {
+  const l = DATA.tidslinje = tlLista(), ar = l.map(h => parseInt(h.ar, 10) || 0);
+  const nytt = Math.max(Number(DATA.aktivSasong) || 0, ...ar) + (ar.includes(Number(DATA.aktivSasong)) || !DATA.aktivSasong ? 1 : 0);
+  l.push({ ar: nytt, titel: "", text: "" }); TL_OPPEN = nytt; ED_BORT = null;
+  markeraAndrat(); ritaTidslinje(); tlSkicka(true);
+  const i = $("tl-lista").querySelector('[data-f="titel"]'); if (i) { i.focus(); i.scrollIntoView({ block: "center", behavior: "smooth" }); }
+};
 $("flikar").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v === "vy-matcher") ritaMatcher(); else if (b.dataset.v === "vy-spelare") ritaSpelare(); else if (b.dataset.v === "vy-nyheter") { visaVy("vy-nyheter"); return ritaNyheter(); } else if (b.dataset.v === "vy-hero") { visaVy("vy-hero"); return ritaHero(); } else ritaLista(); visaVy(b.dataset.v); };
 
 /* ================== MATCHPROTOKOLL ================== */

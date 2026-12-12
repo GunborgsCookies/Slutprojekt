@@ -336,13 +336,14 @@
   "hero": {
     "slut": {
       "kicker": "Säsongen {år} är avslutad",
-      "rubrik": "Stort tack för säsongen!",
+      "rubrik": "Stort tack för deN här säsongen!",
       "text": "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.",
       "slutrad": "Vi ses igen våren {nästa}!",
       "jul": true,
       "julText": "Vi önskar er alla en riktigt god jul och ett gott nytt år!"
     },
-    "meddelande": {}
+    "meddelande": {},
+    "lopande": {}
   },
   "tidslinje": [
     {

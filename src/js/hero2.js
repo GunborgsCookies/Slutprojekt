@@ -199,8 +199,14 @@
       vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
-    // "Nytt referat": den senaste av de fem senaste matcherna som har ett referat visas som en skylt under knapparna
-    const refM = spelade.slice(-5).reverse().find(m => referat[m.id]);
+    // "Nytt referat": det senast publicerade referatet bland de fem senaste matcherna visas som en skylt under knapparna.
+    // Riktiga referat går före exempeltexter.
+    // Skylten syns i 3 dagar efter publiceringen och försvinner sedan av sig själv (matchkortet behåller etiketten "Referat").
+    const farsk = R => R.publicerad && Date.now() - new Date(R.publicerad).getTime() < 3 * 864e5;
+    const refM = spelade.slice(-5).filter(m => referat[m.id] && farsk(referat[m.id])).sort((a, b) => {
+      const A = referat[a.id], B = referat[b.id];
+      return (!!A.exempel - !!B.exempel) || String(B.publicerad).localeCompare(String(A.publicerad));
+    })[0];
     if (refM && !nyss) {
       const R = referat[refM.id], namn = String(R.av || "").split(",")[0].trim();
       const bild = R.avBild || ({ "filip jäätmaa": "./assets/kommentator-filip.jpg" })[namn.toLowerCase()] || "";

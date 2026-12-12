@@ -384,7 +384,7 @@
 <main class="sida dold" id="vy-hero">
   <h1>Startsidan</h1>
   <p class="under">Välj en del av startsidan och tryck på en text med prickad ram – skriv direkt. Matcher, resultat, tabell och spelare fylls i av sig själv. Tömmer du en text kommer originaltexten tillbaka.</p>
-  <div class="filter" id="h-sek" style="margin-bottom:10px"><button data-g="hero" class="vald">Heron</button><button data-g="film-etikett">Nyheter</button><button data-g="laget-rubrik">Laget</button><button data-g="pens-rubrik">Pensionerade</button><button data-g="historia-rubrik">Historia</button><button data-g="trofeer">Trophy Room</button><button data-g="kontakt-text">Kontakt</button></div>
+  <div class="filter" id="h-sek" style="margin-bottom:10px"><button data-g="hero" class="vald">Heron</button><button data-g="intro">Intro</button><button data-g="film-etikett">Nyheter</button><button data-g="laget-rubrik">Laget</button><button data-g="pens-rubrik">Pensionerade</button><button data-g="historia-rubrik">Historia</button><button data-g="trofeer">Trophy Room</button><button data-g="kontakt-text">Kontakt</button></div>
   <div class="h-verktyg">
     <div class="filter" id="h-visa"><button data-visa="nasta">Nästa match</button><button data-visa="slut">Säsongen slut</button></div>
     <div class="filter" id="h-skarm"><button data-s="dator" class="vald">Dator</button><button data-s="mobil">Mobil</button></div>
@@ -403,6 +403,10 @@
 
   <p class="hjalp" style="margin:24px 0 8px">Herons texter tillbaka som de var från början:</p>
   <button class="knapp sek" id="h-aterstall" type="button">Återställ herons texter</button>
+  </div>
+
+  <div id="h-introval" style="display:none">
+  <p class="hjalp" style="margin:14px 0 0">Introt ligger mellan heron och tabellen och har två texter: en när säsongen är slut och en under säsongen. Växla mellan dem med <b>Nästa match</b> / <b>Säsongen slut</b> ovanför. Är alla rader tomma syns inget intro.</p>
   </div>
 
   <div id="h-trofeer" style="display:none">
@@ -1110,7 +1114,7 @@ $("m-spara").onclick = async () => {
 const HERO_STD = { kicker: "Säsongen {år} är avslutad", rubrik: "Stort tack för säsongen!", text: "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.", slutrad: "Vi ses igen våren {nästa}!", jul: true, julText: "Vi önskar er alla en riktigt god jul och ett gott nytt år!" };
 const HERO_FORSLAG = { info: "", installd: "Kvällens match är inställd.", andrat: "Ny tid för matchen – se Alla matcher." };
 let H_VISA = null, H_SKARM = "dator", H_LADDAD = false, H_SEK = "hero";
-function heroData() { DATA.hero = DATA.hero || {}; DATA.hero.slut = { ...HERO_STD, ...(DATA.hero.slut || {}) }; DATA.hero.meddelande = DATA.hero.meddelande || {}; return DATA.hero; }
+function heroData() { DATA.hero = DATA.hero || {}; DATA.hero.slut = { ...HERO_STD, ...(DATA.hero.slut || {}) }; DATA.hero.meddelande = DATA.hero.meddelande || {}; DATA.hero.lopande = DATA.hero.lopande || {}; return DATA.hero; }
 function heroLage() {
   const ar = String(DATA.aktivSasong || ""), idag = new Date(); idag.setHours(0, 0, 0, 0);
   return (DATA.matcher || []).some(m => m.datum.startsWith(ar) && !m.spelad && new Date(m.datum + "T00:00") >= idag) ? "nasta" : "slut";
@@ -1139,7 +1143,8 @@ function ritaHero() {
   $("h-tidslinje").style.display = H_SEK === "historia-rubrik" ? "" : "none";
   if (H_SEK === "trofeer") ritaTrofeer();
   if (H_SEK === "historia-rubrik") ritaTidslinje();
-  $("h-visa").style.visibility = H_SEK === "hero" ? "" : "hidden";
+  $("h-visa").style.visibility = H_SEK === "hero" || H_SEK === "intro" ? "" : "hidden";
+  $("h-introval").style.display = H_SEK === "intro" ? "" : "none";
   const idag = new Date(); idag.setHours(0, 0, 0, 0);
   $("h-notis").textContent = DATA.heroStil !== "ny" ? "Obs: startsidan visar originalheron just nu. Välj Ny under Utseende för att det här ska synas på sajten."
     : M.text && M.till && new Date(M.till + "T00:00") < idag ? "Meddelandet har gått ut och syns inte längre på sajten." : "";
@@ -1159,7 +1164,7 @@ addEventListener("message", e => {
     const H = heroData(), [del, falt] = m.nyckel.split(".");
     let v = m.varde;
     if (del === "slut") { const ar = String(DATA.aktivSasong || ""); if (ar) v = v.split(String(Number(ar) + 1)).join("{nästa}").split(ar).join("{år}"); }
-    if (del === "slut" || del === "meddelande") H[del][falt] = v;
+    if (del === "slut" || del === "meddelande" || del === "lopande") H[del][falt] = v;
     if (del === "meddelande") $("h-mtext").value = v;
     markeraAndrat();
   }

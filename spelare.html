@@ -85,6 +85,8 @@
     .minne__kpi b { display: block; font: 600 34px/1 'Cormorant Garamond', serif; color: var(--ink); }
     .minne__kpi span { display: block; margin-top: 6px; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
     .p-strip { background: var(--navy); color: #fff; border-top: 1px solid rgba(166,143,85,.25); }
+    .p-strip__rub { padding: 18px 16px 0; text-align: center; font: 600 11px/1 'Source Sans Pro', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+    .p-strip__rub::before, .p-strip__rub::after { content: ""; display: inline-block; width: 28px; height: 1px; background: rgba(166,143,85,.5); vertical-align: middle; margin: 0 12px; }
     .p-strip__in { max-width: 960px; margin: 0 auto; padding: 0 16px; display: grid; grid-template-columns: repeat(2, 1fr); }
     .p-kpi { padding: 24px 8px; text-align: center; border-right: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06); }
     .p-kpi:nth-child(2n) { border-right: 0; }
@@ -543,6 +545,7 @@
         </section>
 
         <section class="p-strip">
+          ${s.sedan ? `<div class="p-strip__rub">Totalt ${s.slutat && s.till && s.till !== s.sedan ? s.sedan + '–' + s.till : 'sedan ' + s.sedan}</div>` : ''}
           <div class="p-strip__in">
             <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.matcher) ? `<span class="count" data-to="${s.matcher}">0</span>` : '–'}</div><div class="p-kpi__l">Matcher</div></div>
             <div class="p-kpi"><div class="p-kpi__v">${harVarde(s.mal) ? `<span class="count" data-to="${s.mal}">0</span>` : '–'}</div><div class="p-kpi__l">Mål</div></div>
@@ -569,7 +572,7 @@
         <main class="p-main">
           ${s.citat ? `<blockquote class="p-quote reveal" style="margin-bottom:64px;">"${s.citat}"</blockquote>` : ''}
 
-          <h3 class="p-h2 reveal">Statistik</h3>
+          <h3 class="p-h2 reveal">Genom åren</h3>
           <div class="p-grid" style="margin-bottom:72px;">
             <div class="p-card reveal">
               ${stapel('Matcher', s.matcher, maxMatcher)}

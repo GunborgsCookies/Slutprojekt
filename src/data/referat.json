@@ -1,15 +1,13 @@
 {
  "match_14": {
-  "exempel": true,
-  "rubrik": "Fem fullträffar på Kvickentorp",
-  "av": "Filip Jäätmaa, assisterande kapten",
-  "bild": "./assets/fiume2.jpg",
-  "ingress": "Exempeltext: Fiumelago avslutade bortamötet med Bondegatans Bajare FF med en klar 5–1-seger på Kvickentorps BP.",
+  "rubrik": "Seger",
+  "av": "Viktor sundin",
+  "bild": "./assets/referat/match_14-1797078366520.jpg",
+  "ingress": "Bra krigat av samtliga",
   "text": [
-   "Exempeltext. Här skriver kommentatorn själva referatet – hur matchen började, vändpunkterna och vilka som klev fram. Det här stycket byts ut när det riktiga referatet skrivs i admin.",
-   "Exempeltext igen. Målskyttar, assist och matchens lirare fylls i via matchprotokollet i admin och hamnar då automatiskt i fakta-rutan under texten."
+   "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum."
   ],
   "fakta": [],
-  "publicerad": "2026-12-12T12:15:04.000Z"
+  "publicerad": "2026-12-12T12:26:09.837Z"
  }
 }

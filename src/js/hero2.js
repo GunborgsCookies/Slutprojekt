@@ -199,7 +199,7 @@
       const har = k => !!(T[k] && String(T[k]).trim());
       const visa = RED || har("text") || har("slutrad") || har("extra");
       intro.hidden = !visa;
-      intro.querySelector(".in").innerHTML = !visa ? "" : `<div class="orn"><i></i><b></b><i></i></div>
+      intro.querySelector(".in").innerHTML = !visa ? "" : `<div class="orn"><i></i><svg class="boll" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><defs><clipPath id="intro-boll"><circle cx="12" cy="12" r="10.25"/></clipPath></defs><g fill="#A68F55"><polygon points="12.00,8.00 15.80,10.76 14.35,15.24 9.65,15.24 8.20,10.76"/><g clip-path="url(#intro-boll)"><polygon points="14.00,-1.35 15.23,2.45 12.00,4.80 8.77,2.45 10.00,-1.35"/><polygon points="25.31,9.78 22.08,12.12 18.85,9.78 20.08,5.97 24.08,5.97"/><polygon points="18.23,23.98 15.00,21.63 16.23,17.82 20.23,17.82 21.46,21.63"/><polygon points="2.54,21.63 3.77,17.82 7.77,17.82 9.00,21.63 5.77,23.98"/><polygon points="-0.08,5.97 3.92,5.97 5.15,9.78 1.92,12.12 -1.31,9.78"/></g></g><path d="M12.00 8.00L12.00 4.40M15.80 10.76L19.23 9.65M14.35 15.24L16.47 18.15M9.65 15.24L7.53 18.15M8.20 10.76L4.77 9.65" fill="none" stroke="#A68F55" stroke-width="1.3" stroke-linecap="round"/><circle cx="12" cy="12" r="10.25" fill="none" stroke="#A68F55" stroke-width="1.5"/></svg><i></i></div>
         ${har("text") || RED ? `<p class="it"><span${E(del + ".text", slutLage ? "Text …" : "Text under säsongen …")}>${rad(T.text)}</span></p>` : ""}
         ${har("slutrad") || RED ? `<p class="slut"><span${E(del + ".slutrad", "Fet rad (valfri) …")}>${rad(T.slutrad)}</span></p>` : ""}
         ${har("extra") || RED ? `<p class="extra"><span${E(del + "." + extraNyckel, "Extra rad, t.ex. julhälsning (valfri) …")}>${rad(T.extra)}</span></p>` : ""}

@@ -319,5 +319,134 @@
       ]
     }
   },
-  "heroStil": "ny"
+  "heroStil": "ny",
+  "hero": {
+    "slut": {
+      "kicker": "Säsongen {år} är avslutad",
+      "rubrik": "Stort tack för säsongen!",
+      "text": "Nu tar vi lite vinteruppehåll och laddar om inför nästa säsong.",
+      "slutrad": "Vi ses igen våren {nästa}!",
+      "jul": true,
+      "julText": "Vi önskar er alla en riktigt god jul och ett gott nytt år!"
+    },
+    "meddelande": {}
+  },
+  "tidslinje": [
+    {
+      "ar": 2008,
+      "titel": "Starten",
+      "text": "Fiumelago föds på gruset. Ett gäng vänner och stora drömmar.",
+      "bild": "./assets/Lagfoto2008.jpg"
+    },
+    {
+      "ar": 2011,
+      "titel": "Nya ansikten",
+      "text": "P. Kenney, R. Hansson och S. Söder gör sina första matcher i tröjan."
+    },
+    {
+      "ar": 2012,
+      "titel": "Nära guld",
+      "text": "Med i kampen om seriesegern ända till sista omgången."
+    },
+    {
+      "ar": 2013,
+      "titel": "Topplag på grus",
+      "text": "Slåss om toppen med Buddha BK och Lugano FC.",
+      "div": 4
+    },
+    {
+      "ar": 2014,
+      "titel": "Seriesegrare",
+      "text": "Seriesegrare efter en rysare mot derbyrivalen Lugano FC. Samma år vinst i Hoyzer Cup.",
+      "div": 3,
+      "plac": "1:a",
+      "pokal": true
+    },
+    {
+      "ar": 2015,
+      "titel": "Uppflyttning",
+      "text": "Uppflyttning till division 1. Vinst i Sportfixaren Cup 10 oktober.",
+      "div": 2,
+      "pokal": true
+    },
+    {
+      "ar": 2016,
+      "titel": "Division 1",
+      "text": "Debut i division 1. Kontraktet säkras i sista omgången mot seriesegrarna Buddha BK.",
+      "div": 1
+    },
+    {
+      "ar": 2017,
+      "titel": "Division 1",
+      "text": "Tuff säsong i högsta serien – sist och nedflyttning.",
+      "div": 1,
+      "plac": "8:a av 8"
+    },
+    {
+      "ar": 2018,
+      "titel": "Comeback",
+      "text": "Vänder 0–1 till 4–2 i premiären mot LV United."
+    },
+    {
+      "ar": 2019,
+      "titel": "Division 4",
+      "text": "Första säsongen i Korpens nya system.",
+      "div": 4,
+      "plac": "5:a av 7"
+    },
+    {
+      "ar": 2020,
+      "titel": "Division 4",
+      "text": "Pandemiår och halv säsong – men vi spelade.",
+      "div": 4,
+      "plac": "4:a av 8"
+    },
+    {
+      "ar": 2021,
+      "titel": "Division 4",
+      "text": "Fem vinster i Division 4.",
+      "div": 4,
+      "plac": "6:a av 8"
+    },
+    {
+      "ar": 2022,
+      "titel": "Division 3",
+      "text": "Upp i Division 3.",
+      "div": 3,
+      "plac": "6:a av 7"
+    },
+    {
+      "ar": 2023,
+      "titel": "Division 2",
+      "text": "Uppe i Division 2.",
+      "div": 2,
+      "plac": "7:a av 8"
+    },
+    {
+      "ar": 2024,
+      "titel": "Division 2",
+      "text": "En poäng på hela säsongen. Vi kom tillbaka ändå.",
+      "div": 2,
+      "plac": "7:a av 7"
+    },
+    {
+      "ar": 2025,
+      "titel": "Division 4",
+      "text": "Omstart – fem vinster och klättring igen.",
+      "div": 4,
+      "plac": "5:a av 7"
+    },
+    {
+      "ar": 2026,
+      "titel": "Division 3",
+      "text": "Mathias Eidehall årets spelare – igen.",
+      "div": 3,
+      "plac": "7:a av 8"
+    },
+    {
+      "ar": 2027,
+      "titel": "",
+      "text": ""
+    }
+  ]
 }

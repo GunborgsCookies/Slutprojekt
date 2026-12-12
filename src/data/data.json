@@ -190,16 +190,21 @@
       "korpenId": 128257,
       "protokoll": {
         "spelade": [
+          "mattsson",
+          "patrik-kenney",
+          "johan-bartoli",
           "richard-hansson"
         ],
         "mal": {
-          "richard-hansson": 1
+          "johan-bartoli": 1,
+          "patrik-kenney": 1,
+          "richard-hansson": 3
         },
         "assist": {},
+        "mv": "mattsson",
+        "lirare": null,
         "gula": {},
-        "roda": {},
-        "mv": null,
-        "lirare": "richard-hansson"
+        "roda": {}
       }
     }
   ],

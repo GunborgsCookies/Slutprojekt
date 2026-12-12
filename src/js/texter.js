@@ -14,7 +14,8 @@
   };
 
   if (!RED) {
-    fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()).then(d => fyll(d.texter || {})).catch(() => {});
+    window.FIUME_DATA = window.FIUME_DATA || fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json());
+    window.FIUME_DATA.then(d => fyll(d.texter || {})).catch(() => {});
     return;
   }
 
@@ -39,8 +40,8 @@
     const m = e.data || {};
     if (m.typ === "texter-visa") fyll(m.texter || {});
     if (m.typ === "ga-till") {
-      const el = m.id === "hero" ? document.getElementById("hero") : document.querySelector(`[data-t="${m.id}"]`);
-      if (el) { const y = el.getBoundingClientRect().top + scrollY - (m.id === "hero" ? 0 : 140); scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
+      const el = document.querySelector(`[data-t="${m.id}"]`) || document.getElementById(m.id);
+      if (el) { const y = el.getBoundingClientRect().top + scrollY - (m.id === "hero" ? 0 : m.id === "trofeer" ? 60 : 140); scrollTo({ top: Math.max(0, y), behavior: "smooth" }); }
     }
   });
   parent.postMessage({ typ: "texter-redo" }, location.origin);

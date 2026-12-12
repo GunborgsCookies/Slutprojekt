@@ -125,8 +125,8 @@
       #hero .h2-ref-foto { width: 46px; height: 46px; flex: none; border-radius: 50%; border: 2px solid #A68F55; background: #16263a center/cover; display: grid; place-items: center; font: 700 16px/1 'Cormorant Garamond', serif; color: #d9c48c; filter: grayscale(1); }
       #hero .h2-ref-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
       #hero .h2-ref-etik { display: flex; align-items: center; gap: 7px; font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #d9c48c; }
-      #hero .h2-ref-etik i { width: 7px; height: 7px; border-radius: 50%; background: #e74c3c; box-shadow: 0 0 0 3px rgba(231,76,60,.25); animation: h2ref 1.4s infinite; }
-      @keyframes h2ref { 50% { opacity: .25; } }
+      #hero .h2-ref-etik i { width: 7px; height: 7px; border-radius: 50%; background: #e74c3c; box-shadow: 0 0 0 3px rgba(231,76,60,.25); animation: h2ref .7s ease-in-out 2 .6s; }   /* blinkar två gånger, lyser sedan stilla */
+      @keyframes h2ref { 50% { opacity: .15; } }
       #hero .h2-ref b { font: 600 20px/1.15 'Cormorant Garamond', serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       #hero .h2-ref small { font: 400 12px/1.2 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.62); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       #hero .h2-ref-pil { margin-left: 4px; color: #d9c48c; font-size: 18px; }
@@ -136,7 +136,16 @@
         #hero .h2-form { grid-template-columns: repeat(5, minmax(160px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
         #hero .h2-form > span { display: none; }
         #hero .h2-m { scroll-snap-align: start; }
+        #hero .h2-form { padding-top: 12px; }   /* plats för "Referat"-etiketten ovanför korten */
         #hero .h2-ton { background: linear-gradient(0deg, rgba(10,18,26,.96) 0%, rgba(10,18,26,.75) 55%, rgba(10,18,26,.55) 100%); }
+      }
+      @media (max-width: 600px) {
+        #hero .h2-ref { display: flex; width: 100%; margin-top: 20px; padding: 8px 12px 8px 8px; gap: 10px; }
+        #hero .h2-ref-foto { width: 40px; height: 40px; font-size: 14px; }
+        #hero .h2-ref b { font-size: 17px; }
+        #hero .h2-ref small { font-size: 11px; }
+        #hero .h2-ref-etik { font-size: 9px; }
+        #hero .h2-ref-pil { margin-left: auto; }
       }
       @media (prefers-reduced-motion: reduce) { #hero .h2-kick i, #hero .h2-ref-etik i { animation: none; } }
       ${RED ? `#hero [data-e] { outline: 1px dashed rgba(217,196,140,.6); outline-offset: 5px; cursor: text; min-width: 2em; display: inline-block; }

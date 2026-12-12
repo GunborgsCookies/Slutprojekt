@@ -171,9 +171,9 @@
       hoger = installd ? `<small>Avspark</small><div class="h2-nu">Matchen är inställd</div>${tabRader}` : `<small>Avspark om</small><div class="h2-tid" id="h2-tid"></div>${tabRader}`;
     } else {
       // Julhälsning syns 1 december – 6 januari
-      const jul = (idag.getMonth() === 11) || (idag.getMonth() === 0 && idag.getDate() <= 6) || !!ed;
+      // "Extra rad" (t.ex. julhälsning) – visas när den har text; ändras/tas bort i admin
       const V = spelade.filter(m => utfall(m.resultat) === "v").length, O = spelade.filter(m => utfall(m.resultat) === "o").length;
-      vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${jul && SLUT.jul && (SLUT.julText || ed) ? `<div class="h2-jul"><span${E("slut.julText", "Julhälsning …")}>${fyll(SLUT.julText)}</span></div>` : ""}
+      vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${SLUT.julText || ed ? `<div class="h2-jul"><span${E("slut.julText", "Extra rad, t.ex. julhälsning …")}>${fyll(SLUT.julText)}</span></div>` : ""}
         ${SLUT.text || SLUT.slutrad || ed ? `<p class="h2-text"><span${E("slut.text", "Text …")}>${fyll(SLUT.text)}</span>${SLUT.slutrad || ed ? ` <b${E("slut.slutrad", "Avslutning …")}>${fyll(SLUT.slutrad)}</b>` : ""}</p>` : ""}${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }

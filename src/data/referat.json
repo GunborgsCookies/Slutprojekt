@@ -1,13 +1,26 @@
 {
  "match_14": {
   "rubrik": "Seger",
-  "av": "Viktor sundin",
+  "av": "Filip jäätmaa",
   "bild": "./assets/referat/match_14-1797078366520.jpg",
   "ingress": "Bra krigat av samtliga",
   "text": [
    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum."
   ],
-  "fakta": [],
-  "publicerad": "2026-12-12T12:26:09.837Z"
+  "fakta": [
+   [
+    "Målskyttar",
+    "Hansson"
+   ],
+   [
+    "Matchens lirare",
+    "Richard Hansson"
+   ]
+  ],
+  "lirare": {
+   "bild": "./assets/referat/match_14-lirare-1797078566002.jpg",
+   "text": "Stark på plan 3 av 5 mål"
+  },
+  "publicerad": "2026-12-12T12:29:30.646Z"
  }
 }

@@ -1731,6 +1731,7 @@ async function publicera(tabort = false) {
     // hämta senaste versionen precis innan, så att två personer inte skriver över varandra
     const senaste = await hamtaFil(REF_FIL);
     const nytt = { ...(senaste.data || {}) };
+    if (!tabort) r.publicerad = new Date().toISOString();       // så att startsidan vet vilket referat som är nyast
     if (tabort) delete nytt[AKTIV.id]; else nytt[AKTIV.id] = r;
     const svar = await sparaFil(REF_FIL, b64enc(JSON.stringify(nytt, null, 1)), senaste.sha,
       `${tabort ? "Ta bort" : REFERAT[AKTIV.id] ? "Uppdatera" : "Nytt"} referat: ${AKTIV.motstandare} ${AKTIV.resultat}`);

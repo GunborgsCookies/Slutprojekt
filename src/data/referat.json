@@ -9,17 +9,7 @@
    "Exempeltext. Här skriver kommentatorn själva referatet – hur matchen började, vändpunkterna och vilka som klev fram. Det här stycket byts ut när det riktiga referatet skrivs i admin.",
    "Exempeltext igen. Målskyttar, assist och matchens lirare fylls i via matchprotokollet i admin och hamnar då automatiskt i fakta-rutan under texten."
   ],
-  "fakta": []
- },
- "match_13": {
-  "rubrik": "Otrolig match",
-  "av": "Viktor Sundin",
-  "bild": "./assets/referat/match_13-1797077262459.jpg",
-  "ingress": "Ksjsjjdhs",
-  "text": [
-   "Jsjsjvssj"
-  ],
   "fakta": [],
-  "avBild": "./assets/referat/match_13-kommentator-1797077264886.jpg"
+  "publicerad": "2026-12-12T12:15:04.000Z"
  }
 }

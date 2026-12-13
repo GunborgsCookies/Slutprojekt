@@ -200,7 +200,9 @@
           "patrik-kenney": 1,
           "richard-hansson": 3
         },
-        "assist": {},
+        "assist": {
+          "patrik-kenney": 1
+        },
         "mv": "mattsson",
         "lirare": "richard-hansson",
         "gula": {},

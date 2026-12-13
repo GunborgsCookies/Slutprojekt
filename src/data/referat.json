@@ -2,7 +2,7 @@
  "match_14": {
   "rubrik": "Matchreferat: Fiumelago – Bondegatans Bajare FF 5–1",
   "av": "Filip Jäätmaa, assisterande kapten",
-  "bild": "./assets/fiume2.jpg",
+  "bild": "./assets/referat/match_14-1797121535050.jpg",
   "ingress": "Fiumelago stod för en imponerande insats när Bondegatans Bajare FF besegrades med hela 5–1 på Kvickentorps BP under onsdagskvällen.",
   "text": [
    "<b>23 september 2026 | 21:15 | Kvickentorps BP</b>",
@@ -16,8 +16,16 @@
    [
     "Målskyttar",
     "Hansson 3, Bartoli, Kenney"
+   ],
+   [
+    "Matchens lirare",
+    "Richard Hansson"
    ]
   ],
-  "publicerad": "2026-12-12T14:40:24.938Z"
+  "lirare": {
+   "bild": "./assets/referat/match_14-lirare-1797121537951.jpg",
+   "text": "Vilken kväll för Richard Hansson! Med hela 3 mål stod han för en riktig kanoninsats och blev en av de stora förgrundsfigurerna i Fiumelagos 5–1-seger mot Bondegatans Bajare FF.  En riktig måltjuv, en matchvinnare och en välförtjänt matchens lirare!"
+  },
+  "publicerad": "2026-12-13T00:25:42.672Z"
  }
 }

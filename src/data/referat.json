@@ -30,10 +30,18 @@
     "1-1"
    ]
   ],
+  "klipp": [
+   {
+    "yt": "h3-7ACaIN_M",
+    "staende": true,
+    "titel": "Klipp från matchen",
+    "text": "Test test test"
+   }
+  ],
   "lirare": {
    "bild": "./assets/referat/match_14-lirare-1797121537951.jpg",
    "text": "Vilken kväll för Richard Hansson! Med hela 3 mål stod han för en riktig kanoninsats och blev en av de stora förgrundsfigurerna i Fiumelagos 5–1-seger mot Bondegatans Bajare FF.  En riktig måltjuv, en matchvinnare och en välförtjänt matchens lirare!"
   },
-  "publicerad": "2026-12-13T00:29:13.412Z"
+  "publicerad": "2026-12-13T00:33:03.192Z"
  }
 }

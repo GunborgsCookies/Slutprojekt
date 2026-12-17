@@ -269,7 +269,8 @@
       "citat": "",
       "sasonger": [],
       "gulaKort": null,
-      "rodaKort": null
+      "rodaKort": null,
+      "figur": "./assets/3d/alexander-haanpaa.glb"
     },
     {
       "id": "soder",

@@ -1253,7 +1253,7 @@
         <div class="as-del">
           <div class="as-rubrik">
             <h3 class="font-cormorant text-[24px] uppercase text-[#A68F55]">Årets spelare</h3>
-            <a href="./arets-spelare.html" class="as-alla">Se alla vinnare →</a>
+            <a href="./arets-spelare.html" class="as-alla">Se alla</a>
           </div>
           <div class="as-grid">
             <img loading="lazy" decoding="async" id="playerImage" src="./assets/arr2026matte.jpg" alt="Årets spelare" />
@@ -1281,8 +1281,10 @@
     .as-del { margin-top: 80px; padding-top: 56px; border-top: 1px solid #C2B59B; }
     .as-rubrik { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
     .as-rubrik h3 { line-height: 1.5; margin: 0; }
-    .as-alla { font: 600 14px 'Source Sans Pro', sans-serif; color: #A68F55; text-decoration: none; white-space: nowrap; }
+    .as-alla { display: inline-flex; align-items: center; gap: 10px; font: 600 12px/1 'Source Sans Pro', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #A68F55; text-decoration: none; white-space: nowrap; transition: color .2s; }
+    .as-alla::after { content: "\2192"; font-size: 15px; letter-spacing: 0; transition: transform .2s; }
     .as-alla:hover { color: #8C773F; }
+    .as-alla:hover::after { transform: translateX(4px); }
     .as-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
     .as-grid #playerImage { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
     .as-ar { font: 700 13px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; color: #A68F55; margin-bottom: 12px; text-transform: uppercase; }

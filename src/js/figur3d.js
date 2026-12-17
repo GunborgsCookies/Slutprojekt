@@ -20,7 +20,7 @@
       '.p3d__golv{position:absolute;left:-10%;right:-10%;bottom:-3%;height:20%;pointer-events:none;z-index:0;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(255,236,200,.22),rgba(255,236,200,.08) 50%,transparent 100%)}' +
       /* tröjnumret bakom figuren */
       '.p3d__num{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-family:"Cormorant Garamond",serif;font-weight:700;line-height:.8;color:rgba(255,255,255,.07);pointer-events:none;user-select:none;white-space:nowrap;font-size:min(110vw,440px);z-index:0}' +
-      '.p3d model-viewer{z-index:1;position:absolute;top:-30px;bottom:0;left:-220px;right:-220px;width:auto;height:auto;pointer-events:none;--poster-color:transparent;background:none}' +
+      '.p3d model-viewer{opacity:0;transition:opacity .5s ease;z-index:1;position:absolute;top:-30px;bottom:0;left:-220px;right:-220px;width:auto;height:auto;pointer-events:none;--poster-color:transparent;background:none}' +
       '.p3d__play{position:absolute;right:0;bottom:30%;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(166,143,85,.35);background:rgba(10,20,35,.35);opacity:.75;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#A68F55;font:600 11px/1 "Source Sans Pro",sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:opacity .3s,background .2s;z-index:2}' +
       '.p3d__play:hover,.p3d__play:focus-visible{opacity:1;background:rgba(166,143,85,.15)}' +
       '.p3d__play span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}' +
@@ -70,6 +70,10 @@
     mv.setAttribute('max-camera-orbit', 'auto auto 40m');
     mv.setAttribute('interpolation-decay', '30');
     mv.setAttribute('animation-crossfade-duration', '350');
+    // Rätt kameraläge redan från första bilden (ingen inzoomning/blink vid start)
+    var half0 = 1.12;
+    mv.setAttribute('camera-target', '0m ' + (half0 - 0.072).toFixed(3) + 'm 0m');
+    mv.setAttribute('camera-orbit', VINKEL + (half0 / TAN15).toFixed(3) + 'm');
     var knapp = document.createElement('button');
     knapp.type = 'button'; knapp.className = 'p3d__play dold';
     knapp.innerHTML = '<i></i><span>Spela igen</span>';
@@ -120,6 +124,7 @@
 
     mv.addEventListener('load', function () {
       mat(); stilla();
+      requestAnimationFrame(function () { mv.style.opacity = '1'; });
       var lugn = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (lugn || !('IntersectionObserver' in window)) { knapp.classList.remove('dold'); return; }
       var io = new IntersectionObserver(function (es) {

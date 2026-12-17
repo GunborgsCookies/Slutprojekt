@@ -68,8 +68,8 @@
 
     var cam = { r: 4, y: 1 };
     function mat() {
-      var h = mv.getBoundingClientRect().height || 660;
-      var half = 1.072 * h / 660 + 0.0;
+      // Samma utsnitt på alla skärmar: figuren fyller lika stor del av ytan
+      var half = 1.12;
       cam.r = half / TAN15; cam.y = half - 0.072;
     }
     function satt(t) {

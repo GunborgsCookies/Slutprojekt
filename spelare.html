@@ -162,6 +162,7 @@
     .reveal.on { opacity: 1; transform: none; }
     .p-error { max-width: 700px; margin: 0 auto; padding: 120px 16px; text-align: center; }
 
+    .p-hero:has(.p3d) .p-hero__num { display: none; } /* numret visas bakom 3D-figuren i stället */
     /* Mobil: 3D-figuren högre upp bakom namnet */
     @media (max-width: 767px) {
       .p-hero__in:has(.p3d) > .reveal:first-child { grid-area: 1 / 1; z-index: 2; align-self: end; position: relative; padding-top: 330px; }
@@ -814,6 +815,6 @@
       });
     })();
   </script>
-  <script src="./src/js/figur3d.js?v=2" defer></script>
+  <script src="./src/js/figur3d.js?v=3" defer></script>
 </body>
 </html>

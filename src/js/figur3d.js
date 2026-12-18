@@ -95,9 +95,22 @@
       mv.cameraTarget = '0m ' + (cam.y + lyft(t)).toFixed(3) + 'm 0m';
       mv.cameraOrbit = VINKEL + (cam.r * (1 + utzoom(t))).toFixed(3) + 'm';
     }
+    // Två lägen: volt + armar i kors, eller en enda rörelse (data-rorelse) som spelas en gång
+    var arVolt = true, ROR = null, blinkTex = null, orgTex = null;
     function stilla() {
       satt(0); mv.jumpCameraToGoal();
-      mv.animationName = KORS; mv.currentTime = KORS_SLUT; mv.pause();
+      if (arVolt) { mv.animationName = KORS; mv.currentTime = KORS_SLUT; }
+      else { mv.animationName = ROR; mv.currentTime = 0; }
+      mv.pause();
+    }
+    function blinka(id) {
+      if (!blinkTex || !orgTex) return;
+      var bct = mv.model.materials[0].pbrMetallicRoughness.baseColorTexture;
+      setTimeout(function () {
+        if (id !== kor) return;
+        bct.setTexture(blinkTex);
+        setTimeout(function () { bct.setTexture(orgTex); }, 380);
+      }, 900);
     }
 
     var kor = 0;
@@ -105,6 +118,16 @@
       var id = ++kor;
       knapp.classList.add('dold');
       mat(); satt(0); mv.jumpCameraToGoal();
+      if (!arVolt) {
+        mv.animationName = ROR; mv.currentTime = 0; mv.play();
+        blinka(id);
+        (function tick1() {
+          if (id !== kor || !mv.isConnected) return;
+          if (mv.currentTime >= mv.duration - 0.06) { mv.pause(); mv.currentTime = mv.duration - 0.03; knapp.classList.remove('dold'); return; }
+          requestAnimationFrame(tick1);
+        })();
+        return;
+      }
       mv.animationName = VOLT; mv.currentTime = 0; mv.play();
       var t0 = performance.now(), fas = 0, t2 = 0;
       (function tick() {
@@ -123,6 +146,15 @@
     knapp.addEventListener('click', spela);
 
     mv.addEventListener('load', function () {
+      var finns = mv.availableAnimations || [];
+      arVolt = finns.indexOf(VOLT) >= 0 && finns.indexOf(KORS) >= 0;
+      ROR = (box.dataset.rorelse && finns.indexOf(box.dataset.rorelse) >= 0) ? box.dataset.rorelse : finns[0];
+      if (box.dataset.blink && mv.model && mv.createTexture) {
+        try {
+          orgTex = mv.model.materials[0].pbrMetallicRoughness.baseColorTexture.texture;
+          mv.createTexture(box.dataset.blink).then(function (t) { blinkTex = t; }).catch(function () {});
+        } catch (e) {}
+      }
       mat(); stilla();
       requestAnimationFrame(function () { mv.style.opacity = '1'; });
       var lugn = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

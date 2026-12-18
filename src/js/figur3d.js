@@ -74,6 +74,10 @@
     var half0 = 1.12;
     mv.setAttribute('camera-target', '0m ' + (half0 - 0.072).toFixed(3) + 'm 0m');
     mv.setAttribute('camera-orbit', VINKEL + (half0 / TAN15).toFixed(3) + 'm');
+    // Dölj model-viewers egen laddningslinje (den syntes som en mörk skugga upptill)
+    var tomBar = document.createElement('div'); tomBar.setAttribute('slot', 'progress-bar'); mv.appendChild(tomBar);
+    mv.style.setProperty('--progress-bar-color', 'transparent');
+    mv.style.setProperty('--progress-bar-height', '0px');
     var knapp = document.createElement('button');
     knapp.type = 'button'; knapp.className = 'p3d__play dold';
     knapp.innerHTML = '<i></i><span>Spela igen</span>';

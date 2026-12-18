@@ -77,7 +77,8 @@
           "bild": "./assets/ar2024Filip.jpg",
           "text": "Ledarfigur och bolltrygg. En självklar vinnare."
         }
-      }
+      },
+      "figur": "./assets/3d/filip-jaatmaa.glb"
     },
     {
       "id": "a-sundin",

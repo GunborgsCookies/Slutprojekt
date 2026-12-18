@@ -549,7 +549,7 @@
               <div class="p-tags">${taggar}</div>
             </div>
             <div class="p-photo reveal">
-              ${s.figur ? `<div class="p3d" data-figur="${s.figur}" data-namn="${s.namn}"></div>` : s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer, s.trojaBild)}
+              ${s.figur ? `<div class="p3d" data-figur="${s.figur}" data-namn="${s.namn}"${s.figurRorelse ? ` data-rorelse="${s.figurRorelse}"` : ''}${s.figurBlink ? ` data-blink="${s.figurBlink}"` : ''}></div>` : s.bild ? `<img src="${s.bild}" alt="${s.namn}" />` : ryggfoto(s.namn, s.nummer, s.trojaBild)}
             </div>
           </div>
         </section>
@@ -816,6 +816,6 @@
       });
     })();
   </script>
-  <script src="./src/js/figur3d.js?v=4" defer></script>
+  <script src="./src/js/figur3d.js?v=5" defer></script>
 </body>
 </html>

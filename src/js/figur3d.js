@@ -176,6 +176,7 @@
   function leta() {
     var boxar = document.querySelectorAll('.p3d[data-figur]:not([data-klar])');
     if (!boxar.length) return;
+    stil(); // reservera platsen direkt, innan 3D-skriptet laddats (annars hoppar sidan)
     laddaSkript().then(function () {
       Array.prototype.forEach.call(boxar, function (b) { if (!b.dataset.klar && b.isConnected) starta(b); });
     }).catch(function () {});

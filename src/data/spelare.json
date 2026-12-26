@@ -251,10 +251,7 @@
           "bild": "./assets/ar2023kopcke.jpg",
           "text": "Stabil, taktisk och med enorm arbetskapacitet."
         }
-      },
-      "figur": "./assets/3d/viktor-kopcke.glb",
-      "figurRorelse": "Depressed_Full_Turn_Left",
-      "figurBlink": "./assets/3d/viktor-kopcke-blink.jpg"
+      }
     },
     {
       "id": "alexander-haanpaa",
@@ -273,8 +270,7 @@
       "citat": "",
       "sasonger": [],
       "gulaKort": null,
-      "rodaKort": null,
-      "figur": "./assets/3d/alexander-haanpaa.glb?v=2"
+      "rodaKort": null
     },
     {
       "id": "soder",

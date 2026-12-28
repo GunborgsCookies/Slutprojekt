@@ -13,19 +13,20 @@
 
   const hamta = Promise.all([
     fetch("./src/data/data.json?ts=" + Date.now()).then(r => r.json()),
-    fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({}))
+    fetch("./src/data/referat.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({})),
+    fetch("./src/data/spelare.json?ts=" + Date.now()).then(r => r.json()).catch(() => ({}))
   ]);
-  if (!RED) hamta.then(([data, referat]) => rita(data, referat, null)).catch(() => {});
+  if (!RED) hamta.then(([data, referat, sp]) => rita(data, referat, null, sp)).catch(() => {});
   else {
     let bas = null;
     hamta.then(v => { bas = v; parent.postMessage({ typ: "hero-redo" }, location.origin); });
     addEventListener("message", e => {
       if (e.origin !== location.origin || !bas || (e.data || {}).typ !== "hero-visa") return;
-      rita({ ...bas[0], heroStil: "ny", hero: e.data.hero || {} }, bas[1], { visa: e.data.visa });
+      rita({ ...bas[0], heroStil: "ny", hero: e.data.hero || {} }, bas[1], { visa: e.data.visa }, bas[2]);
     });
   }
 
-  function rita(data, referat, ed) {
+  function rita(data, referat, ed, sp) {
     if (data.heroStil !== "ny") return;
     if (ed) { hero.querySelectorAll(".h2").forEach(x => x.remove()); document.getElementById("h2-stil")?.remove(); clearInterval(window.__h2iv); }
     const ar = String(data.aktivSasong || "");
@@ -147,6 +148,19 @@
         #hero .h2-ref-etik { font-size: 9px; }
         #hero .h2-ref-pil { margin-left: auto; }
       }
+      /* topp 3 i skytteligan längst ner i kortet */
+      #hero .h2-sk { margin-top: 18px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; }
+      #hero .h2-sk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+      #hero .h2-sk-top a { font: 600 10px/1 'Source Sans Pro', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #d9c48c; text-decoration: none; white-space: nowrap; }
+      #hero .h2-sk-top a:hover { color: #fff; }
+      #hero .h2-sk-rad { display: grid; grid-template-columns: 16px minmax(0, 1fr) 28px; align-items: center; gap: 10px; padding: 5px 0; color: #fff; text-decoration: none; }
+      #hero .h2-sk-nr { font: 600 13px/1 'Source Sans Pro', sans-serif; color: rgba(255,255,255,.45); }
+      #hero .h2-sk-rad:first-of-type .h2-sk-nr { color: #d9c48c; }
+      #hero .h2-sk-namn { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+      #hero .h2-sk-namn span { font: 600 14px/1.1 'Source Sans Pro', sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      #hero .h2-sk-bar { height: 4px; background: rgba(255,255,255,.1); border-radius: 2px; overflow: hidden; }
+      #hero .h2-sk-bar i { display: block; height: 100%; background: linear-gradient(90deg, #A68F55, #d9c48c); border-radius: 2px; }
+      #hero .h2-sk-mal { font: 600 22px/1 'Cormorant Garamond', serif; text-align: right; font-variant-numeric: lining-nums; }
       @media (prefers-reduced-motion: reduce) { #hero .h2-kick i, #hero .h2-ref-etik i { animation: none; } }
       ${RED ? `#hero [data-e] { outline: 1px dashed rgba(217,196,140,.6); outline-offset: 5px; cursor: text; min-width: 2em; display: inline-block; }
       #hero [data-e]:hover { outline-color: #d9c48c; }
@@ -199,6 +213,27 @@
       vanster = `<div class="h2-kick"><i></i><span${E("slut.kicker")}>${fyll(SLUT.kicker)}</span></div><div class="h2-rub h2-rub-tack"><span${E("slut.rubrik", "Rubrik …")}>${fyll(SLUT.rubrik)}</span></div>${knappar}`;
       hoger = `<small>Säsongen i siffror</small><div class="h2-tid"><div><b>${V}</b><span>vinster</span></div><div><b>${O}</b><span>oavgjort</span></div><div><b>${spelade.length - V - O}</b><span>förluster</span></div><div><b>${spelade.length}</b><span>matcher</span></div></div>${tabRader}`;
     }
+    // Topp 3 i skytteligan för aktiv säsong, längst ner i kortet. Samma källa som skytteligan under Tabellen (src/js/ligor.js):
+    // säsongsstatistik i admin om den finns, annars matchprotokollen. Visas inte förrän säsongens första mål är inlagt.
+    hoger += (() => {
+      const SP = {}; ((sp || {}).spelare || []).forEach(s => SP[s.id] = s);
+      const STAT = ((sp || {}).statistik || {})[ar];
+      let l;
+      if (STAT) l = STAT.map(r => ({ id: r.id, m: +r.matcher || 0, v: +r.mal || 0 }));
+      else {
+        const sum = {};
+        spelade.filter(m => m.protokoll).forEach(m => {
+          (m.protokoll.spelade || []).forEach(id => { (sum[id] = sum[id] || { id, m: 0, v: 0 }).m++; });
+          Object.entries(m.protokoll.mal || {}).forEach(([id, n]) => { (sum[id] = sum[id] || { id, m: 0, v: 0 }).v += +n || 0; });
+        });
+        l = Object.values(sum);
+      }
+      l = l.filter(x => x.v > 0 && SP[x.id]).sort((a, b) => b.v - a.v || a.m - b.m || SP[a.id].namn.localeCompare(SP[b.id].namn, "sv")).slice(0, 3);
+      if (!l.length) return "";
+      const topp = l[0].v;
+      return `<div class="h2-sk"><div class="h2-sk-top"><small>Skytteliga ${esc(ar)}</small><a href="#tabellen" data-sk>Hela listan →</a></div>` +
+        l.map((x, i) => `<a class="h2-sk-rad" href="./spelare.html?id=${encodeURIComponent(x.id)}"><span class="h2-sk-nr">${l.findIndex(y => y.v === x.v) + 1}</span><div class="h2-sk-namn"><span>${esc(SP[x.id].namn)}</span><div class="h2-sk-bar"><i style="width:${Math.max(4, Math.round(x.v / topp * 100))}%"></i></div></div><span class="h2-sk-mal">${x.v}</span></a>`).join("") + `</div>`;
+    })();
     // "Nytt referat": det senast publicerade referatet bland de fem senaste matcherna visas som en skylt under knapparna.
     // Riktiga referat går före exempeltexter.
     // Skylten syns i 3 dagar efter publiceringen och försvinner sedan av sig själv (matchkortet behåller etiketten "Referat").
@@ -225,6 +260,9 @@
       <div class="h2-topp"><div>${medd}${vanster}</div><div class="h2-ruta">${division ? `<div class="h2-serie">${esc(division)}</div>` : ""}${hoger}</div></div>
       ${form ? `<div class="h2-form"><span>Senaste</span>${form}</div>` : ""}
     </div>`);
+
+    // "Hela listan →" öppnar fliken Skytteliga under Tabellen
+    hero.querySelector("[data-sk]")?.addEventListener("click", () => document.querySelector('#lf-flikar button[data-p="mal"]')?.click());
 
     // --- intro under heron: texten från "säsongen slut" när säsongen är över, annars texten för säsongen ---
     const intro = document.getElementById("intro");

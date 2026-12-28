@@ -16,17 +16,18 @@ h1, h2, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight:
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
 /* HERO */
-.hero { position: relative; min-height: 100vh; display: grid; align-items: end; overflow: hidden; }
+.hero { position: relative; min-height: 100vh; display: grid; align-items: center; overflow: hidden; text-align: center; }
 .bg { position: absolute; inset: 0; }
 .bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .bg .mob { display: none; }
-.bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,18,26,.92) 0%, rgba(10,18,26,.55) 42%, rgba(10,18,26,0) 70%), linear-gradient(0deg, #0A121A 0%, rgba(10,18,26,0) 30%); }
-.hero-in { position: relative; padding: 0 24px 110px; max-width: 1120px; margin: 0 auto; width: 100%; }
+.bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,18,26,.78) 0%, rgba(10,18,26,.5) 45%, rgba(10,18,26,.25) 75%), linear-gradient(0deg, #0A121A 0%, rgba(10,18,26,0) 30%); }
+.hero-in { position: relative; padding: 90px 24px; max-width: 1120px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.hero .namn-ord { font: 600 clamp(22px, 2.6vw, 34px)/1 'Cormorant Garamond', serif; letter-spacing: .42em; margin-right: -.42em; color: #fff; }
 .hero .logo { width: 84px; margin-bottom: 30px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
-.hero h1 { font-size: clamp(54px, 7vw, 104px); letter-spacing: .06em; margin: 18px 0 8px; }
+.hero h1 { font-size: clamp(54px, 7vw, 104px); letter-spacing: .06em; margin: 14px 0 10px; }
 .hero h1 em { font-style: normal; color: var(--guld2); }
 .hero .ar { font: 600 22px/1 'Cormorant Garamond', serif; color: var(--dim); letter-spacing: .3em; }
-.hero p.halsning { margin-top: 26px; max-width: 440px; color: rgba(255,255,255,.78); font-size: 18px; }
+.hero p.halsning { margin-top: 26px; max-width: 460px; color: rgba(255,255,255,.78); font-size: 18px; }
 .hero p.halsning b { color: #fff; font-weight: 600; }
 .knapp { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 15px 26px; background: var(--guld); color: var(--bla); font: 700 12px/1 'Source Sans 3', sans-serif; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
 .knapp i { width: 0; height: 0; border-left: 9px solid var(--bla); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
@@ -101,8 +102,10 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 @media (max-width: 820px) {
   .hero { min-height: 100svh; }
   .bg video { object-position: 50% 50%; }
-  .bg::after { background: linear-gradient(180deg, rgba(10,18,26,.1) 0%, rgba(10,18,26,0) 35%, rgba(10,18,26,.8) 66%, #0A121A 100%); }
-  .hero-in { padding: 0 22px 76px; }
+  .bg::after { background: radial-gradient(ellipse at center, rgba(10,18,26,.8) 0%, rgba(10,18,26,.55) 60%, rgba(10,18,26,.35) 100%), linear-gradient(0deg, #0A121A 0%, rgba(10,18,26,0) 25%); }
+  .hero-in { padding: 70px 22px; }
+  .hero .namn-ord { font-size: 20px; letter-spacing: .32em; margin-right: -.32em; }
+  .hero .ar { font-size: 17px; letter-spacing: .18em; }
   .hero .logo { width: 64px; margin-bottom: 18px; }
   .hero h1 { font-size: 56px; margin: 12px 0 6px; }
   .hero p.halsning { font-size: 16px; margin-top: 18px; color: rgba(255,255,255,.8); }
@@ -125,10 +128,10 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   </div>
   <div class="hero-in">
     <img class="logo" src="logo.png" alt="Fiumelago">
-    <div class="kick">Fiumelago · 2008–2028</div>
+    <div class="namn-ord">FIUMELAGO</div>
     <h1><em>XX</em> ANNI</h1>
     <div class="ar">MMVIII · MMXXVIII</div>
-    <p class="halsning">Tjugo år har gått sedan 2008. På grus, på konstgräs och i Facebook-chatten. <b>Blir det tjugo till?</b> Time will tell.</p>
+    <p class="halsning">Tjugo år har gått sedan 2008. På grus, på konstgräs och i Facebook-chatten. <b>Blir det tjugo till?</b> Time will&nbsp;tell.</p>
     <a class="knapp" href="#filmen"><i></i>Se filmen</a>
   </div>
   <div class="ner">Scrolla ↓</div>

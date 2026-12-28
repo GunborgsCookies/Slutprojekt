@@ -258,6 +258,7 @@
     .verktyg button { border: 1px solid #cfd3d8; background: #fff; padding: 6px 10px; font-size: 13px; cursor: pointer; }
     .bildval { display: flex; gap: 12px; align-items: center; }
     .bildval .tumme { width: 96px; height: 64px; background: #dfe2e6 center/cover; flex: none; }
+    .bildval .mvp-tumme { height: 96px; background: #0A121A center bottom/contain no-repeat; }
     .bildval label.knapp { margin: 0; padding: 10px 14px; font-size: 12px; }
     .sektion { font: 600 20px/1 'Cormorant Garamond', serif; text-transform: uppercase; color: var(--gold-d); margin: 30px 0 14px; padding-top: 18px; border-top: 1px solid #d3d0c8; }
     .fot { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #d9d6cf; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 30; }
@@ -503,6 +504,15 @@
     <div class="falt"><label for="sp-trojtyp">Tröja</label><select id="sp-trojtyp"><option value="">Utespelare (blå)</option><option value="./assets/troja-mv.webp">Målvakt (svart)</option></select></div>
   </div>
   <div class="hjalp" style="margin:-6px 0 8px">Tröjan på profilsidan får efternamn och nummer härifrån.</div>
+  <div class="falt">
+    <label>Utklippt bild (MVP) <span style="font-weight:400;text-transform:none;letter-spacing:0">(valfri)</span></label>
+    <div class="bildval">
+      <div class="tumme mvp-tumme" id="sp-mvp-tumme"></div>
+      <label class="knapp sek">Välj bild<input type="file" id="sp-mvp" accept="image/png,image/webp,image/*" hidden /></label>
+      <button type="button" class="knapp fara" id="sp-mvp-ta-bort">Ta bort</button>
+    </div>
+    <div class="hjalp">PNG utan bakgrund, från bröstet och upp. Visas i rutan "Matchens MVP" på startsidan när spelaren får ★ i protokollet.</div>
+  </div>
 
   <h2 class="sektion">Karriär totalt</h2>
   <div class="bas-info" id="sp-bas-info"></div>
@@ -1520,6 +1530,7 @@ function oppnaSpelare(id) {
   $("sp-citat").value = x.citat || ""; $("sp-status").value = x.slutat ? "slutat" : "";
   $("sp-till").value = x.till ?? ""; $("sp-till-falt").hidden = !x.slutat;
   ritaTroja();
+  SP_MVP_NY = null; visaMvpTumme();
   const ps = x.id ? protokollSumma(x.id) : null;
   $("sp-bas-info").innerHTML = ps && ps.matcher ? `Siffrorna nedan är historiken före protokollen. Protokollen lägger till <b>${ps.matcher} matcher, ${ps.mal} mål, ${ps.assist} assist</b> – på sajten visas summan: <b>${(num($("sp-matcher").value) || 0) + ps.matcher} matcher, ${(num($("sp-mal").value) || 0) + ps.mal} mål</b>.` : "Siffrorna nedan är historiken före protokollen. Matcher med protokoll räknas in automatiskt ovanpå.";
   AP_NYA = {}; ritaSasonger(SP_AKTIV.sasonger); valjAr(null);
@@ -1541,6 +1552,26 @@ $("sp-namn").addEventListener("input", ritaTroja); $("sp-trojtyp").addEventListe
 // byter man position till/från målvakt följer tröjan med (går att ändra själv efteråt)
 $("sp-pos").addEventListener("change", () => { $("sp-trojtyp").value = $("sp-pos").value === "Målvakt" ? "./assets/troja-mv.webp" : ""; ritaTroja(); }); $("sp-nummer").addEventListener("input", ritaTroja);
 const slugNamn = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+/* ---- Utklippt bild till "Matchens MVP" (spelare.json → mvpBild) ---- */
+let SP_MVP_NY = null;   // ny bild (dataURL, png) som laddas upp när man sparar; "" = ta bort
+function visaMvpTumme() {
+  const b = SP_MVP_NY !== null ? SP_MVP_NY : (SP_AKTIV && SP_AKTIV.mvpBild) || "";
+  $("sp-mvp-tumme").style.backgroundImage = b ? `url(${b})` : "";
+}
+async function gorUtklipp(fil) {          // max 900 px, behåller genomskinlighet
+  const img = await createImageBitmap(fil);
+  const s = Math.min(1, 900 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/png");
+}
+$("sp-mvp").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { SP_MVP_NY = await gorUtklipp(f); visaMvpTumme(); $("sp-osparat").textContent = "Osparade ändringar"; } catch { toast("Kunde inte läsa bilden", "err"); }
+  e.target.value = "";
+};
+$("sp-mvp-ta-bort").onclick = () => { SP_MVP_NY = ""; visaMvpTumme(); $("sp-osparat").textContent = "Osparade ändringar"; };
+
 $("sp-spara").onclick = async () => {
   const namn = $("sp-namn").value.trim(); if (!namn) return toast("Skriv ett namn", "err");
   const k = $("sp-spara"); k.disabled = true; k.textContent = "Sparar …";
@@ -1557,6 +1588,12 @@ $("sp-spara").onclick = async () => {
       x.aretsInfo = x.aretsInfo || {}; x.aretsInfo[ar] = { ...(x.aretsInfo[ar] || {}), bild: "./" + fil };
     }
     AP_NYA = {};
+    if (SP_MVP_NY) {                                            // ny utklippt bild till Matchens MVP
+      const fil = `assets/spelare/${slugNamn(namn) || "spelare"}-mvp-${Date.now()}.png`;
+      await sparaFil(fil, SP_MVP_NY.split(",")[1], null, `Utklippt bild (MVP): ${namn}`);
+      x.mvpBild = "./" + fil;
+    } else if (SP_MVP_NY === "") delete x.mvpBild;
+    SP_MVP_NY = null;
     if (x.aretsInfo) { for (const ar of Object.keys(x.aretsInfo)) { const v = x.aretsInfo[ar]; Object.keys(v).forEach(k => { if (!v[k]) delete v[k]; }); if (!x.aretsSpelare.map(String).includes(ar) || !Object.keys(v).length) delete x.aretsInfo[ar]; } if (!Object.keys(x.aretsInfo).length) delete x.aretsInfo; }
     if ($("sp-status").value === "slutat") { x.slutat = true; const t = num($("sp-till").value); if (t) x.till = t; else delete x.till; } else { delete x.slutat; delete x.till; }
     if (!x.id) { let id = slugNamn(namn) || "spelare", n = 2; while (SP_DATA.spelare.some(s => s.id === id)) id = slugNamn(namn) + "-" + n++; x.id = id; }

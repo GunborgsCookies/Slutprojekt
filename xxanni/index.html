@@ -53,7 +53,13 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 /* SÅ FUNKAR DEN */
 .start { margin-top: 6px; max-width: 640px; padding: 18px 22px; border-left: 2px solid var(--guld); background: rgba(166,143,85,.08); color: var(--dim); font-size: 17px; }
 .start b { color: #fff; font-weight: 600; }
-.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 48px; }
+.steg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 18px; }
+.hur { margin-top: 32px; border-top: 1px solid var(--linje); border-bottom: 1px solid var(--linje); }
+.hur summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 18px 0; font: 600 22px/1.2 'Cormorant Garamond', serif; }
+.hur summary::-webkit-details-marker { display: none; }
+.hur summary::after { content: "+"; font: 400 26px/1 'Source Sans 3', sans-serif; color: var(--guld2); transition: transform .25s; }
+.hur[open] summary::after { transform: rotate(45deg); }
+.hur[open] .steg { padding-bottom: 22px; }
 .kort { background: var(--bla2); border: 1px solid var(--linje); border-radius: 14px; padding: 26px 22px; }
 .kort .nr { font: 600 40px/1 'Cormorant Garamond', serif; color: var(--guld2); }
 .kort b { display: block; margin: 14px 0 8px; font-size: 17px; }
@@ -169,12 +175,15 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
     <div class="kick">Så funkar klockan</div>
     <h2 class="rub">Ställ in den en gång. Bär den länge.</h2>
     <div class="start"><b>Klockan står still i asken, på 10:10.</b> Tryck in kronan så börjar den gå. Tjugo år har gått. Nu räknar vi vidare.</div>
+    <details class="hur">
+    <summary>Steg för steg: ställ in klockan</summary>
     <div class="steg">
-      <div class="kort"><div class="nr">1</div><b>Dra ut kronan helt</b><span>Vrid för att ställa visarna. <i class="platsh">[kollas mot manualen]</i></span></div>
+      <div class="kort"><div class="nr">1</div><b>Dra ut kronan helt</b><span>Vrid för att ställa visarna.</span></div>
       <div class="kort"><div class="nr">2</div><b>Kronan till mittläget</b><span>Vrid för att byta datum. Låt den stå på 20.</span></div>
       <div class="kort"><div class="nr">3</div><b>Tryck in kronan</b><span>Klockan går. Klart.</span></div>
-      <div class="kort"><div class="nr">4</div><b>Batteribyte</b><span>Ungefär vartannat år, hos valfri urmakare. <i class="platsh">[batterityp]</i></span></div>
+      <div class="kort"><div class="nr">4</div><b>Batteribyte</b><span>Ungefär vartannat år, hos valfri urmakare.</span></div>
     </div>
+    </details>
     <p class="vatten">Tål regn och handtvätt, men ta av den i duschen och badet.</p>
     <div class="fakta">
       <div><small>Urverk</small><b>Quartz</b></div>

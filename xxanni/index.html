@@ -76,7 +76,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 .snurr { margin-top: 48px; aspect-ratio: 16/7; border-radius: 18px; border: 1px dashed rgba(217,196,140,.4); display: grid; place-items: center; text-align: center; color: var(--dim); background: radial-gradient(ellipse at center, rgba(166,143,85,.12), transparent 65%); }
 .snurr .serif { font-size: 30px; color: #fff; }
 
-.klocka3d { margin-top: 28px; height: min(80svh, 760px); background: radial-gradient(circle at 50% 44%, #1d3359, rgba(10,18,26,0) 66%); }
+.klocka3d { margin: 28px auto 0; max-width: 640px; height: min(40svh, 380px); background: radial-gradient(closest-side, #1d3359, rgba(10,18,26,0)); }
 .klocka3d > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .klocka3d > canvas { outline-offset: -4px; }
 .tips { text-align: center; color: var(--dim); font-size: 14px; letter-spacing: .04em; margin-top: 6px; }
@@ -116,7 +116,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   .steg { grid-template-columns: 1fr 1fr; }
   .fakta { grid-template-columns: 1fr 1fr; }
   .snurr { aspect-ratio: 4/5; padding: 24px; }
-  .klocka3d { height: 62svh; margin-left: -24px; margin-right: -24px; }
+  .klocka3d { height: 62svh; max-width: none; margin-left: -24px; margin-right: -24px; }
 }
 </style>
 </head>
@@ -142,7 +142,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
     <div class="kick">Runt om</div>
     <h2 class="rub">Snurra på den</h2>
     <div class="klocka3d" data-fiumelago-klocka data-label="Fiumelagos jubileumsklocka i 3D. Dra för att vrida."><img src="bilder/klocka.jpg" alt="Fiumelagos jubileumsklocka"></div>
-    <p class="tips">Dra med fingret för att vrida klockan</p>
+    <p class="tips">Dra för att vrida klockan</p>
   </div>
 </section>
 
@@ -221,6 +221,15 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 
 <div class="fot">Forza Fiume Per Sempre</div>
 
-<script src="klocka3d.js" defer></script>
+<script>
+/* 3D-klockan laddas först när man scrollar nära den, så sidan öppnas snabbare */
+(function () {
+  var el = document.querySelector('.klocka3d'), klar = false;
+  function ladda() { if (klar) return; klar = true; var s = document.createElement('script'); s.src = 'klocka3d.js'; document.body.appendChild(s); }
+  if (!el || !('IntersectionObserver' in window)) return ladda();
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ladda(); } }, { rootMargin: '0px' });
+  io.observe(el);
+})();
+</script>
 </body>
 </html>

@@ -80,6 +80,8 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 .snurr .serif { font-size: 30px; color: #fff; }
 
 .klocka3d { margin: 28px auto 0; max-width: 640px; height: min(40svh, 380px); background: radial-gradient(closest-side, #1d3359, rgba(10,18,26,0)); }
+.kl-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.kl-3d .klocka3d { margin-top: 0; height: 480px; max-width: none; }
 .klocka3d > img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .klocka3d > canvas { outline-offset: -4px; }
 .present { text-align: center; }
@@ -126,7 +128,8 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   .steg { grid-template-columns: 1fr 1fr; }
   .fakta { grid-template-columns: 1fr 1fr; }
   .snurr { aspect-ratio: 4/5; padding: 24px; }
-  .klocka3d { height: 62svh; max-width: none; margin-left: -24px; margin-right: -24px; }
+  .kl-grid { grid-template-columns: 1fr; gap: 0; }
+  .klocka3d, .kl-3d .klocka3d { height: 62svh; max-width: none; margin: 28px -24px 0; }
 }
 </style>
 </head>
@@ -160,6 +163,8 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 
 <section>
   <div class="wrap">
+    <div class="kl-grid">
+    <div class="kl-text">
     <div class="kick">Designen</div>
     <h2 class="rub">Klockan</h2>
     <div class="textblock">
@@ -169,9 +174,13 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
     <p class="ingress">Varje detalj är noggrant utvald för att förena klassisk elegans med en egen identitet.</p>
     <p class="ingress slutrad">En unik utgåva skapad för att uppmärksamma 20 år av Fiumelago.</p>
     </div>
+    </div>
+    <div class="kl-3d">
     <div class="klocka3d" data-fiumelago-klocka data-label="Fiumelagos jubileumsklocka i 3D. Dra för att vrida."><img src="bilder/klocka.jpg" alt="Fiumelagos jubileumsklocka"></div>
     <p class="tips">Dra för att vrida klockan</p>
     <p class="jargong">40 mm · Fluted bezel · Navy sunburst dial · Applied numerals · Cyclops · Jubilee · Quartz · Limited edition</p>
+    </div>
+    </div>
   </div>
 </section>
 

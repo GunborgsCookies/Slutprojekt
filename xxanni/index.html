@@ -162,6 +162,18 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   .fakta b { font-size: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .vis { opacity: 1; transform: none; transition: none; } }
+
+/* LJUSA SEKTIONER */
+.ljus { background: #eef0f2; color: #0A121A; --text: #0A121A; --dim: rgba(10,18,26,.66); --linje: rgba(10,18,26,.12); --guld2: #8a6f32; --bla2: #ffffff; border-top-color: transparent; }
+.ljus + .ljus, .ljus + .galleri-wrap { border-top: 0; }
+.galleri-wrap { background: #eef0f2; }
+.galleri-wrap .galleri figure { background: #e4e6e9; box-shadow: 0 10px 30px rgba(10,18,26,.08); }
+.ljus .klocka3d { background: radial-gradient(closest-side, #ffffff, rgba(238,240,242,0)); }
+.ljus .start { background: #fff; color: var(--dim); }
+.ljus .start b { color: #0A121A; }
+.ljus .kort { box-shadow: 0 6px 20px rgba(10,18,26,.05); }
+.ljus .tips { color: rgba(10,18,26,.5); }
+.ljus .slutrad { color: #8a6f32; }
 </style>
 </head>
 <body>
@@ -181,7 +193,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   <div class="ner">Scrolla ↓</div>
 </header>
 
-<section class="present">
+<section class="present ljus">
   <div class="wrap">
     <div class="kick">En jubileumsutgåva</div>
     <h2 class="rub">20 år av Fiumelago</h2>
@@ -194,7 +206,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
 
 <div class="band" style="--bild:url(band_askar.jpg)"><div class="band-bild"></div></div>
 
-<section>
+<section class="ljus">
   <div class="wrap">
     <div class="kl-grid">
     <div class="kl-text">
@@ -217,11 +229,11 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   </div>
 </section>
 
-<div class="galleri vis">
+<div class="galleri-wrap ljus"><div class="galleri vis">
   <figure class="g-hog"><img src="g_platt.jpg" alt="Jubileumsklockan ovanifrån" loading="lazy"></figure>
   <figure><img src="g_nara.jpg" alt="Urtavlan på nära håll" loading="lazy"></figure>
   <figure><img src="g_vinkel.jpg" alt="Boett och armband från sidan" loading="lazy"></figure>
-</div>
+</div></div>
 
 <section id="filmen">
   <div class="wrap">
@@ -250,7 +262,7 @@ section { padding: 110px 0; border-top: 1px solid var(--linje); }
   </div>
 </section>
 
-<section>
+<section class="ljus">
   <div class="wrap">
     <div class="kick">Så funkar klockan</div>
     <h2 class="rub">Ställ in den en gång. Bär den länge.</h2>

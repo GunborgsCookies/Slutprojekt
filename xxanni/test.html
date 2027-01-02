@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="apple-touch-icon" sizes="180x180" href="xx-ikon-180.png">
+<link rel="icon" type="image/png" href="xx-ikon-180.png">
+<meta name="apple-mobile-web-app-title" content="XX Anni">
+<title>Fiumelago XX ANNI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root { --bla: #0A121A; --bla2: #0f1b27; --guld: #A68F55; --guld2: #d9c48c; --text: #fff; --dim: rgba(255,255,255,.62); --linje: rgba(255,255,255,.12); }
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bla); color: var(--text); font: 400 17px/1.6 'Source Sans 3', 'Source Sans Pro', sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2, .serif { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; line-height: 1.05; }
+.kick { font: 600 11px/1 'Source Sans 3', sans-serif; letter-spacing: .28em; text-transform: uppercase; color: var(--guld2); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+/* HERO */
+.hero { position: relative; min-height: 100vh; display: grid; align-items: center; overflow: hidden; text-align: center; }
+.bg { position: absolute; inset: 0; }
+.bg video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bg .mob { display: none; }
+.bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(10,18,26,.78) 0%, rgba(10,18,26,.5) 45%, rgba(10,18,26,.25) 75%), linear-gradient(0deg, #0A121A 0%, rgba(10,18,26,0) 30%); }
+.hero-in { position: relative; padding: 90px 24px; max-width: 1120px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.hero .namn-ord { font: 600 clamp(22px, 2.6vw, 34px)/1 'Cormorant Garamond', serif; letter-spacing: .42em; margin-right: -.42em; color: #fff; }
+.hero .logo { width: 84px; margin-bottom: 30px; filter: drop-shadow(0 2px 10px rgba(0,0,0,.6)); }
+.hero h1 { font-size: clamp(54px, 7vw, 104px); letter-spacing: .06em; margin: 14px 0 10px; }
+.hero h1 em { font-style: normal; color: var(--guld2); }
+.hero .ar { font: 600 22px/1 'Cormorant Garamond', serif; color: var(--dim); letter-spacing: .3em; }
+.hero p.halsning { margin-top: 26px; max-width: 460px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.7; letter-spacing: .02em; }
+.hero p.halsning b { color: #fff; font-weight: 600; }
+.knapp { display: inline-flex; align-items: center; gap: 12px; margin-top: 32px; padding: 15px 26px; background: var(--guld); color: var(--bla); font: 700 12px/1 'Source Sans 3', sans-serif; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; }
+.knapp i { width: 0; height: 0; border-left: 9px solid var(--bla); border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.ner { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--dim); }
+.filmruta { margin-top: 44px; aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 1px rgba(217,196,140,.2); background: #000; }
+.filmruta video { width: 100%; height: 100%; display: block; }
+
+
+/* V2: ljus, lugn, en bildstil */
+:root { --papper: #f3f4f6; --bläck: #0A121A; --grå: rgba(10,18,26,.62); --tunn: rgba(10,18,26,.12); --guldm: #8a6f32; }
+main { background: var(--papper); color: var(--bläck); }
+main .kick { color: var(--guldm); }
+.sek { padding: 130px 0; }
+.sek + .sek { padding-top: 0; }
+.rubrik { font: 600 clamp(40px, 5vw, 64px)/1.02 'Cormorant Garamond', serif; letter-spacing: .005em; margin: 16px 0 0; }
+.rubrik em { font-style: normal; color: var(--guldm); }
+.brod { color: var(--grå); font-size: 17px; line-height: 1.75; max-width: 480px; }
+.brod + .brod { margin-top: 14px; }
+/* intro: rubrik vänster, text höger */
+.intro { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+.intro .slut { margin-top: 26px; font: italic 600 24px/1.35 'Cormorant Garamond', serif; color: var(--guldm); max-width: 480px; }
+/* detaljblock: bild + text, byter sida */
+.block { display: grid; grid-template-columns: 7fr 5fr; gap: 80px; align-items: center; }
+.block.vand { grid-template-columns: 5fr 7fr; }
+.block.vand .bild { order: 2; }
+.bild { aspect-ratio: 1; overflow: hidden; background: #bcbdbf; }
+.bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bild.hog { aspect-ratio: 4/5; }
+.bild.hog img { object-position: center 45%; }
+.block .nr { font: 500 15px/1 'Cormorant Garamond', serif; letter-spacing: .2em; color: var(--guldm); }
+.block .rubrik { margin-bottom: 22px; }
+/* tre symboler */
+.tre { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--tunn); border-bottom: 1px solid var(--tunn); }
+.tre div { padding: 54px 32px 50px; border-left: 1px solid var(--tunn); }
+.tre div:first-child { border-left: 0; padding-left: 0; }
+.tre b { display: block; font: 500 72px/1 'Cormorant Garamond', serif; color: var(--guldm); margin-bottom: 18px; }
+.tre span { color: var(--grå); font-size: 15px; line-height: 1.6; display: block; max-width: 280px; }
+.tre small { display: block; font: 600 11px/1 'Source Sans 3', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--bläck); margin-bottom: 10px; }
+/* 3D */
+.tred { text-align: center; }
+.tred .rubrik { margin-bottom: 8px; }
+.klocka3d { margin: 40px auto 0; max-width: 760px; height: min(64vh, 600px); background: radial-gradient(closest-side, #ffffff, rgba(243,244,246,0)); }
+.klocka3d > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tips { color: rgba(10,18,26,.45); font-size: 13px; letter-spacing: .06em; margin-top: 8px; }
+.jargong { margin: 18px auto 0; max-width: 620px; font: 600 11px/1.9 'Source Sans 3', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--guldm); }
+/* film: enda mörka avsnittet */
+.film { background: var(--bla); color: #fff; padding: 120px 0; }
+.film .rubrik { color: #fff; }
+.film .kick { color: var(--guld2); }
+/* specifikationer som lista */
+.specar { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; }
+.rader { border-top: 1px solid var(--tunn); }
+.rader div { display: flex; justify-content: space-between; gap: 20px; padding: 17px 0; border-bottom: 1px solid var(--tunn); }
+.rader dt { color: var(--grå); font-size: 15px; }
+.rader dd { margin: 0; font: 600 20px/1.2 'Cormorant Garamond', serif; text-align: right; }
+.start { margin-top: 28px; padding: 18px 22px; border-left: 2px solid var(--guld); background: #fff; color: var(--grå); font-size: 15px; max-width: 480px; }
+.start b { color: var(--bläck); font-weight: 600; }
+.hur { margin-top: 30px; border-top: 1px solid var(--tunn); border-bottom: 1px solid var(--tunn); max-width: 480px; }
+.hur summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font: 600 20px/1.2 'Cormorant Garamond', serif; }
+.hur summary::-webkit-details-marker { display: none; }
+.hur summary::after { content: "+"; font: 400 24px/1 'Source Sans 3', sans-serif; color: var(--guldm); transition: transform .25s; }
+.hur[open] summary::after { transform: rotate(45deg); }
+.hur .steg { display: grid; gap: 14px; padding: 6px 0 20px; }
+.hur .kort { display: grid; grid-template-columns: 34px 1fr; column-gap: 10px; }
+.hur .kort .nr { grid-row: span 2; font: 600 26px/1 'Cormorant Garamond', serif; color: var(--guldm); }
+.hur .kort b { font-size: 15px; }
+.hur .kort span { color: var(--grå); font-size: 14px; }
+.hur .vatten { color: var(--grå); font-size: 14px; padding-bottom: 18px; }
+/* slut */
+.tack { background: var(--bla); color: #fff; text-align: center; padding: 130px 0 0; }
+.tack .kick { color: var(--guld2); }
+.grazie { font: italic 500 clamp(64px, 10vw, 120px)/1 'Cormorant Garamond', serif; color: var(--guld2); margin: 18px 0 14px; }
+.tack p { color: var(--dim); }
+.tack p a { color: #fff; text-decoration: none; border-bottom: 1px solid var(--guld); }
+.nummer { margin-top: 44px; display: inline-block; border: 1px solid var(--guld); padding: 14px 26px; font: 600 12px/1 'Source Sans 3', sans-serif; letter-spacing: .26em; text-transform: uppercase; color: var(--guld2); }
+.signatur { margin-top: 90px; padding: 34px 0 40px; border-top: 1px solid var(--linje); }
+.signatur small { display: block; font-size: 9px; letter-spacing: .28em; text-transform: uppercase; color: var(--guld2); opacity: .8; margin-bottom: 8px; }
+.signatur b { font: 600 18px/1 'Cormorant Garamond', serif; color: rgba(255,255,255,.75); }
+.signatur .forza { margin-top: 30px; font: 600 22px/1 'Cormorant Garamond', serif; letter-spacing: .06em; color: var(--dim); }
+/* in-animation */
+.vis { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; }
+.vis.syns { opacity: 1; transform: none; }
+@media (max-width: 820px) {
+  .hero { min-height: 100svh; }
+  .bg video { object-position: 50% 50%; }
+  .bg::after { background: radial-gradient(ellipse at center, rgba(10,18,26,.8) 0%, rgba(10,18,26,.55) 60%, rgba(10,18,26,.35) 100%), linear-gradient(0deg, #0A121A 0%, rgba(10,18,26,0) 25%); }
+  .hero-in { padding: 70px 22px; }
+  .hero .namn-ord { font-size: 20px; letter-spacing: .32em; margin-right: -.32em; }
+  .hero .ar { font-size: 17px; letter-spacing: .18em; }
+  .hero .logo { width: 64px; margin-bottom: 18px; }
+  .hero h1 { font-size: 56px; margin: 12px 0 6px; }
+  .hero p.halsning { font-size: 14px; margin-top: 18px; color: rgba(255,255,255,.8); }
+  .sek { padding: 84px 0; }
+  .intro, .block, .block.vand, .specar { grid-template-columns: 1fr; gap: 30px; }
+  .block.vand .bild { order: 0; }
+  .bild { margin: 0 -24px; }
+  .tre { grid-template-columns: 1fr; }
+  .tre div { border-left: 0; border-top: 1px solid var(--tunn); padding: 34px 0; }
+  .tre div:first-child { border-top: 0; }
+  .tre b { font-size: 56px; }
+  .klocka3d { height: 58svh; margin: 24px -24px 0; max-width: none; }
+  .film { padding: 84px 0; }
+  .filmruta { margin: 28px -24px 0; border-radius: 0; }
+  .tack { padding-top: 90px; }
+}
+@media (prefers-reduced-motion: reduce) { .vis { opacity: 1; transform: none; transition: none; } }
+
+/* BERÄTTELSEN: klockan ligger kvar och vrider sig till varje detalj när man scrollar */
+.berattelse { background: var(--papper); color: var(--bläck); }
+.berattelse .kick { color: var(--guldm); }
+.story { display: grid; grid-template-columns: 7fr 5fr; gap: 40px; }
+.scen { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+.klockscen { width: 100%; height: min(86vh, 720px); background: radial-gradient(closest-side, #ffffff, rgba(243,244,246,0)); }
+.klockscen > img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.klockscen canvas { cursor: default !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
+body.fri .klockscen canvas { cursor: grab !important; }
+.stegen { padding: 18vh 0 24vh; }
+.kap { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; opacity: .22; transition: opacity .6s; }
+.kap.aktiv { opacity: 1; }
+.kap .nr { font: 500 15px/1 'Cormorant Garamond', serif; letter-spacing: .2em; color: var(--guldm); }
+.kap .rubrik { margin-bottom: 22px; }
+.kap .stor { font: 500 72px/1 'Cormorant Garamond', serif; color: var(--guldm); }
+.kap .stor em { font-style: normal; }
+.kap .jargong { margin: 18px 0 0; max-width: 420px; font: 600 11px/1.9 'Source Sans 3', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--guldm); }
+@media (max-width: 820px) {
+  .story { display: block; }
+  .scen { height: 54svh; z-index: 2; background: linear-gradient(var(--papper) 88%, rgba(243,244,246,0)); margin: 0 -24px; }
+  .klockscen { height: 100%; }
+  .stegen { padding: 4svh 0 30svh; }
+  .kap { min-height: 62svh; justify-content: flex-start; padding-top: 7svh; }
+  .kap .stor { font-size: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .kap { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg">
+    <video class="dat" src="hero_loop.mp4?v=43" poster="hero_poster.jpg" autoplay muted loop playsinline></video>
+  </div>
+  <div class="hero-in">
+    <img class="logo" src="logo.png" alt="Fiumelago">
+    <div class="namn-ord">FIUMELAGO</div>
+    <h1><em>XX</em> ANNI</h1>
+    <div class="ar">MMVIII · MMXXVIII</div>
+    <p class="halsning">Två decennier av glädje, passion och&nbsp;hybris.<br><b>Blir det tjugo år&nbsp;till?</b><br>Time&nbsp;will&nbsp;tell.</p>
+    <a class="knapp" href="#filmen"><i></i>Se filmen</a>
+  </div>
+  <div class="ner">Scrolla ↓</div>
+</header>
+
+<main>
+
+<section class="sek">
+  <div class="wrap intro vis">
+    <div>
+      <div class="kick">En jubileumsutgåva</div>
+      <h2 class="rubrik">20 år av Fiumelago</h2>
+    </div>
+    <div>
+      <p class="brod">Två decennier av minnen, gemenskap och passion förtjänar något utöver det vanliga.</p>
+      <p class="brod">För att uppmärksamma Fiumelagos 20-årsjubileum har en unik klocka tagits fram, skapad med omsorg, genomtänkt design och detaljer som speglar jubileet.</p>
+      <p class="brod">En tidlös följeslagare att bära vid stora ögonblick, speciella tillfällen och i vardagens alla stunder.</p>
+      <p class="slut">En hyllning till 20 år bakom oss och allt som väntar framöver.</p>
+    </div>
+  </div>
+</section>
+
+<section class="berattelse" aria-label="Klockan, detalj för detalj">
+  <div class="wrap story">
+    <div class="scen"><div class="klockscen" id="klockscen"><img src="bilder/klocka.jpg" alt="Fiumelagos jubileumsklocka"></div></div>
+    <div class="stegen">
+      <article class="kap" data-pose="intro">
+        <div class="kick">Designen</div>
+        <h2 class="rubrik">Detalj för detalj</h2>
+        <p class="brod">Scrolla, så visar klockan sig från alla håll.</p>
+      </article>
+      <article class="kap" data-pose="urtavla">
+        <div class="nr">I</div>
+        <h2 class="rubrik">Urtavlan</h2>
+        <p class="brod">En djup marinblå urtavla med ett levande sunburst-mönster.</p>
+        <p class="brod">De applicerade siffrorna skapar djup och karaktär, medan de två guldfärgade X-markeringarna ger urtavlan ett unikt och distinkt uttryck.</p>
+      </article>
+      <article class="kap" data-pose="bezel">
+        <div class="nr">II</div>
+        <h2 class="rubrik">Boett och bezel</h2>
+        <p class="brod">Ett klassiskt 41 mm boett med elegant räfflad bezel.</p>
+        <p class="brod">Varje detalj är noggrant utvald för att förena klassisk elegans med en egen identitet.</p>
+      </article>
+      <article class="kap" data-pose="armband">
+        <div class="nr">III</div>
+        <h2 class="rubrik">Armbandet</h2>
+        <p class="brod">Klockan kompletteras med ett jubileumsarmband i rostfritt stål och en Cyclops-försedd datumvisning.</p>
+      </article>
+      <article class="kap" data-pose="xx">
+        <div class="stor"><em>XX</em></div>
+        <h2 class="rubrik">Två gyllene X</h2>
+        <p class="brod">Bara X:et i XII och X:et i IX har guldton. Tillsammans blir de XX, tjugo år.</p>
+      </article>
+      <article class="kap" data-pose="tio">
+        <div class="stor">10:10</div>
+        <h2 class="rubrik">Visarna</h2>
+        <p class="brod">Så står klockan när du öppnar asken. Tio och tio blir också 20.</p>
+      </article>
+      <article class="kap" data-pose="datum">
+        <div class="stor">20</div>
+        <h2 class="rubrik">Datumet</h2>
+        <p class="brod">Symboliskt inställt på 20, för 20 år.</p>
+      </article>
+      <article class="kap" data-pose="fri">
+        <div class="kick">Din tur</div>
+        <h2 class="rubrik">Upptäck klockan</h2>
+        <p class="brod">Dra i klockan för att vrida den själv.</p>
+        <p class="jargong">41 mm · Fluted bezel · Navy sunburst dial · Applied numerals · Cyclops · Jubilee · Quartz · Limited edition</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+<section class="film" id="filmen">
+  <div class="wrap vis">
+    <div class="kick">Filmen</div>
+    <h2 class="rubrik">Tjugo år på en minut</h2>
+    <div class="filmruta"><video src="filmen.mp4?v=43" poster="film_poster.jpg?v=3" controls playsinline preload="metadata"></video></div>
+  </div>
+</section>
+
+<main>
+<section class="sek">
+  <div class="wrap specar vis">
+    <div>
+      <div class="kick">Så funkar klockan</div>
+      <h2 class="rubrik">Ställ in den en gång. Bär den länge.</h2>
+      <div class="start"><b>Klockan står still i asken, på 10:10.</b> Tryck in kronan så börjar den gå. Tjugo år har gått. Nu räknar vi vidare.</div>
+      <details class="hur">
+    <summary>Steg för steg: ställ in klockan</summary>
+    <div class="steg">
+      <div class="kort"><div class="nr">1</div><b>Dra ut kronan helt</b><span>Vrid för att ställa visarna.</span></div>
+      <div class="kort"><div class="nr">2</div><b>Kronan till mittläget</b><span>Vrid för att byta datum. Låt den stå på 20.</span></div>
+      <div class="kort"><div class="nr">3</div><b>Tryck in kronan</b><span>Klockan går. Klart.</span></div>
+      <div class="kort"><div class="nr">4</div><b>Batteribyte</b><span>Ungefär vartannat år, hos valfri urmakare.</span></div>
+    </div>
+    <p class="vatten">Tål regn och handtvätt, men ta av den i duschen och badet.</p>
+    </details>
+    </div>
+    <dl class="rader">
+      <div><dt>Urverk</dt><dd>Quartz</dd></div>
+      <div><dt>Boett</dt><dd>41 mm, metall</dd></div>
+      <div><dt>Tjocklek</dt><dd>11 mm</dd></div>
+      <div><dt>Vikt</dt><dd>ca 120 g</dd></div>
+      <div><dt>Bezel</dt><dd>Räfflad</dd></div>
+      <div><dt>Urtavla</dt><dd>Marinblå sunburst</dd></div>
+      <div><dt>Glas</dt><dd>Mineralglas med cyclops</dd></div>
+      <div><dt>Armband</dt><dd>Jubilee, rostfritt stål, 20 mm</dd></div>
+      <div><dt>Vattentålig</dt><dd>3 ATM</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<section class="tack">
+  <div class="wrap vis">
+    <div class="kick">Till laget som tog oss till XX</div>
+    <div class="grazie">Grazie mille</div>
+    <p>Alla namn finns på <a href="https://fiumelago.se">fiumelago.se</a></p>
+    <div class="nummer">Ditt nummer står på certifikatet</div>
+  </div>
+  <div class="signatur">
+    <small>Design</small><b>Alexander Haanpää</b>
+    <div class="forza">Forza Fiume Per Sempre</div>
+  </div>
+</section>
+
+<script>
+/* BERÄTTELSEN: 3D-klockan laddas när man närmar sig, ligger sedan kvar på skärmen
+   och rullar mjukt till ett nytt läge för varje detalj man scrollar förbi. */
+(function () {
+  var scen = document.getElementById('klockscen'), steg = [].slice.call(document.querySelectorAll('.stegen .kap'));
+  if (!scen || !steg.length) return;
+  // lägen: [vridning, lutning, zoom (1 = hela klockan), sidled, höjdled]
+  var POSE = {
+    intro:   [-0.50, 0.20, 1.00,  0,   0],
+    urtavla: [ 0.00, 0.00, 0.42,  0,   0],
+    bezel:   [ 0.90, 0.35, 0.60,  0,   0],
+    armband: [ 1.25, 0.15, 0.95,  0,   0],
+    xx:      [ 0.00, 0.00, 0.30, -5.5, 4.5],
+    tio:     [ 0.00, 0.00, 0.40,  0,   0.5],
+    datum:   [ 0.00, 0.00, 0.22,  9.5, 0],
+    fri:     [-0.60, 0.18, 0.95,  0,   0]
+  };
+  var lugn = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var H = null, nu = POSE.intro.slice(), mal = POSE.intro.slice(), dragX = 0, dragY = 0, drag = null, fri = false, t0 = performance.now();
+
+  function ss(a, b, x) { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
+  function lerp(a, b, f) { return a.map(function (v, i) { return v + (b[i] - v) * f; }); }
+
+  function malFranScroll() {
+    var mitt = innerHeight * (innerWidth <= 820 ? 0.76 : 0.5), c = steg.map(function (s) { var r = s.getBoundingClientRect(); return r.top + r.height / 2; });
+    var i = 0; while (i < c.length - 1 && c[i + 1] < mitt) i++;
+    var f = c.length > 1 && i < c.length - 1 ? (mitt - c[i]) / (c[i + 1] - c[i]) : 0;
+    if (mitt < c[0]) f = 0;
+    f = ss(0.2, 0.8, Math.max(0, f));                      // stannar en stund på varje läge, rullar sedan vidare
+    var a = POSE[steg[i].dataset.pose], b = POSE[steg[Math.min(i + 1, steg.length - 1)].dataset.pose];
+    steg.forEach(function (s, k) { s.classList.toggle('aktiv', k === (f < 0.5 ? i : Math.min(i + 1, steg.length - 1))); });
+    fri = steg[steg.length - 1].classList.contains('aktiv');
+    document.body.classList.toggle('fri', fri);
+    return lerp(a, b, f);
+  }
+
+  function rita() {
+    if (!H) return;
+    var c = H.cam, w = scen.clientWidth || 600, h = scen.clientHeight || 600, asp = w / h;
+    var xe = Math.max(74, 68 / asp), bas = xe / 2 / Math.tan(c.fov * Math.PI / 360) + 18;
+    var t = (performance.now() - t0) / 1000;
+    var lev = fri && !drag ? 0 : 1;                        // andas lite när den står still
+    var yaw = nu[0] + dragX + Math.sin(t * 0.5) * 0.03, pitch = nu[1] + dragY + Math.sin(t * 0.37) * 0.015;
+    c.position.set(nu[3], nu[4], 18 + (bas - 18) * nu[2]);
+    H.set(yaw, pitch, Date.now() / 1000 % 60);
+  }
+
+  function loop() {
+    mal = malFranScroll();
+    if (!fri && !drag) { dragX *= 0.9; dragY *= 0.9; }
+    var t = performance.now(), dt = Math.min(0.1, (t - (loop.t || t)) / 1000); loop.t = t;
+    var k = lugn || window.__direkt ? 1 : 1 - Math.exp(-dt * 4.5);                      // lika mjukt oavsett hur snabb skärmen är
+    nu = nu.map(function (v, i) { return v + (mal[i] - v) * k; });
+    rita();
+    requestAnimationFrame(loop);
+  }
+
+  function start() {
+    window.fiumelagoKlocka(scen).then(function (h) {
+      if (!h) return; H = h; h.stop();
+      var cv = scen.querySelector('canvas');
+      cv.addEventListener('pointerdown', function (e) { if (!fri) return; drag = { x: e.clientX, y: e.clientY }; cv.setPointerCapture(e.pointerId); });
+      cv.addEventListener('pointermove', function (e) { if (!drag) return; dragX += (e.clientX - drag.x) * 5 / cv.clientWidth; dragY = Math.max(-0.9, Math.min(0.9, dragY + (e.clientY - drag.y) * 3 / cv.clientWidth)); drag = { x: e.clientX, y: e.clientY }; });
+      var slapp = function () { drag = null; };
+      cv.addEventListener('pointerup', slapp); cv.addEventListener('pointercancel', slapp);
+      requestAnimationFrame(loop);
+    });
+  }
+  function ladda() { if (window.fiumelagoKlocka) return start(); var s = document.createElement('script'); s.src = 'klocka3d.js'; s.onload = start; document.body.appendChild(s); }
+  if (!('IntersectionObserver' in window)) return ladda();
+  var io = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { io.disconnect(); ladda(); } }, { rootMargin: '600px 0px' });
+  io.observe(scen);
+})();
+</script>
+<script>
+(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('syns');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.vis').forEach(function(el){io.observe(el);});})();
+</script>
+</body>
+</html>
